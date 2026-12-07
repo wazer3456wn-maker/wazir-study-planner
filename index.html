@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wazir Study Planner</title>
+  <style>
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .card {
+        background-color: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+        color: #17365d;
+    }
+
+    .card p {
+        color: #555;
+    }
+    main {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    background-color: #17365d;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: white;
+}
+
+section.card {
+    margin: 20px 0;
+    text-align: right;
+    line-height: 2;
+}
+
+section.card h2 {
+    color: #17365d;
+    border-bottom: 2px solid #e5eaf0;
+    padding-bottom: 10px;
+}
+
+section.card label {
+    display: inline-block;
+    margin: 5px 8px;
+}
+    .calendar-box {
+    background-color: white;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    max-width: 1000px;
+    text-align: center;
+}
+
+.calendar-box h2 {
+    color: #17365d;
+}
+
+.calendar-box select {
+    padding: 10px;
+    margin: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+    textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    box-sizing: border-box;
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+    direction: rtl;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #17365d;
+}
+
+input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    font-size: 15px;
+    direction: rtl;
+}
+  </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Wazir Study Planner</h1>
+    <p>نظّم يومك، وحقق أهدافك، وارتقِ بنفسك</p>
+</header>
+
+<main>
+    <section>
+        <h2>مرحبًا بك في مخططك اليومي</h2>
+        <p>كل يوم فرصة جديدة للنجاح والإنجاز.</p>
+    </section>
+  <div class="cards">
+
+    <div class="card">
+        <h3>📚 جدول المذاكرة</h3>
+        <p>نظّم حصصك ومواعيد مذاكرتك.</p>
+    </div>
+
+    <div class="card">
+        <h3>📝 قائمة المهام</h3>
+        <p>تابع مهامك اليومية وسجّل إنجازاتك.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎯 أهدافي اليومية</h3>
+        <p>حدد أهدافك واعمل على تحقيقها.</p>
+    </div>
+
+  </div>
+  <div id="dailyContent">
+  <section class="card">
+    <h2>🤲 الأدعية</h2>
+
+    <p>• اللهم إني أسألك علم النبيين وحفظ المرسلين والملائكة المقربين.</p>
+
+    <p>• وقل ربِّ زدني علمًا.</p>
+
+    <p>• ربِّ اشرح لي صدري ويسِّر لي أمري.</p>
+
+    <p>• اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا.</p>
+  </section>
+  <section class="card">
+    <h2>🕌 الصلوات</h2>
+
+    <label><input type="checkbox"> الفجر</label><br>
+    <label><input type="checkbox"> الضحى</label><br>
+    <label><input type="checkbox"> الظهر</label><br>
+    <label><input type="checkbox"> العصر</label><br>
+    <label><input type="checkbox"> المغرب</label><br>
+    <label><input type="checkbox"> العشاء</label><br>
+    <label><input type="checkbox"> قيام الليل والوتر</label>
+</section>
+
+<section class="card">
+    <h2>📿 الأذكار</h2>
+
+    <label><input type="checkbox"> أذكار الصباح</label><br>
+    <label><input type="checkbox"> أذكار المساء</label><br>
+    <label><input type="checkbox"> أذكار النوم</label>
+</section>
+
+< class="card">
+    <h2>🎓 سنة تانية بكالوريا</h2>
+
+<section class="card">
+    <h2>الحصص والمذاكرة</h2>
+
+    <div class="card">
+        <h3>عربي — محمد صلاح</h3>
+        <label><input type="checkbox"> الحصة الأولى</label>
+        <label><input type="checkbox"> الحصة الثانية</label>
+        <label><input type="checkbox"> الحصة الثالثة</label>
+        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
+    </div>
+
+    <div class="card">
+        <h3>إنجليزي — محمود رضوان</h3>
+        <label><input type="checkbox"> الحصة الأولى</label>
+        <label><input type="checkbox"> الحصة الثانية</label>
+        <label><input type="checkbox"> الحصة الثالثة</label>
+        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
+    </div>
+
+    <div class="card">
+        <h3>إنجليزي — أحمد عاطف</h3>
+        <label><input type="checkbox"> الحصة الأولى</label>
+        <label><input type="checkbox"> الحصة الثانية</label>
+        <label><input type="checkbox"> الحصة الثالثة</label>
+        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
+    </div>
+
+    <div class="card">
+        <h3>تاريخ — عبدالحفيظ</h3>
+        <label><input type="checkbox"> الحصة الأولى</label>
+        <label><input type="checkbox"> الحصة الثانية</label>
+        <label><input type="checkbox"> الحصة الثالثة</label>
+        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
+    </div>
+
+    <div class="card">
+        <h3>برمجة — أمل</h3>
+        <label><input type="checkbox"> الحصة الأولى</label>
+        <label><input type="checkbox"> الحصة الثانية</label>
+        <label><input type="checkbox"> الحصة الثالثة</label>
+        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
+    </div>
+
+    <div class="card">
+        <h3>برمجة — محمد غنيم</h3>
+        <label><input type="checkbox"> الحصة الأولى</label>
+        <label><input type="checkbox"> الحصة الثانية</label>
+        <label><input type="checkbox"> الحصة الثالثة</label>
+        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
+<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
+    </div>
+  </section>
+  <section class="card">
+    <h2>📝 التقييمات الوزارية والمنصات التعليمية</h2>
+
+<label><input type="checkbox"> عربي</label>
+<input type="text" placeholder="اكتب ملاحظاتك هنا">
+<br><br>
+    <label><input type="checkbox"> إنجليزي</label>
+<input type="text" placeholder="اكتب ملاحظاتك هنا">
+<br><br>
+    <label><input type="checkbox"> تاريخ</label>
+<input type="text" placeholder="اكتب ملاحظاتك هنا">
+<br><br>
+    <label><input type="checkbox"> برمجة</label>
+<input type="text" placeholder="اكتب ملاحظاتك هنا">
+<br><br>
+    <label><input type="checkbox"> منصة البرمجة أكواد</label>
+<input type="text" placeholder="اكتب ملاحظاتك هنا">
+<br><br>
+    <label><input type="checkbox"> منصة الثقافة المالية</label>
+<input type="text" placeholder="اكتب ملاحظاتك هنا">
+<br><br>
+  </section>
+  <section class="card">
+    <h2>⚽ الرياضة والترفيه والفصل</h2>
+
+    <label>
+        <input type="checkbox">
+        حجز كورة / جيم (ساعة)
+    </label>
+    <textarea placeholder="اكتب تفاصيل حجز الكورة أو الجيم"></textarea>
+    <br><br>
+
+    <label>
+        <input type="checkbox">
+        تمشية (مشي بالقدم / عجلة) (ساعة)
+    </label>
+    <textarea placeholder="اكتب تفاصيل التمشية أو ركوب العجلة"></textarea>
+    <br><br>
+
+    <label>
+        <input type="checkbox">
+        بيس / فيسبوك (نصف ساعة)
+    </label>
+    <textarea placeholder="اكتب تفاصيل الترفيه ووقت الراحة"></textarea>
+  </section>
+</div>
+</section>
+<section class="card" id="dailySummary">
+    <h2>📊 ملخص إنجاز اليوم</h2>
+    <p>المهام المنجزة: <span id="doneCount">0</span></p>
+    <p>إجمالي المهام: <span id="totalCount">0</span></p>
+    <p>نسبة الإنجاز: <span id="progressPercent">0%</span></p>
+  </section>
+  <section class="card" id="monthlySummary">
+    <h2>📅 ملخص الإنجاز الشهري</h2>
+
+    <p>أيام الشهر: <span id="monthDays">0</span></p>
+
+    <p>إجمالي المهام المنجزة:
+        <span id="monthDone">0</span>
+    </p>
+
+    <p>نسبة الإنجاز الشهرية:
+        <span id="monthPercent">0%</span>
+    </p>
+  </section>
+</main>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        color: #17365d;
+    }
+</style>
+  <div class="calendar-box">
+    <h2>📅 المخطط السنوي</h2>
+
+    <label for="yearSelect">السنة:</label>
+    <select id="yearSelect"></select>
+
+    <label for="monthSelect">الشهر:</label>
+    <select id="monthSelect"></select>
+
+    <label for="daySelect">اليوم:</label>
+    <select id="daySelect"></select>
+
+    <p id="selectedDate"></p>
+  </div>
+  <div class="calendar-box">
+    <h2>💾 النسخة الاحتياطية</h2>
+
+    <button onclick="exportBackup()">حفظ نسخة احتياطية</button>
+
+    <br><br>
+
+    <input type="file" id="backupFile" accept=".json">
+
+    <button onclick="importBackup()">استعادة نسخة احتياطية</button>
+  </div>
+  <script>
+const yearSelect = document.getElementById("yearSelect");
+const monthSelect = document.getElementById("monthSelect");
+const daySelect = document.getElementById("daySelect");
+const selectedDate = document.getElementById("selectedDate");
+
+const months = [
+    "يناير", "فبراير", "مارس", "أبريل",
+    "مايو", "يونيو", "يوليو", "أغسطس",
+    "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+];
+
+for (let year = 2020; year <= 2040; year++) {
+    let option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    yearSelect.appendChild(option);
+}
+
+months.forEach((month, index) => {
+    let option = document.createElement("option");
+    option.value = index;
+    option.textContent = month;
+    monthSelect.appendChild(option);
+});
+
+yearSelect.value = new Date().getFullYear();
+monthSelect.value = new Date().getMonth();
+daySelect.value = new Date().getDate();
+
+function updateDays() {
+    const year = Number(yearSelect.value);
+    const month = Number(monthSelect.value);
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    daySelect.innerHTML = "";
+
+    for (let day = 1; day <= totalDays; day++) {
+        let option = document.createElement("option");
+        option.value = day;
+        option.textContent = day;
+        daySelect.appendChild(option);
+    }
+
+    updateDate();
+}
+
+function updateDate() {
+    selectedDate.textContent =
+        "اليوم المختار: " +
+        daySelect.value + " " +
+        months[Number(monthSelect.value)] + " " +
+        yearSelect.value;
+}
+
+yearSelect.addEventListener("change", updateDays);
+monthSelect.addEventListener("change", updateDays);
+daySelect.addEventListener("change", updateDate);
+
+updateDays();
+    daySelect.value = new Date().getDate();
+updateDate();
+    const dailyContent = document.getElementById("dailyContent");
+
+function getDateKey() {
+    return yearSelect.value + "-" +
+        String(Number(monthSelect.value) + 1).padStart(2, "0") + "-" +
+        String(daySelect.value).padStart(2, "0");
+}
+    function saveDay() {
+    const data = {
+        checkboxes: [],
+        texts: []
+    };
+
+    dailyContent.querySelectorAll('input[type="checkbox"]').forEach(input => {
+        data.checkboxes.push(input.checked);
+    });
+
+    dailyContent.querySelectorAll('input[type="text"], textarea').forEach(input => {
+        data.texts.push(input.value);
+    });
+
+    localStorage.setItem("wazir-" + getDateKey(), JSON.stringify(data));
+    }
+    function loadDay() {
+    const saved = localStorage.getItem("wazir-" + getDateKey());
+
+    const data = saved
+        ? JSON.parse(saved)
+        : { checkboxes: [], texts: [] };
+
+    dailyContent.querySelectorAll('input[type="checkbox"]').forEach((input, index) => {
+        input.checked = data.checkboxes[index] || false;
+    });
+
+    dailyContent.querySelectorAll('input[type="text"], textarea').forEach((input, index) => {
+        input.value = data.texts[index] || "";
+    });
+    }
+function updateSummary() {
+    const checkboxes = dailyContent.querySelectorAll('input[type="checkbox"]');
+
+    const total = checkboxes.length;
+    let done = 0;
+
+    checkboxes.forEach(input => {
+        if (input.checked) {
+            done++;
+        }
+    });
+
+    const percent = total === 0
+        ? 0
+        : Math.round((done / total) * 100);
+
+    document.getElementById("doneCount").textContent = done;
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("progressPercent").textContent = percent + "%";
+}
+function updateMonthlySummary() {
+    const year = Number(yearSelect.value);
+    const month = Number(monthSelect.value);
+
+    const days = new Date(year, month + 1, 0).getDate();
+    const tasksPerDay = dailyContent.querySelectorAll('input[type="checkbox"]').length;
+
+    let totalDone = 0;
+
+    for (let day = 1; day <= days; day++) {
+        const key = "wazir-" + year + "-" +
+            String(month + 1).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+
+        const saved = localStorage.getItem(key);
+
+        if (saved) {
+            const data = JSON.parse(saved);
+
+            if (Array.isArray(data.checkboxes)) {
+                totalDone += data.checkboxes.filter(Boolean).length;
+            } else if (Array.isArray(data)) {
+                totalDone += data.filter(Boolean).length;
+            }
+        }
+    }
+
+    const totalTasks = days * tasksPerDay;
+    const percent = totalTasks
+        ? Math.round(totalDone / totalTasks * 100)
+        : 0;
+
+    document.getElementById("monthDays").textContent = days;
+    document.getElementById("monthDone").textContent = totalDone;
+    document.getElementById("monthPercent").textContent = percent + "%";
+}
+
+yearSelect.addEventListener("change", updateMonthlySummary);
+monthSelect.addEventListener("change", updateMonthlySummary);
+dailyContent.addEventListener("change", updateMonthlySummary);
+dailyContent.addEventListener("change", updateSummary);
+
+yearSelect.addEventListener("change", updateSummary);
+monthSelect.addEventListener("change", updateSummary);
+daySelect.addEventListener("change", updateSummary);
+dailyContent.addEventListener("change", saveDay);
+dailyContent.addEventListener("input", saveDay);
+yearSelect.addEventListener("change", loadDay);
+monthSelect.addEventListener("change", loadDay);
+daySelect.addEventListener("change", loadDay);
+
+loadDay();
+    updateSummary();
+    updateMonthlySummary();
+    function exportBackup() {
+    const backup = {};
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+
+        if (key.startsWith("wazir-")) {
+            backup[key] = localStorage.getItem(key);
+        }
+    }
+
+    const file = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        { type: "application/json" }
+    );
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "Wazir-Backup.json";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+function importBackup() {
+    const fileInput = document.getElementById("backupFile");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("اختر ملف النسخة الاحتياطية أولاً");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        try {
+            const backup = JSON.parse(event.target.result);
+
+            for (const key in backup) {
+                if (key.startsWith("wazir-")) {
+                    localStorage.setItem(key, backup[key]);
+                }
+            }
+
+            alert("تم استعادة النسخة الاحتياطية بنجاح");
+            location.reload();
+
+        } catch (error) {
+            alert("ملف النسخة الاحتياطية غير صالح");
+        }
+    };
+
+    reader.readAsText(file);
+}
+      </script>
+</body>
+</html>

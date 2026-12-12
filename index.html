@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wazir Study Planner</title>
+    <title>DayCraft</title>
   <style>
     .cards {
         display: grid;
@@ -111,13 +111,190 @@ input[type="text"] {
     font-size: 15px;
     direction: rtl;
 }
+    /* ومضات للنجاح والاستمرار */
+.success-quotes {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f5f3ff, #fff7ed);
+}
+
+.success-quotes h3 {
+    text-align: center;
+    color: #6d28d9;
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.success-quote {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 15px;
+    border-radius: 13px;
+    line-height: 1.9;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+}
+
+.success-quote span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    font-weight: bold;
+}
+
+.q1 { background: #e0f2fe; color: #075985; }
+.q2 { background: #fef3c7; color: #92400e; }
+.q3 { background: #ede9fe; color: #5b21b6; }
+.q4 { background: #dcfce7; color: #166534; }
+.q5 { background: #fce7f3; color: #9d174d; }
+.q6 { background: #dbeafe; color: #1e40af; }
+.q7 { background: #ffedd5; color: #9a3412; }
+.q8 { background: #f3e8ff; color: #7e22ce; }
+.q9 { background: #ccfbf1; color: #115e59; }
+.q10 { background: #fee2e2; color: #991b1b; }
+.q11 { background: #e5e7eb; color: #374151; }
+    /* زر سنة تانية بكالوريا */
+.school-year-wrapper {
+    margin: 25px 0;
+}
+
+.school-year-details {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+}
+
+.school-year-button {
+    list-style: none;
+    cursor: pointer;
+    padding: 25px 18px;
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.school-year-button::-webkit-details-marker {
+    display: none;
+}
+
+.school-year-button span {
+    font-size: 28px;
+    transition: transform 0.3s;
+}
+
+.school-year-details[open] .school-year-button span {
+    transform: rotate(180deg);
+}
+
+.school-year-content {
+    padding: 12px;
+}
+    
+.dua-card {
+    background: linear-gradient(145deg, #145A46, #1D7058);
+    border: 2px solid #D6B96C;
+    border-radius: 18px;
+    padding: 20px;
+    color: #FFFFFF;
+    box-shadow: 0 5px 15px rgba(20, 90, 70, 0.2);
+}
+
+.dua-card h2 {
+    color: #F8E7B0;
+    text-align: center;
+    border-bottom: 2px solid #D6B96C;
+    padding-bottom: 12px;
+}
+
+.dua-card p {
+    background: rgba(255, 255, 255, 0.10);
+    border-right: 4px solid #D6B96C;
+    border-radius: 10px;
+    padding: 12px;
+    line-height: 1.9;
+    margin: 12px 0;
+    color: #FFFFFF;
+}
+    
+.prayer-card {
+    background: linear-gradient(145deg, #183B68, #24558A);
+    border: 2px solid #D6B96C;
+    border-radius: 18px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(24, 59, 104, 0.2);
+}
+
+.prayer-card h2 {
+    color: #F8E7B0;
+    text-align: center;
+    border-bottom: 2px solid #D6B96C;
+    padding-bottom: 12px;
+}
+
+.prayer-card label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.10);
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+    color: white;
+}
+
+.prayer-card input[type="checkbox"] {
+    accent-color: #E5C46B;
+}
+
+
+.azkar-card {
+    background: linear-gradient(145deg, #49336F, #70549A);
+    border: 2px solid #D8C9E8;
+    border-radius: 18px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(73, 51, 111, 0.2);
+}
+
+.azkar-card h2 {
+    color: #E8DDF5;
+    text-align: center;
+    border-bottom: 2px solid #D8C9E8;
+    padding-bottom: 12px;
+}
+
+.azkar-card label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+    color: white;
+}
+
+.azkar-card input[type="checkbox"] {
+    accent-color: #D8C9E8;
+}
+
   </style>
 </head>
 
 <body>
 
 <header>
-    <h1>Wazir Study Planner</h1>
+    <h1>DayCraft</h1>
     <p>نظّم يومك، وحقق أهدافك، وارتقِ بنفسك</p>
 </header>
 
@@ -126,26 +303,103 @@ input[type="text"] {
         <h2>مرحبًا بك في مخططك اليومي</h2>
         <p>كل يوم فرصة جديدة للنجاح والإنجاز.</p>
     </section>
-  <div class="cards">
+  <section class="cards">
 
-    <div class="card">
-        <h3>📚 جدول المذاكرة</h3>
-        <p>نظّم حصصك ومواعيد مذاكرتك.</p>
+    
+<section class="card time-management">
+    <details>
+        <summary>⏳ فنون إدارة الوقت</summary>
+
+        <div class="time-quote">
+            <h3>🌟 تذكّر دائمًا</h3>
+            <p>نفسك إن لم تشغلها بالحق شغلتك بالباطل</p>
+        </div>
+
+        <details class="time-item planning">
+            <summary>📘 التخطيط (بنفسك)</summary>
+            <p>خطط ليومك بنفسك، وحدد ما تريد إنجازه قبل أن تبدأ.</p>
+        </details>
+
+        <details class="time-item priorities">
+            <summary>🎯 الترتيب (ترتيب الأولويات)</summary>
+            <p>ابدأ بالأهم، ثم المهم، ولا تضيّع وقتك فيما يمكن تأجيله.</p>
+        </details>
+
+        <details class="time-item realistic">
+            <summary>⚖️ الواقعية</summary>
+            <p>ضع أهدافًا تناسب وقتك وقدرتك، وقسّم المهام الكبيرة إلى خطوات صغيرة.</p>
+          
+        </details>
+
+        <details class="time-item persistence">
+            <summary>🔥 الإصرار على تنفيذ الأهداف (قد المسؤولية)</summary>
+            <p>تحمّل مسؤولية أهدافك، واستمر في تنفيذها خطوة بخطوة.</p>
+          
+        </details>
+      <div class="success-quotes">
+    <h3>🌟 ومضات للنجاح والاستمرار</h3>
+
+    <div class="success-quote q1">
+        <span>١</span>
+        ليس هناك سلم كهربائي يصعد بك إلى النجاح، بل يجب عليك أن تصعد بنفسك.
     </div>
 
-    <div class="card">
-        <h3>📝 قائمة المهام</h3>
-        <p>تابع مهامك اليومية وسجّل إنجازاتك.</p>
+    <div class="success-quote q2">
+        <span>٢</span>
+        لا تحسبن المجد تمرًا أنت آكله... لن تبلغ المجد حتى تلعق الصبر مرًّا.
     </div>
 
-    <div class="card">
-        <h3>🎯 أهدافي اليومية</h3>
-        <p>حدد أهدافك واعمل على تحقيقها.</p>
+    <div class="success-quote q3">
+        <span>٣</span>
+        اجتهد كأن النجاح يحتاج منك كل جهدك، وتوكّل على الله كأن الأمر كله بيده، واعبد الله كأنك تراه.
     </div>
 
-  </div>
+    <div class="success-quote q4">
+        <span>٤</span>
+        احرص على ما ينفعك، واستعن بالله ولا تعجز.
+    </div>
+
+    <div class="success-quote q5">
+        <span>٥</span>
+        من سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة.
+    </div>
+
+    <div class="success-quote q6">
+        <span>٦</span>
+        إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.
+    </div>
+
+    <div class="success-quote q7">
+        <span>٧</span>
+        لا تنتظر أن تشعر بالحماس كل يوم؛ اجعل لك نظامًا ثابتًا.
+    </div>
+
+    <div class="success-quote q8">
+        <span>٨</span>
+        إذا فاتك يوم، ارجع في اليوم التالي ولا تجعل يومًا ضائعًا يتحول إلى أسبوع.
+    </div>
+
+    <div class="success-quote q9">
+        <span>٩</span>
+        لا تقارن بدايتك بنهاية الآخرين.
+    </div>
+
+    <div class="success-quote q10">
+        <span>١٠</span>
+        اجعل أهدافك واضحة، وخطواتك صغيرة، واستمرارك طويلًا.
+    </div>
+
+    <div class="success-quote q11">
+        <span>١١</span>
+        لا تجعل نتيجة واحدة تحكم على مستقبلك كله.
+    </div>
+      </div>
+    </details>
+</section>
+
   <div id="dailyContent">
-  <section class="card">
+
+<section class="card dua-card">
     <h2>🤲 الأدعية</h2>
 
     <p>• اللهم إني أسألك علم النبيين وحفظ المرسلين والملائكة المقربين.</p>
@@ -155,8 +409,10 @@ input[type="text"] {
     <p>• ربِّ اشرح لي صدري ويسِّر لي أمري.</p>
 
     <p>• اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا.</p>
-  </section>
-  <section class="card">
+</section>
+
+
+<section class="card prayer-card">
     <h2>🕌 الصلوات</h2>
 
     <label><input type="checkbox"> الفجر</label><br>
@@ -168,7 +424,9 @@ input[type="text"] {
     <label><input type="checkbox"> قيام الليل والوتر</label>
 </section>
 
-<section class="card">
+
+
+<section class="card azkar-card">
     <h2>📿 الأذكار</h2>
 
     <label><input type="checkbox"> أذكار الصباح</label><br>
@@ -176,8 +434,14 @@ input[type="text"] {
     <label><input type="checkbox"> أذكار النوم</label>
 </section>
 
-< class="card">
-    <h2>🎓 سنة تانية بكالوريا</h2>
+
+<section class="school-year-wrapper" id="year2Section">
+    <details class="school-year-details">
+        <summary class="school-year-button">
+            🎓 سنة تانية بكالوريا
+            <span>⌄</span>
+        </summary>
+        <div class="school-year-content">
 
 <section class="card">
     <h2>الحصص والمذاكرة</h2>
@@ -191,6 +455,17 @@ input[type="text"] {
 <textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
 <textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
     </div>
+  
+    <div class="card">
+        <h3>عربي — إيهاب منير</h3>
+        <label><input type="checkbox"> الحصة الأولى</label>
+        <label><input type="checkbox"> الحصة الثانية</label>
+        <label><input type="checkbox"> الحصة الثالثة</label>
+        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
+        <textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
+        <textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
+    </div>
+
 
     <div class="card">
         <h3>إنجليزي — محمود رضوان</h3>
@@ -264,29 +539,111 @@ input[type="text"] {
 <input type="text" placeholder="اكتب ملاحظاتك هنا">
 <br><br>
   </section>
-  <section class="card">
-    <h2>⚽ الرياضة والترفيه والفصل</h2>
+                  </div>
+    </details>
+</section>
+    <section class="school-year-wrapper" id="year3Section">
+    <details class="school-year-details">
+        <summary class="school-year-button">
+            🎓 سنة تالتة بكالوريا
+            <span>⌄</span>
+        </summary>
 
-    <label>
-        <input type="checkbox">
-        حجز كورة / جيم (ساعة)
-    </label>
-    <textarea placeholder="اكتب تفاصيل حجز الكورة أو الجيم"></textarea>
-    <br><br>
+        <div class="school-year-content">
 
-    <label>
-        <input type="checkbox">
-        تمشية (مشي بالقدم / عجلة) (ساعة)
-    </label>
-    <textarea placeholder="اكتب تفاصيل التمشية أو ركوب العجلة"></textarea>
-    <br><br>
+            <section class="card">
+                <h2>📚 حصص المذاكرة</h2>
 
-    <label>
-        <input type="checkbox">
-        بيس / فيسبوك (نصف ساعة)
-    </label>
-    <textarea placeholder="اكتب تفاصيل الترفيه ووقت الراحة"></textarea>
-  </section>
+                <div class="card">
+                    <h3>رياضة — محمد نجيب</h3>
+                    <label><input type="checkbox"> الحصة الأولى</label>
+                    <textarea placeholder="ملاحظات الحصة الأولى"></textarea>
+                    <label><input type="checkbox"> الحصة الثانية</label>
+                    <textarea placeholder="ملاحظات الحصة الثانية"></textarea>
+                    <label><input type="checkbox"> الحصة الثالثة</label>
+                    <textarea placeholder="ملاحظات الحصة الثالثة"></textarea>
+                    <label><input type="checkbox"> الحصة الرابعة</label>
+                    <textarea placeholder="ملاحظات الحصة الرابعة"></textarea>
+                </div>
+
+                <div class="card">
+                    <h3>فيزياء — محمد عبد المعبود</h3>
+                    <label><input type="checkbox"> الحصة الأولى</label>
+                    <textarea placeholder="ملاحظات الحصة الأولى"></textarea>
+                    <label><input type="checkbox"> الحصة الثانية</label>
+                    <textarea placeholder="ملاحظات الحصة الثانية"></textarea>
+                    <label><input type="checkbox"> الحصة الثالثة</label>
+                    <textarea placeholder="ملاحظات الحصة الثالثة"></textarea>
+                    <label><input type="checkbox"> الحصة الرابعة</label>
+                    <textarea placeholder="ملاحظات الحصة الرابعة"></textarea>
+                </div>
+
+                <div class="card">
+                    <h3>فيزياء — شكري يحيى</h3>
+                    <label><input type="checkbox"> الحصة الأولى</label>
+                    <textarea placeholder="ملاحظات الحصة الأولى"></textarea>
+                    <label><input type="checkbox"> الحصة الثانية</label>
+                    <textarea placeholder="ملاحظات الحصة الثانية"></textarea>
+                    <label><input type="checkbox"> الحصة الثالثة</label>
+                    <textarea placeholder="ملاحظات الحصة الثالثة"></textarea>
+                    <label><input type="checkbox"> الحصة الرابعة</label>
+                    <textarea placeholder="ملاحظات الحصة الرابعة"></textarea>
+                </div>
+
+                <div class="card">
+                    <h3>الدين</h3>
+                    <label><input type="checkbox"> الحصة الأولى</label>
+                    <textarea placeholder="ملاحظات حصة الدين"></textarea>
+                </div>
+            </section>
+
+            <section class="card">
+    <h2>📝 التقييمات الوزارية</h2>
+
+    <label><input type="checkbox"> تقييم الرياضة</label>
+    <textarea placeholder="ملاحظات تقييم الرياضة"></textarea>
+
+    <label><input type="checkbox"> تقييم الفيزياء</label>
+    <textarea placeholder="ملاحظات تقييم الفيزياء"></textarea>
+
+    <label><input type="checkbox"> تقييم الدين</label>
+    <textarea placeholder="ملاحظات تقييم الدين"></textarea>
+            </section>
+
+        </div>
+    </details>
+    </section>
+    <details class="school-year-details">
+      <summary class="school-year-button">
+          ⚽ الرياضة والترفيه والفصل
+          <span>⌄</span>
+      </summary>
+
+      <div class="school-year-content">
+
+          <label>
+              <input type="checkbox">
+              حجز كورة / جيم (ساعة)
+          </label>
+          <textarea placeholder="اكتب تفاصيل حجز الكورة أو الجيم"></textarea>
+          <br><br>
+
+          <label>
+              <input type="checkbox">
+              تمشية (مشي بالقدم / عجلة) (ساعة)
+          </label>
+          <textarea placeholder="اكتب تفاصيل التمشية أو ركوب العجلة"></textarea>
+          <br><br>
+
+          <label>
+              <input type="checkbox">
+              بيس / فيسبوك (نصف ساعة)
+          </label>
+          <textarea placeholder="اكتب تفاصيل الترفيه ووقت الراحة"></textarea>
+
+      </div>
+  </details>
+</section>
 </div>
 </section>
 <section class="card" id="dailySummary">
@@ -308,6 +665,162 @@ input[type="text"] {
         <span id="monthPercent">0%</span>
     </p>
   </section>
+  <section class="card" id="booksSection">
+    <h2>📚 الكتب المستخدمة</h2>
+
+    <details class="school-year-details">
+        <summary class="school-year-button">
+            🎓 سنة تانية بكالوريا
+            <span>⌄</span>
+        </summary>
+
+        <div class="school-year-content">
+            <h3>📘 الترم الأول</h3>
+
+            <div class="card">
+                <h3>عربي</h3>
+                <textarea data-book="y2-t1-arabic-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-arabic-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-arabic-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>إنجليزي</h3>
+                <textarea data-book="y2-t1-english-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-english-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-english-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>تاريخ</h3>
+                <textarea data-book="y2-t1-history-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-history-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-history-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>برمجة</h3>
+                <textarea data-book="y2-t1-programming-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-programming-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t1-programming-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <h3>📗 الترم الثاني</h3>
+
+            <div class="card">
+                <h3>عربي</h3>
+                <textarea data-book="y2-t2-arabic-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-arabic-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-arabic-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>إنجليزي</h3>
+                <textarea data-book="y2-t2-english-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-english-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-english-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>تاريخ</h3>
+                <textarea data-book="y2-t2-history-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-history-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-history-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>برمجة</h3>
+                <textarea data-book="y2-t2-programming-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-programming-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y2-t2-programming-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+        </div>
+    </details>
+
+    <details class="school-year-details">
+        <summary class="school-year-button">
+            🎓 سنة تالتة بكالوريا
+            <span>⌄</span>
+        </summary>
+
+        <div class="school-year-content">
+            <h3>📘 الترم الأول</h3>
+
+            <div class="card">
+                <h3>رياضة</h3>
+                <textarea data-book="y3-t1-math-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t1-math-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t1-math-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t1-math-4" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>فيزياء</h3>
+                <textarea data-book="y3-t1-physics-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t1-physics-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t1-physics-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t1-physics-4" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>الدين</h3>
+                <textarea data-book="y3-t1-religion-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <h3>📗 الترم الثاني</h3>
+
+            <div class="card">
+                <h3>رياضة</h3>
+                <textarea data-book="y3-t2-math-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t2-math-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t2-math-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t2-math-4" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>فيزياء</h3>
+                <textarea data-book="y3-t2-physics-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t2-physics-2" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t2-physics-3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                <textarea data-book="y3-t2-physics-4" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+
+            <div class="card">
+                <h3>الدين</h3>
+                <textarea data-book="y3-t2-religion-1" placeholder="اكتب ملاحظاتك هنا"></textarea>
+            </div>
+        </div>
+    </details>
+  </section>
+  
+<section class="card" id="personalNotesSection">
+    <details class="school-year-details">
+        <summary class="school-year-button">
+            📝 مساحتي الخاصة
+            <span>⌄</span>
+        </summary>
+
+        <div class="school-year-content">
+            <h3>اكتب كل اللي في بالك</h3>
+
+            <p>
+                أفكارك، خواطرك، أهدافك، خططك،
+                أو أي حاجة حابب تكتبها.
+            </p>
+
+            <textarea
+                id="personalNotes"
+                placeholder="اكتب هنا براحتك... كل اللي في بالك ليه مساحة."
+                style="width:100%; min-height:250px; padding:12px; font-size:16px; resize:vertical;"
+            ></textarea>
+
+            <p id="personalNotesStatus">
+                ملاحظاتك محفوظة على هذا الجهاز.
+            </p>
+        </div>
+    </details>
+</section>
+
 </main>
 <style>
     body {
@@ -321,6 +834,83 @@ input[type="text"] {
     h1 {
         color: #17365d;
     }
+  /* فنون إدارة الوقت */
+.time-management {
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 18px;
+    background: #f8f5ff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+.time-management > details > summary {
+    cursor: pointer;
+    padding: 17px;
+    border-radius: 13px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #4338ca, #9333ea);
+    text-align: center;
+}
+
+.time-quote {
+    margin: 15px 0;
+    padding: 16px;
+    border-radius: 13px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff1c9, #ffe0e8);
+}
+
+.time-quote h3 {
+    margin-top: 0;
+    color: #9a3412;
+}
+
+.time-quote p {
+    font-weight: bold;
+    color: #7c2d12;
+    line-height: 1.8;
+}
+
+.time-item {
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: white;
+    border-right: 5px solid;
+}
+
+.time-item summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 8px;
+}
+
+.time-item p {
+    line-height: 1.8;
+    margin: 10px 8px 5px;
+}
+
+.time-item.planning {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.time-item.priorities {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.time-item.realistic {
+    border-color: #d97706;
+    background: #fffbeb;
+}
+
+.time-item.persistence {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
 </style>
   <div class="calendar-box">
     <h2>📅 المخطط السنوي</h2>
@@ -393,13 +983,32 @@ function updateDays() {
 
     updateDate();
 }
+function updateSchoolYearButtons() {
+    const selectedDate = new Date(
+        Number(yearSelect.value),
+        Number(monthSelect.value),
+        1
+    );
 
+    const year2Start = new Date(2026, 7, 1);
+    const year2End = new Date(2027, 5, 1);
+
+    const year3Start = new Date(2027, 6, 1);
+    const year3End = new Date(2028, 5, 1);
+
+    document.getElementById("year2Section").hidden =
+        !(selectedDate >= year2Start && selectedDate <= year2End);
+
+    document.getElementById("year3Section").hidden =
+        !(selectedDate >= year3Start && selectedDate <= year3End);
+    }
 function updateDate() {
     selectedDate.textContent =
         "اليوم المختار: " +
         daySelect.value + " " +
         months[Number(monthSelect.value)] + " " +
         yearSelect.value;
+  updateSchoolYearButtons();
 }
 
 yearSelect.addEventListener("change", updateDays);
@@ -576,6 +1185,82 @@ function importBackup() {
 
     reader.readAsText(file);
 }
+    // حفظ ملاحظات الكتب
+function saveBooksNotes() {
+    const books = {};
+
+    document.querySelectorAll("#booksSection textarea[data-book]").forEach(field => {
+        books[field.dataset.book] = field.value;
+    });
+
+    localStorage.setItem("wazir-books-notes", JSON.stringify(books));
+
+    const status = document.getElementById("booksSaveStatus");
+    if (status) {
+        status.textContent = "تم حفظ ملاحظات الكتب.";
+    }
+}
+
+// تحميل ملاحظات الكتب
+function loadBooksNotes() {
+    const savedBooks = localStorage.getItem("wazir-books-notes");
+
+    if (!savedBooks) return;
+
+    try {
+        const books = JSON.parse(savedBooks);
+
+        document.querySelectorAll("#booksSection textarea[data-book]").forEach(field => {
+            field.value = books[field.dataset.book] || "";
+        });
+
+    } catch (error) {
+        console.error("خطأ في تحميل ملاحظات الكتب:", error);
+    }
+}
+
+// الحفظ عند الكتابة
+document.addEventListener("input", function(event) {
+    if (event.target.matches("#booksSection textarea[data-book]")) {
+        saveBooksNotes();
+    }
+});
+
+// تحميل الملاحظات عند فتح الموقع
+loadBooksNotes();
+    // تحميل الملاحظات الشخصية
+function loadPersonalNotes() {
+    const savedNotes = localStorage.getItem("wazir-personal-notes");
+    const notesField = document.getElementById("personalNotes");
+
+    if (notesField && savedNotes !== null) {
+        notesField.value = savedNotes;
+    }
+}
+
+// حفظ الملاحظات الشخصية تلقائيًا
+function savePersonalNotes() {
+    const notesField = document.getElementById("personalNotes");
+    const status = document.getElementById("personalNotesStatus");
+
+    if (!notesField) return;
+
+    localStorage.setItem("wazir-personal-notes", notesField.value);
+
+    if (status) {
+        status.textContent = "تم حفظ ملاحظاتك تلقائيًا.";
+    }
+}
+
+// تشغيل الحفظ عند الكتابة
+document.addEventListener("input", function(event) {
+    if (event.target.id === "personalNotes") {
+        savePersonalNotes();
+    }
+});
+
+// تحميل الملاحظات عند فتح الموقع
+loadPersonalNotes();
       </script>
 </body>
 </html>

@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DayCraft</title>
+    <title>Wazir Study Planner</title>
   <style>
     .cards {
         display: grid;
@@ -28,265 +27,788 @@
         color: #555;
     }
     main {
-    max-width: 1000px;
-    margin: auto;
-}
+        max-width: 1000px;
+        margin: auto;
+    }
 
-header {
-    background-color: #17365d;
-    color: white;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-}
+    header {
+        background-color: #17365d;
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
 
-header h1 {
-    color: white;
-}
+    header h1 {
+        color: white;
+    }
 
-section.card {
-    margin: 20px 0;
-    text-align: right;
-    line-height: 2;
-}
+    section.card {
+        margin: 20px 0;
+        text-align: right;
+        line-height: 2;
+    }
 
-section.card h2 {
-    color: #17365d;
-    border-bottom: 2px solid #e5eaf0;
-    padding-bottom: 10px;
-}
+    section.card h2 {
+        color: #17365d;
+        border-bottom: 2px solid #e5eaf0;
+        padding-bottom: 10px;
+    }
 
-section.card label {
-    display: inline-block;
-    margin: 5px 8px;
-}
+    section.card label {
+        display: inline-block;
+        margin: 5px 8px;
+    }
+
     .calendar-box {
-    background-color: white;
-    padding: 20px;
-    margin: 20px auto;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-    max-width: 1000px;
-    text-align: center;
-}
+        background-color: white;
+        padding: 20px;
+        margin: 20px auto;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        max-width: 1000px;
+        text-align: center;
+    }
 
-.calendar-box h2 {
-    color: #17365d;
-}
+    .calendar-box h2 {
+        color: #17365d;
+    }
 
-.calendar-box select {
-    padding: 10px;
-    margin: 8px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-}
+    .calendar-box select {
+        padding: 10px;
+        margin: 8px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
     textarea {
-    display: block;
-    width: 100%;
-    min-height: 90px;
-    box-sizing: border-box;
-    margin: 10px 0;
-    padding: 12px;
-    border: 1px solid #d5dce5;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    resize: vertical;
-    direction: rtl;
-}
+        display: block;
+        width: 100%;
+        min-height: 90px;
+        box-sizing: border-box;
+        margin: 10px 0;
+        padding: 12px;
+        border: 1px solid #d5dce5;
+        border-radius: 10px;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        resize: vertical;
+        direction: rtl;
+    }
 
-textarea:focus {
-    outline: none;
-    border-color: #17365d;
-}
+    textarea:focus {
+        outline: none;
+        border-color: #17365d;
+    }
 
-input[type="text"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    margin: 8px 0;
-    border: 1px solid #d5dce5;
-    border-radius: 8px;
-    font-size: 15px;
-    direction: rtl;
-}
+    input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #d5dce5;
+        border-radius: 8px;
+        font-size: 15px;
+        direction: rtl;
+    }
+
     /* ومضات للنجاح والاستمرار */
-.success-quotes {
-    margin-top: 22px;
-    padding: 15px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #f5f3ff, #fff7ed);
-}
+    .success-quotes {
+        margin-top: 22px;
+        padding: 15px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #f5f3ff, #fff7ed);
+    }
 
-.success-quotes h3 {
-    text-align: center;
-    color: #6d28d9;
-    margin-bottom: 18px;
-    font-size: 20px;
-}
+    .success-quotes h3 {
+        text-align: center;
+        color: #6d28d9;
+        margin-bottom: 18px;
+        font-size: 20px;
+    }
 
-.success-quote {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 12px 0;
-    padding: 15px;
-    border-radius: 13px;
-    line-height: 1.9;
-    font-weight: bold;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
-}
+    .success-quote {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 12px 0;
+        padding: 15px;
+        border-radius: 13px;
+        line-height: 1.9;
+        font-weight: bold;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+    }
 
-.success-quote span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: white;
-    font-weight: bold;
-}
+    .success-quote span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: white;
+        font-weight: bold;
+    }
 
-.q1 { background: #e0f2fe; color: #075985; }
-.q2 { background: #fef3c7; color: #92400e; }
-.q3 { background: #ede9fe; color: #5b21b6; }
-.q4 { background: #dcfce7; color: #166534; }
-.q5 { background: #fce7f3; color: #9d174d; }
-.q6 { background: #dbeafe; color: #1e40af; }
-.q7 { background: #ffedd5; color: #9a3412; }
-.q8 { background: #f3e8ff; color: #7e22ce; }
-.q9 { background: #ccfbf1; color: #115e59; }
-.q10 { background: #fee2e2; color: #991b1b; }
-.q11 { background: #e5e7eb; color: #374151; }
+    .q1 { background: #e0f2fe; color: #075985; }
+    .q2 { background: #fef3c7; color: #92400e; }
+    .q3 { background: #ede9fe; color: #5b21b6; }
+    .q4 { background: #dcfce7; color: #166534; }
+    .q5 { background: #fce7f3; color: #9d174d; }
+    .q6 { background: #dbeafe; color: #1e40af; }
+    .q7 { background: #ffedd5; color: #9a3412; }
+    .q8 { background: #f3e8ff; color: #7e22ce; }
+    .q9 { background: #ccfbf1; color: #115e59; }
+    .q10 { background: #fee2e2; color: #991b1b; }
+    .q11 { background: #e5e7eb; color: #374151; }
+
     /* زر سنة تانية بكالوريا */
-.school-year-wrapper {
-    margin: 25px 0;
-}
+    .school-year-wrapper {
+        margin: 25px 0;
+    }
 
-.school-year-details {
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
-}
+    .school-year-details {
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    }
 
-.school-year-button {
-    list-style: none;
-    cursor: pointer;
-    padding: 25px 18px;
-    background: linear-gradient(135deg, #4338ca, #7c3aed);
-    color: white;
-    font-size: 23px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-}
+    .school-year-button {
+        list-style: none;
+        cursor: pointer;
+        padding: 25px 18px;
+        background: linear-gradient(135deg, #4338ca, #7c3aed);
+        color: white;
+        font-size: 23px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
 
-.school-year-button::-webkit-details-marker {
-    display: none;
-}
+    .school-year-button::-webkit-details-marker {
+        display: none;
+    }
 
-.school-year-button span {
-    font-size: 28px;
-    transition: transform 0.3s;
-}
+    .school-year-button span {
+        font-size: 28px;
+        transition: transform 0.3s;
+    }
 
-.school-year-details[open] .school-year-button span {
-    transform: rotate(180deg);
-}
+    .school-year-details[open] .school-year-button span {
+        transform: rotate(180deg);
+    }
 
-.school-year-content {
-    padding: 12px;
-}
+    .school-year-content {
+        padding: 12px;
+    }
     
-.dua-card {
-    background: linear-gradient(145deg, #145A46, #1D7058);
-    border: 2px solid #D6B96C;
-    border-radius: 18px;
-    padding: 20px;
-    color: #FFFFFF;
-    box-shadow: 0 5px 15px rgba(20, 90, 70, 0.2);
-}
+    .dua-card {
+        background: linear-gradient(145deg, #145A46, #1D7058);
+        border: 2px solid #D6B96C;
+        border-radius: 18px;
+        padding: 20px;
+        color: #FFFFFF;
+        box-shadow: 0 5px 15px rgba(20, 90, 70, 0.2);
+    }
 
-.dua-card h2 {
-    color: #F8E7B0;
-    text-align: center;
-    border-bottom: 2px solid #D6B96C;
-    padding-bottom: 12px;
-}
+    .dua-card h2 {
+        color: #F8E7B0;
+        text-align: center;
+        border-bottom: 2px solid #D6B96C;
+        padding-bottom: 12px;
+    }
 
-.dua-card p {
-    background: rgba(255, 255, 255, 0.10);
-    border-right: 4px solid #D6B96C;
-    border-radius: 10px;
-    padding: 12px;
-    line-height: 1.9;
-    margin: 12px 0;
-    color: #FFFFFF;
-}
+    .dua-card p {
+        background: rgba(255, 255, 255, 0.10);
+        border-right: 4px solid #D6B96C;
+        border-radius: 10px;
+        padding: 12px;
+        line-height: 1.9;
+        margin: 12px 0;
+        color: #FFFFFF;
+    }
     
-.prayer-card {
-    background: linear-gradient(145deg, #183B68, #24558A);
-    border: 2px solid #D6B96C;
-    border-radius: 18px;
-    padding: 20px;
-    color: white;
-    box-shadow: 0 5px 15px rgba(24, 59, 104, 0.2);
-}
+    .prayer-card {
+        background: linear-gradient(145deg, #183B68, #24558A);
+        border: 2px solid #D6B96C;
+        border-radius: 18px;
+        padding: 20px;
+        color: white;
+        box-shadow: 0 5px 15px rgba(24, 59, 104, 0.2);
+    }
 
-.prayer-card h2 {
-    color: #F8E7B0;
-    text-align: center;
-    border-bottom: 2px solid #D6B96C;
-    padding-bottom: 12px;
-}
+    .prayer-card h2 {
+        color: #F8E7B0;
+        text-align: center;
+        border-bottom: 2px solid #D6B96C;
+        padding-bottom: 12px;
+    }
 
-.prayer-card label {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.10);
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 10px;
-    color: white;
-}
+    .prayer-card label {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.10);
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 10px;
+        color: white;
+    }
 
-.prayer-card input[type="checkbox"] {
-    accent-color: #E5C46B;
-}
+    .prayer-card input[type="checkbox"] {
+        accent-color: #E5C46B;
+    }
 
+    .azkar-card {
+        background: linear-gradient(145deg, #49336F, #70549A);
+        border: 2px solid #D8C9E8;
+        border-radius: 18px;
+        padding: 20px;
+        color: white;
+        box-shadow: 0 5px 15px rgba(73, 51, 111, 0.2);
+    }
 
-.azkar-card {
-    background: linear-gradient(145deg, #49336F, #70549A);
-    border: 2px solid #D8C9E8;
-    border-radius: 18px;
-    padding: 20px;
-    color: white;
-    box-shadow: 0 5px 15px rgba(73, 51, 111, 0.2);
-}
+    .azkar-card h2 {
+        color: #E8DDF5;
+        text-align: center;
+        border-bottom: 2px solid #D8C9E8;
+        padding-bottom: 12px;
+    }
 
-.azkar-card h2 {
-    color: #E8DDF5;
-    text-align: center;
-    border-bottom: 2px solid #D8C9E8;
-    padding-bottom: 12px;
-}
+    .azkar-card label {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 10px;
+        color: white;
+    }
 
-.azkar-card label {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.12);
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 10px;
-    color: white;
-}
+    .azkar-card input[type="checkbox"] {
+        accent-color: #D8C9E8;
+    }
 
-.azkar-card input[type="checkbox"] {
-    accent-color: #D8C9E8;
-}
+    .welcome-card {
+        background: linear-gradient(145deg, #ffffff, #f1f5ff);
+        border: 3px solid #d5dce5;
+        border-right: 9px solid #17365d;
+        border-radius: 28px;
+        padding: 25px 15px;
+        margin: 35px 0;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    .welcome-card h2 {
+        color: #17365d;
+        font-size: 27px;
+        margin-bottom: 30px;
+    }
+
+    .welcome-items {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .welcome-item {
+        background: #eef1ff;
+        border: 2px solid #d5d9f3;
+        color: #17365d;
+        border-radius: 20px;
+        padding: 15px 20px;
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .welcome-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .welcome-message {
+        background: #fff3c4;
+        border: 2px solid #f5df83;
+        color: #85501d;
+        border-radius: 20px;
+        padding: 18px;
+        font-size: 19px;
+        font-weight: bold;
+        line-height: 1.9;
+        width: 90%;
+        box-sizing: border-box;
+    }
+
+    .lesson-manager { border: 1px solid #e7eaf3; }
+    .lesson-list { display: grid; gap: 14px; margin: 14px 0; }
+    .lesson-card { background: #fff; border: 1px solid #d8dce5; border-radius: 24px; padding: 20px; box-shadow: 0 5px 14px rgba(20,35,60,.05); }
+    .lesson-card h3 { text-align: right; font-size: 21px; margin: 0 0 18px; color: #17365d; }
+    .lesson-card .lesson-title { font-weight: bold; }
+    .lesson-meta { display:grid; gap:14px; margin-bottom:18px; }
+    .lesson-meta input { width:100%; box-sizing:border-box; min-height:58px; border:2px solid #e0e0e0; border-radius:16px; padding:12px 16px; background:#fff; font:inherit; text-align:right; }
+    .lesson-row { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 9px 0; }
+    .lesson-row textarea { width:100%; min-height:88px; box-sizing:border-box; border:2px solid #e0e0e0; border-radius:16px; padding:14px; font:inherit; text-align:right; resize:vertical; }
+    .lesson-row label { display: block; }
+    .lesson-row input[type=checkbox] { width:25px; height:25px; }
+    .delete-lesson-btn { display:block; margin:20px 0 0 auto; border:0; border-radius:14px; padding:14px 22px; background:#dc3545; color:#fff; font:inherit; cursor:pointer; }
+    .add-lesson-btn { border: 0; border-radius: 10px; padding: 12px 18px; background: #4338ca; color: white; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .add-lesson-btn:active { transform: scale(.98); }
+
+    /* تنقّل صفحات الأيام */
+    .day-page-navigation {
+        max-width: 1000px;
+        margin: 18px auto 12px;
+        padding: 14px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 14px rgba(0,0,0,.08);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 10px;
+    }
+    .day-page-navigation button {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: #4338ca;
+        color: #fff;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+        min-height: 46px;
+    }
+    .day-page-navigation button:active { transform: scale(.97); }
+    .day-page-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+    }
+    .day-page-date {
+        font-weight: bold;
+        color: #17365d;
+        font-size: 17px;
+        text-align: center;
+    }
+    .quick-selects {
+        display: flex;
+        gap: 4px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .day-page-picker {
+        padding: 6px 8px;
+        border: 1px solid #d5dce5;
+        border-radius: 9px;
+        font: inherit;
+        font-size: 14px;
+        background: #f8fafc;
+        color: #17365d;
+        font-weight: bold;
+    }
+    #dailyContent { transform-origin: center top; backface-visibility: hidden; }
+    #dailyContent.page-turn-next { animation: pageTurnNext .32s ease; }
+    #dailyContent.page-turn-prev { animation: pageTurnPrev .32s ease; }
+    @keyframes pageTurnNext {
+        0% { opacity: .55; transform: perspective(900px) rotateY(-5deg) translateX(18px); }
+        100% { opacity: 1; transform: perspective(900px) rotateY(0) translateX(0); }
+    }
+    @keyframes pageTurnPrev {
+        0% { opacity: .55; transform: perspective(900px) rotateY(5deg) translateX(-18px); }
+        100% { opacity: 1; transform: perspective(900px) rotateY(0) translateX(0); }
+    }
+    @media (max-width: 480px) {
+        .day-page-navigation { padding: 10px; gap: 6px; }
+        .day-page-navigation button { padding: 10px 8px; font-size: 14px; }
+        .day-page-date { font-size: 15px; }
+        .day-page-picker { padding: 5px 6px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #dailyContent.page-turn-next, #dailyContent.page-turn-prev { animation: none; }
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        color: #17365d;
+    }
+
+    /* فنون إدارة الوقت */
+    .time-management {
+        margin: 20px 0;
+        padding: 15px;
+        border-radius: 18px;
+        background: #f8f5ff;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    }
+
+    .time-management > details > summary {
+        cursor: pointer;
+        padding: 17px;
+        border-radius: 13px;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        background: linear-gradient(135deg, #4338ca, #9333ea);
+        text-align: center;
+    }
+
+    .time-quote {
+        margin: 15px 0;
+        padding: 16px;
+        border-radius: 13px;
+        text-align: center;
+        background: linear-gradient(135deg, #fff1c9, #ffe0e8);
+    }
+
+    .time-quote h3 {
+        margin-top: 0;
+        color: #9a3412;
+    }
+
+    .time-quote p {
+        font-weight: bold;
+        color: #7c2d12;
+        line-height: 1.8;
+    }
+
+    .time-item {
+        margin: 12px 0;
+        padding: 12px;
+        border-radius: 12px;
+        background: white;
+        border-right: 5px solid;
+    }
+
+    .time-item summary {
+        cursor: pointer;
+        font-weight: bold;
+        padding: 8px;
+    }
+
+    .time-item p {
+        line-height: 1.8;
+        margin: 10px 8px 5px;
+    }
+
+    .time-item.planning { border-color: #2563eb; background: #eff6ff; }
+    .time-item.priorities { border-color: #16a34a; background: #f0fdf4; }
+    .time-item.realistic { border-color: #d97706; background: #fffbeb; }
+    .time-item.persistence { border-color: #dc2626; background: #fef2f2; }
+  
+    /* إشعارات المهام المكتوبة حتى الضغط على مربع الاختيار */
+    .task-reminder-bar {
+        max-width: 1000px;
+        margin: 16px auto;
+        padding: 16px 20px;
+        background: #ffffff;
+        border: 2px solid #d5dce5;
+        border-right: 6px solid #4338ca;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        text-align: right;
+    }
+    .task-reminder-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .task-reminder-title {
+        font-weight: bold;
+        color: #17365d;
+        font-size: 17px;
+    }
+    .task-reminder-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    .task-reminder-btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 8px 14px;
+        background: #4338ca;
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .task-reminder-btn.secondary {
+        background: #eef1ff;
+        color: #17365d;
+        border: 1px solid #cbd5e1;
+    }
+    .task-reminder-select {
+        padding: 7px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font: inherit;
+        font-size: 14px;
+        background: #f8fafc;
+        color: #17365d;
+    }
+    .task-reminder-status {
+        font-size: 13px;
+        color: #555;
+        margin: 6px 0 10px;
+    }
+    .pending-task-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+    }
+    .pending-task-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: 12px;
+        font-size: 14px;
+        color: #78350f;
+    }
+    .pending-task-text {
+        flex: 1;
+        word-break: break-word;
+    }
+    .pending-task-jump {
+        border: 0;
+        border-radius: 8px;
+        padding: 6px 10px;
+        background: #17365d;
+        color: #fff;
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .toast-container {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        max-width: 460px;
+        margin: 0 auto;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+    }
+    .reminder-toast {
+        pointer-events: auto;
+        background: #17365d;
+        color: #ffffff;
+        border: 2px solid #D6B96C;
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+        text-align: right;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+    .reminder-toast-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-weight: bold;
+        color: #F8E7B0;
+        margin-bottom: 6px;
+    }
+    .reminder-toast-close {
+        background: transparent;
+        border: 0;
+        color: #fff;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 4px;
+    }
+
+  
+    /* تحسين الألوان والتناسق البصري للموقع */
+    :root {
+        --bg-page: #eef3f9;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f8fafc;
+        --ink-primary: #142b4c;
+        --ink-secondary: #475569;
+        --border-soft: #dce5f0;
+        --accent-indigo: #4338ca;
+        --accent-violet: #6d28d9;
+        --accent-gold: #d6b96c;
+    }
+
+    body {
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        background: linear-gradient(180deg, #eef3f9 0%, #f6f8fc 55%, #eef2f7 100%);
+        color: var(--ink-primary);
+    }
+
+    header {
+        background: linear-gradient(135deg, #132c4e 0%, #1e4273 55%, #3730a3 100%);
+        box-shadow: 0 10px 26px rgba(19, 44, 78, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    header p {
+        color: #e2e8f0;
+        margin-bottom: 0;
+    }
+
+    .card,
+    .calendar-box,
+    .day-page-navigation,
+    .lesson-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-soft);
+        box-shadow: 0 6px 18px rgba(20, 43, 76, 0.06);
+    }
+
+    .card h2,
+    .card h3,
+    .calendar-box h2,
+    .lesson-card h3 {
+        color: var(--ink-primary);
+    }
+
+    .card p {
+        color: var(--ink-secondary);
+    }
+
+    .welcome-card {
+        background: linear-gradient(145deg, #ffffff 0%, #f3f6ff 100%);
+        border: 2px solid #d7e0f0;
+        border-right: 9px solid #1e4273;
+        box-shadow: 0 10px 24px rgba(20, 43, 76, 0.08);
+    }
+
+    .welcome-item {
+        background: linear-gradient(180deg, #f5f7ff 0%, #e9eeff 100%);
+        border: 1.5px solid #cfd9fa;
+        color: #16325b;
+        box-shadow: 0 2px 8px rgba(67, 56, 202, 0.06);
+    }
+
+    .welcome-message {
+        background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        border: 1.5px solid #f5d061;
+        color: #7c3f0c;
+        box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+    }
+
+    .school-year-details {
+        border: 1px solid var(--border-soft);
+        box-shadow: 0 8px 20px rgba(20, 43, 76, 0.08);
+    }
+
+    .school-year-button {
+        background: linear-gradient(135deg, #3730a3 0%, #5b21b6 55%, #7e22ce 100%);
+    }
+
+    .school-year-content {
+        background: linear-gradient(180deg, #fafbff 0%, #f3f6fb 100%);
+    }
+
+    .lesson-meta input,
+    .lesson-row textarea,
+    textarea,
+    input[type="text"] {
+        background-color: #ffffff;
+        border-color: #cbd5e1;
+        color: var(--ink-primary);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lesson-meta input:focus,
+    .lesson-row textarea:focus,
+    textarea:focus,
+    input[type="text"]:focus {
+        border-color: #4338ca;
+        box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+    }
+
+    .add-lesson-btn,
+    .day-page-navigation button,
+    .task-reminder-btn,
+    .calendar-box button {
+        background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+        color: #ffffff;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(67, 56, 202, 0.18);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .add-lesson-btn:hover,
+    .day-page-navigation button:hover,
+    .task-reminder-btn:hover,
+    .calendar-box button:hover {
+        filter: brightness(1.05);
+    }
+
+    .task-reminder-btn.secondary {
+        background: #eef2ff;
+        color: #1e3a8a;
+        border: 1px solid #c7d2fe;
+        box-shadow: none;
+    }
+
+    .delete-lesson-btn {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+    }
+
+    .day-page-picker,
+    .calendar-box select,
+    .task-reminder-select {
+        background-color: var(--bg-subtle);
+        border: 1px solid #cbd5e1;
+        color: var(--ink-primary);
+    }
+
+    #dailySummary {
+        background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+        border-right: 6px solid #2563eb;
+    }
+
+    #monthlySummary {
+        background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+        border-right: 6px solid #7c3aed;
+    }
+
+    .pending-task-item {
+        background: linear-gradient(135deg, #fffbeb 0%, #fef9c3 100%);
+        border-color: #facc15;
+        color: #713f12;
+    }
 
   </style>
 </head>
@@ -299,13 +821,39 @@ input[type="text"] {
 </header>
 
 <main>
-    <section>
-        <h2>مرحبًا بك في مخططك اليومي</h2>
-        <p>كل يوم فرصة جديدة للنجاح والإنجاز.</p>
-    </section>
-  <section class="cards">
-
     
+<section class="welcome-card">
+    <h2>مرحبًا بك في مخططك اليومي</h2>
+
+    <div class="welcome-items">
+        <div class="welcome-item">
+            ✨ توكل على الله
+        </div>
+
+        <div class="welcome-item">
+            📖 ابدأ بسم الله الرحمن الرحيم
+        </div>
+
+        <div class="welcome-item">
+            🤍 صلِّ على النبي (صلى الله عليه وسلم)
+        </div>
+
+        <div class="welcome-row">
+            <div class="welcome-item">
+                🌿 الراحة
+            </div>
+
+            <div class="welcome-item">
+                📿 استغفر الله 
+            </div>
+        </div>
+
+        <div class="welcome-message">
+            🎯 خلّي نيتك إن مذاكرتك تكون سببًا في نفع نفسك والناس
+        </div>
+    </div>
+</section>
+
 <section class="card time-management">
     <details>
         <summary>⏳ فنون إدارة الوقت</summary>
@@ -328,344 +876,251 @@ input[type="text"] {
         <details class="time-item realistic">
             <summary>⚖️ الواقعية</summary>
             <p>ضع أهدافًا تناسب وقتك وقدرتك، وقسّم المهام الكبيرة إلى خطوات صغيرة.</p>
-          
         </details>
 
         <details class="time-item persistence">
             <summary>🔥 الإصرار على تنفيذ الأهداف (قد المسؤولية)</summary>
             <p>تحمّل مسؤولية أهدافك، واستمر في تنفيذها خطوة بخطوة.</p>
-          
         </details>
-      <div class="success-quotes">
-    <h3>🌟 ومضات للنجاح والاستمرار</h3>
 
-    <div class="success-quote q1">
-        <span>١</span>
-        ليس هناك سلم كهربائي يصعد بك إلى النجاح، بل يجب عليك أن تصعد بنفسك.
-    </div>
+        <div class="success-quotes">
+            <h3>🌟 ومضات للنجاح والاستمرار</h3>
 
-    <div class="success-quote q2">
-        <span>٢</span>
-        لا تحسبن المجد تمرًا أنت آكله... لن تبلغ المجد حتى تلعق الصبر مرًّا.
-    </div>
+            <div class="success-quote q1">
+                <span>١</span>
+                ليس هناك سلم كهربائي يصعد بك إلى النجاح، بل يجب عليك أن تصعد بنفسك.
+            </div>
 
-    <div class="success-quote q3">
-        <span>٣</span>
-        اجتهد كأن النجاح يحتاج منك كل جهدك، وتوكّل على الله كأن الأمر كله بيده، واعبد الله كأنك تراه.
-    </div>
+            <div class="success-quote q2">
+                <span>٢</span>
+                لا تحسبن المجد تمرًا أنت آكله... لن تبلغ المجد حتى تلعق الصبر مرًّا.
+            </div>
 
-    <div class="success-quote q4">
-        <span>٤</span>
-        احرص على ما ينفعك، واستعن بالله ولا تعجز.
-    </div>
+            <div class="success-quote q3">
+                <span>٣</span>
+                اجتهد كأن النجاح يحتاج منك كل جهدك، وتوكّل على الله كأن الأمر كله بيده، واعبد الله كأنك تراه.
+            </div>
 
-    <div class="success-quote q5">
-        <span>٥</span>
-        من سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة.
-    </div>
+            <div class="success-quote q4">
+                <span>٤</span>
+                احرص على ما ينفعك، واستعن بالله ولا تعجز.
+            </div>
 
-    <div class="success-quote q6">
-        <span>٦</span>
-        إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.
-    </div>
+            <div class="success-quote q5">
+                <span>٥</span>
+                من سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة.
+            </div>
 
-    <div class="success-quote q7">
-        <span>٧</span>
-        لا تنتظر أن تشعر بالحماس كل يوم؛ اجعل لك نظامًا ثابتًا.
-    </div>
+            <div class="success-quote q6">
+                <span>٦</span>
+                إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.
+            </div>
 
-    <div class="success-quote q8">
-        <span>٨</span>
-        إذا فاتك يوم، ارجع في اليوم التالي ولا تجعل يومًا ضائعًا يتحول إلى أسبوع.
-    </div>
+            <div class="success-quote q7">
+                <span>٧</span>
+                لا تنتظر أن تشعر بالحماس كل يوم؛ اجعل لك نظامًا ثابتًا.
+            </div>
 
-    <div class="success-quote q9">
-        <span>٩</span>
-        لا تقارن بدايتك بنهاية الآخرين.
-    </div>
+            <div class="success-quote q8">
+                <span>٨</span>
+                إذا فاتك يوم، ارجع في اليوم التالي ولا تجعل يومًا ضائعًا يتحول إلى أسبوع.
+            </div>
 
-    <div class="success-quote q10">
-        <span>١٠</span>
-        اجعل أهدافك واضحة، وخطواتك صغيرة، واستمرارك طويلًا.
-    </div>
+            <div class="success-quote q9">
+                <span>٩</span>
+                لا تقارن بدايتك بنهاية الآخرين.
+            </div>
 
-    <div class="success-quote q11">
-        <span>١١</span>
-        لا تجعل نتيجة واحدة تحكم على مستقبلك كله.
-    </div>
-      </div>
-    </details>
-</section>
+            <div class="success-quote q10">
+                <span>١٠</span>
+                اجعل أهدافك واضحة، وخطواتك صغيرة، واستمرارك طويلًا.
+            </div>
 
-  <div id="dailyContent">
-
-<section class="card dua-card">
-    <h2>🤲 الأدعية</h2>
-
-    <p>• اللهم إني أسألك علم النبيين وحفظ المرسلين والملائكة المقربين.</p>
-
-    <p>• وقل ربِّ زدني علمًا.</p>
-
-    <p>• ربِّ اشرح لي صدري ويسِّر لي أمري.</p>
-
-    <p>• اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا.</p>
-</section>
-
-
-<section class="card prayer-card">
-    <h2>🕌 الصلوات</h2>
-
-    <label><input type="checkbox"> الفجر</label><br>
-    <label><input type="checkbox"> الضحى</label><br>
-    <label><input type="checkbox"> الظهر</label><br>
-    <label><input type="checkbox"> العصر</label><br>
-    <label><input type="checkbox"> المغرب</label><br>
-    <label><input type="checkbox"> العشاء</label><br>
-    <label><input type="checkbox"> قيام الليل والوتر</label>
-</section>
-
-
-
-<section class="card azkar-card">
-    <h2>📿 الأذكار</h2>
-
-    <label><input type="checkbox"> أذكار الصباح</label><br>
-    <label><input type="checkbox"> أذكار المساء</label><br>
-    <label><input type="checkbox"> أذكار النوم</label>
-</section>
-
-
-<section class="school-year-wrapper" id="year2Section">
-    <details class="school-year-details">
-        <summary class="school-year-button">
-            🎓 سنة تانية بكالوريا
-            <span>⌄</span>
-        </summary>
-        <div class="school-year-content">
-
-<section class="card">
-    <h2>الحصص والمذاكرة</h2>
-
-    <div class="card">
-        <h3>عربي — محمد صلاح</h3>
-        <label><input type="checkbox"> الحصة الأولى</label>
-        <label><input type="checkbox"> الحصة الثانية</label>
-        <label><input type="checkbox"> الحصة الثالثة</label>
-        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
-    </div>
-  
-    <div class="card">
-        <h3>عربي — إيهاب منير</h3>
-        <label><input type="checkbox"> الحصة الأولى</label>
-        <label><input type="checkbox"> الحصة الثانية</label>
-        <label><input type="checkbox"> الحصة الثالثة</label>
-        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
-        <textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
-        <textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
-    </div>
-
-
-    <div class="card">
-        <h3>إنجليزي — محمود رضوان</h3>
-        <label><input type="checkbox"> الحصة الأولى</label>
-        <label><input type="checkbox"> الحصة الثانية</label>
-        <label><input type="checkbox"> الحصة الثالثة</label>
-        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
-    </div>
-
-    <div class="card">
-        <h3>إنجليزي — أحمد عاطف</h3>
-        <label><input type="checkbox"> الحصة الأولى</label>
-        <label><input type="checkbox"> الحصة الثانية</label>
-        <label><input type="checkbox"> الحصة الثالثة</label>
-        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
-    </div>
-
-    <div class="card">
-        <h3>تاريخ — عبدالحفيظ</h3>
-        <label><input type="checkbox"> الحصة الأولى</label>
-        <label><input type="checkbox"> الحصة الثانية</label>
-        <label><input type="checkbox"> الحصة الثالثة</label>
-        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
-    </div>
-
-    <div class="card">
-        <h3>برمجة — أمل</h3>
-        <label><input type="checkbox"> الحصة الأولى</label>
-        <label><input type="checkbox"> الحصة الثانية</label>
-        <label><input type="checkbox"> الحصة الثالثة</label>
-        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
-    </div>
-
-    <div class="card">
-        <h3>برمجة — محمد غنيم</h3>
-        <label><input type="checkbox"> الحصة الأولى</label>
-        <label><input type="checkbox"> الحصة الثانية</label>
-        <label><input type="checkbox"> الحصة الثالثة</label>
-        <textarea placeholder="ملاحظات المحاضرة الأولى"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثانية"></textarea>
-<textarea placeholder="ملاحظات المحاضرة الثالثة"></textarea>
-    </div>
-  </section>
-  <section class="card">
-    <h2>📝 التقييمات الوزارية والمنصات التعليمية</h2>
-
-<label><input type="checkbox"> عربي</label>
-<input type="text" placeholder="اكتب ملاحظاتك هنا">
-<br><br>
-    <label><input type="checkbox"> إنجليزي</label>
-<input type="text" placeholder="اكتب ملاحظاتك هنا">
-<br><br>
-    <label><input type="checkbox"> تاريخ</label>
-<input type="text" placeholder="اكتب ملاحظاتك هنا">
-<br><br>
-    <label><input type="checkbox"> برمجة</label>
-<input type="text" placeholder="اكتب ملاحظاتك هنا">
-<br><br>
-    <label><input type="checkbox"> منصة البرمجة أكواد</label>
-<input type="text" placeholder="اكتب ملاحظاتك هنا">
-<br><br>
-    <label><input type="checkbox"> منصة الثقافة المالية</label>
-<input type="text" placeholder="اكتب ملاحظاتك هنا">
-<br><br>
-  </section>
-                  </div>
-    </details>
-</section>
-    <section class="school-year-wrapper" id="year3Section">
-    <details class="school-year-details">
-        <summary class="school-year-button">
-            🎓 سنة تالتة بكالوريا
-            <span>⌄</span>
-        </summary>
-
-        <div class="school-year-content">
-
-            <section class="card">
-                <h2>📚 حصص المذاكرة</h2>
-
-                <div class="card">
-                    <h3>رياضة — محمد نجيب</h3>
-                    <label><input type="checkbox"> الحصة الأولى</label>
-                    <textarea placeholder="ملاحظات الحصة الأولى"></textarea>
-                    <label><input type="checkbox"> الحصة الثانية</label>
-                    <textarea placeholder="ملاحظات الحصة الثانية"></textarea>
-                    <label><input type="checkbox"> الحصة الثالثة</label>
-                    <textarea placeholder="ملاحظات الحصة الثالثة"></textarea>
-                    <label><input type="checkbox"> الحصة الرابعة</label>
-                    <textarea placeholder="ملاحظات الحصة الرابعة"></textarea>
-                </div>
-
-                <div class="card">
-                    <h3>فيزياء — محمد عبد المعبود</h3>
-                    <label><input type="checkbox"> الحصة الأولى</label>
-                    <textarea placeholder="ملاحظات الحصة الأولى"></textarea>
-                    <label><input type="checkbox"> الحصة الثانية</label>
-                    <textarea placeholder="ملاحظات الحصة الثانية"></textarea>
-                    <label><input type="checkbox"> الحصة الثالثة</label>
-                    <textarea placeholder="ملاحظات الحصة الثالثة"></textarea>
-                    <label><input type="checkbox"> الحصة الرابعة</label>
-                    <textarea placeholder="ملاحظات الحصة الرابعة"></textarea>
-                </div>
-
-                <div class="card">
-                    <h3>فيزياء — شكري يحيى</h3>
-                    <label><input type="checkbox"> الحصة الأولى</label>
-                    <textarea placeholder="ملاحظات الحصة الأولى"></textarea>
-                    <label><input type="checkbox"> الحصة الثانية</label>
-                    <textarea placeholder="ملاحظات الحصة الثانية"></textarea>
-                    <label><input type="checkbox"> الحصة الثالثة</label>
-                    <textarea placeholder="ملاحظات الحصة الثالثة"></textarea>
-                    <label><input type="checkbox"> الحصة الرابعة</label>
-                    <textarea placeholder="ملاحظات الحصة الرابعة"></textarea>
-                </div>
-
-                <div class="card">
-                    <h3>الدين</h3>
-                    <label><input type="checkbox"> الحصة الأولى</label>
-                    <textarea placeholder="ملاحظات حصة الدين"></textarea>
-                </div>
-            </section>
-
-            <section class="card">
-    <h2>📝 التقييمات الوزارية</h2>
-
-    <label><input type="checkbox"> تقييم الرياضة</label>
-    <textarea placeholder="ملاحظات تقييم الرياضة"></textarea>
-
-    <label><input type="checkbox"> تقييم الفيزياء</label>
-    <textarea placeholder="ملاحظات تقييم الفيزياء"></textarea>
-
-    <label><input type="checkbox"> تقييم الدين</label>
-    <textarea placeholder="ملاحظات تقييم الدين"></textarea>
-            </section>
-
+            <div class="success-quote q11">
+                <span>١١</span>
+                لا تجعل نتيجة واحدة تحكم على مستقبلك كله.
+            </div>
         </div>
     </details>
+</section>
+
+<section class="day-page-navigation" aria-label="التنقل بين الأيام">
+    <button type="button" id="previousDayBtn">‹ اليوم السابق</button>
+    <div class="day-page-center">
+        <div class="day-page-date" id="pageDateLabel">تاريخ اليوم</div>
+        <div class="quick-selects">
+            <select class="day-page-picker" id="quickDaySelect" aria-label="اليوم"></select>
+            <select class="day-page-picker" id="quickMonthSelect" aria-label="الشهر"></select>
+            <select class="day-page-picker" id="quickYearSelect" aria-label="السنة"></select>
+        </div>
+    </div>
+    <button type="button" id="nextDayBtn">اليوم التالي ›</button>
+</section>
+
+
+<section class="task-reminder-bar" id="taskReminderBar" aria-label="إشعارات المهام المكتوبة">
+    <div class="task-reminder-header">
+        <div class="task-reminder-title">🔔 تذكير المهام المكتوبة (<span id="pendingTaskCount">0</span> متبقية)</div>
+        <div class="task-reminder-controls">
+            <button type="button" class="task-reminder-btn" id="enableNotificationsBtn">تفعيل إشعارات الجهاز</button>
+            <select class="task-reminder-select" id="reminderIntervalSelect" aria-label="تكرار الإشعار">
+                <option value="5">كل 5 دقائق</option>
+                <option value="15">كل 15 دقيقة</option>
+                <option value="30" selected>كل 30 دقيقة</option>
+                <option value="60">كل ساعة</option>
+            </select>
+            <button type="button" class="task-reminder-btn secondary" id="remindNowBtn">تنبيه الآن</button>
+        </div>
+    </div>
+    <p class="task-reminder-status" id="notificationStatusText">يستمر التذكير بالمهام المكتوبة في حصص المذاكرة وملاحظات التقييمات والمنصات حتى تضغط على مربع الاختيار الخاص بها.</p>
+    <ul class="pending-task-list" id="pendingTaskList"></ul>
+</section>
+<div class="toast-container" id="reminderToastContainer" aria-live="polite"></div>
+
+<div id="dailyContent">
+
+    <section class="card dua-card">
+        <h2>🤲 الأدعية</h2>
+
+        <p>• اللهم إني أسألك فهم النبيين وحفظ المرسلين وإلهام الملائكة المقربين.</p>
+
+        <p>• وقل ربِّ زدني علمًا.</p>
+
+        <p>• ربِّ اشرح لي صدري ويسِّر لي أمري.</p>
+
+        <p>• اللهم إني أسألك علمًا نافعًا، وفهمًا واسعًا، وحفظًا ثابتًا.</p>
+
+        <p>• اللهم لا سهل إلا ما جعلته سهلًا، فأنت تجعل الحزن إذا شئت سهلًا.</p>
     </section>
-    <details class="school-year-details">
-      <summary class="school-year-button">
-          ⚽ الرياضة والترفيه والفصل
-          <span>⌄</span>
-      </summary>
 
-      <div class="school-year-content">
+    <section class="card prayer-card">
+        <h2>🕌 الصلوات</h2>
 
-          <label>
-              <input type="checkbox">
-              حجز كورة / جيم (ساعة)
-          </label>
-          <textarea placeholder="اكتب تفاصيل حجز الكورة أو الجيم"></textarea>
-          <br><br>
+        <label><input type="checkbox"> الفجر</label><br>
+        <label><input type="checkbox"> الضحى</label><br>
+        <label><input type="checkbox"> الظهر</label><br>
+        <label><input type="checkbox"> العصر</label><br>
+        <label><input type="checkbox"> المغرب</label><br>
+        <label><input type="checkbox"> العشاء</label><br>
+        <label><input type="checkbox"> قيام الليل والوتر</label>
+    </section>
 
-          <label>
-              <input type="checkbox">
-              تمشية (مشي بالقدم / عجلة) (ساعة)
-          </label>
-          <textarea placeholder="اكتب تفاصيل التمشية أو ركوب العجلة"></textarea>
-          <br><br>
+    <section class="card azkar-card">
+        <h2>📿 الأذكار</h2>
 
-          <label>
-              <input type="checkbox">
-              بيس / فيسبوك (نصف ساعة)
-          </label>
-          <textarea placeholder="اكتب تفاصيل الترفيه ووقت الراحة"></textarea>
+        <label><input type="checkbox"> أذكار الصباح</label><br>
+        <label><input type="checkbox"> أذكار المساء</label><br>
+        <label><input type="checkbox"> قِرَاءَةُ الْقُرْآنِ </label>
+    </section>
 
-      </div>
-  </details>
-</section>
+    <section class="school-year-wrapper" id="year2Section">
+        <details class="school-year-details">
+            <summary class="school-year-button">
+                🎓 سنة تانية بكالوريا
+                <span>⌄</span>
+            </summary>
+            <div class="school-year-content">
+                <section class="card lesson-manager" data-lesson-year="year2">
+                    <h2>الحصص والمذاكرة</h2>
+                    <div class="lesson-list" id="year2Lessons"></div>
+                    <button type="button" class="add-lesson-btn" onclick="addLessonCard('year2')">＋ إضافة كارت جديد</button>
+                </section>
+                <section class="card evaluation-section">
+                    <h2>📝 التقييمات الوزارية والمنصات التعليمية</h2>
+
+                    <label><input type="checkbox"> عربي</label>
+                    <input type="text" placeholder="اكتب ملاحظاتك هنا">
+                    <br><br>
+                    <label><input type="checkbox"> إنجليزي</label>
+                    <input type="text" placeholder="اكتب ملاحظاتك هنا">
+                    <br><br>
+                    <label><input type="checkbox"> تاريخ</label>
+                    <input type="text" placeholder="اكتب ملاحظاتك هنا">
+                    <br><br>
+                    <label><input type="checkbox"> برمجة</label>
+                    <input type="text" placeholder="اكتب ملاحظاتك هنا">
+                    <br><br>
+                    <label><input type="checkbox"> منصة البرمجة أكواد</label>
+                    <input type="text" placeholder="اكتب ملاحظاتك هنا">
+                    <br><br>
+                    <label><input type="checkbox"> منصة الثقافة المالية</label>
+                    <input type="text" placeholder="اكتب ملاحظاتك هنا">
+                    <br><br>
+                </section>
+            </div>
+        </details>
+    </section>
+
+    <section class="school-year-wrapper" id="year3Section">
+        <details class="school-year-details">
+            <summary class="school-year-button">
+                🎓 سنة تالتة بكالوريا
+                <span>⌄</span>
+            </summary>
+            <div class="school-year-content">
+                <section class="card lesson-manager" data-lesson-year="year3">
+                    <h2>📚 حصص المذاكرة</h2>
+                    <div class="lesson-list" id="year3Lessons"></div>
+                    <button type="button" class="add-lesson-btn" onclick="addLessonCard('year3')">＋ إضافة كارت جديد</button>
+                </section>
+                <section class="card evaluation-section">
+                    <h2>📝 التقييمات الوزارية</h2>
+                    <label><input type="checkbox"> تقييم الرياضة</label><textarea placeholder="ملاحظات تقييم الرياضة"></textarea>
+                    <label><input type="checkbox"> تقييم الفيزياء</label><textarea placeholder="ملاحظات تقييم الفيزياء"></textarea>
+                    <label><input type="checkbox"> تقييم الدين</label><textarea placeholder="ملاحظات تقييم الدين"></textarea>
+                </section>
+            </div>
+        </details>
+    </section>
+
+    <section class="school-year-wrapper">
+        <details class="school-year-details">
+            <summary class="school-year-button">
+                ⚽ الرياضة والترفيه والفصل
+                <span>⌄</span>
+            </summary>
+
+            <div class="school-year-content">
+                <label>
+                    <input type="checkbox">
+                    حجز كورة / جيم (ساعة)
+                </label>
+                <textarea placeholder="اكتب تفاصيل حجز الكورة أو الجيم"></textarea>
+                <br><br>
+
+                <label>
+                    <input type="checkbox">
+                    تمشية (مشي بالقدم / عجلة) (ساعة)
+                </label>
+                <textarea placeholder="اكتب تفاصيل التمشية أو ركوب العجلة"></textarea>
+                <br><br>
+
+                <label>
+                    <input type="checkbox">
+                    بيس / فيسبوك (نصف ساعة)
+                </label>
+                <textarea placeholder="اكتب تفاصيل الترفيه ووقت الراحة"></textarea>
+            </div>
+        </details>
+    </section>
+
 </div>
-</section>
+
 <section class="card" id="dailySummary">
     <h2>📊 ملخص إنجاز اليوم</h2>
     <p>المهام المنجزة: <span id="doneCount">0</span></p>
     <p>إجمالي المهام: <span id="totalCount">0</span></p>
     <p>نسبة الإنجاز: <span id="progressPercent">0%</span></p>
-  </section>
-  <section class="card" id="monthlySummary">
+</section>
+
+<section class="card" id="monthlySummary">
     <h2>📅 ملخص الإنجاز الشهري</h2>
-
     <p>أيام الشهر: <span id="monthDays">0</span></p>
+    <p>إجمالي المهام المنجزة: <span id="monthDone">0</span></p>
+    <p>نسبة الإنجاز الشهرية: <span id="monthPercent">0%</span></p>
+</section>
 
-    <p>إجمالي المهام المنجزة:
-        <span id="monthDone">0</span>
-    </p>
-
-    <p>نسبة الإنجاز الشهرية:
-        <span id="monthPercent">0%</span>
-    </p>
-  </section>
-  <section class="card" id="booksSection">
+<section class="card" id="booksSection">
     <h2>📚 الكتب المستخدمة</h2>
 
     <details class="school-year-details">
@@ -737,7 +1192,7 @@ input[type="text"] {
         </div>
     </details>
 
-    <details class="school-year-details">
+    <details class="school-year-details" style="margin-top: 15px;">
         <summary class="school-year-button">
             🎓 سنة تالتة بكالوريا
             <span>⌄</span>
@@ -791,7 +1246,7 @@ input[type="text"] {
             </div>
         </div>
     </details>
-  </section>
+</section>
   
 <section class="card" id="personalNotesSection">
     <details class="school-year-details">
@@ -822,97 +1277,8 @@ input[type="text"] {
 </section>
 
 </main>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        margin: 0;
-        padding: 20px;
-        text-align: center;
-    }
 
-    h1 {
-        color: #17365d;
-    }
-  /* فنون إدارة الوقت */
-.time-management {
-    margin: 20px 0;
-    padding: 15px;
-    border-radius: 18px;
-    background: #f8f5ff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
-}
-
-.time-management > details > summary {
-    cursor: pointer;
-    padding: 17px;
-    border-radius: 13px;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    background: linear-gradient(135deg, #4338ca, #9333ea);
-    text-align: center;
-}
-
-.time-quote {
-    margin: 15px 0;
-    padding: 16px;
-    border-radius: 13px;
-    text-align: center;
-    background: linear-gradient(135deg, #fff1c9, #ffe0e8);
-}
-
-.time-quote h3 {
-    margin-top: 0;
-    color: #9a3412;
-}
-
-.time-quote p {
-    font-weight: bold;
-    color: #7c2d12;
-    line-height: 1.8;
-}
-
-.time-item {
-    margin: 12px 0;
-    padding: 12px;
-    border-radius: 12px;
-    background: white;
-    border-right: 5px solid;
-}
-
-.time-item summary {
-    cursor: pointer;
-    font-weight: bold;
-    padding: 8px;
-}
-
-.time-item p {
-    line-height: 1.8;
-    margin: 10px 8px 5px;
-}
-
-.time-item.planning {
-    border-color: #2563eb;
-    background: #eff6ff;
-}
-
-.time-item.priorities {
-    border-color: #16a34a;
-    background: #f0fdf4;
-}
-
-.time-item.realistic {
-    border-color: #d97706;
-    background: #fffbeb;
-}
-
-.time-item.persistence {
-    border-color: #dc2626;
-    background: #fef2f2;
-}
-</style>
-  <div class="calendar-box">
+<div class="calendar-box">
     <h2>📅 المخطط السنوي</h2>
 
     <label for="yearSelect">السنة:</label>
@@ -925,8 +1291,9 @@ input[type="text"] {
     <select id="daySelect"></select>
 
     <p id="selectedDate"></p>
-  </div>
-  <div class="calendar-box">
+</div>
+
+<div class="calendar-box">
     <h2>💾 النسخة الاحتياطية</h2>
 
     <button onclick="exportBackup()">حفظ نسخة احتياطية</button>
@@ -936,331 +1303,921 @@ input[type="text"] {
     <input type="file" id="backupFile" accept=".json">
 
     <button onclick="importBackup()">استعادة نسخة احتياطية</button>
-  </div>
-  <script>
-const yearSelect = document.getElementById("yearSelect");
-const monthSelect = document.getElementById("monthSelect");
-const daySelect = document.getElementById("daySelect");
-const selectedDate = document.getElementById("selectedDate");
+</div>
 
-const months = [
-    "يناير", "فبراير", "مارس", "أبريل",
-    "مايو", "يونيو", "يوليو", "أغسطس",
-    "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
-];
+<script>
+(() => {
+  "use strict";
 
-for (let year = 2020; year <= 2040; year++) {
-    let option = document.createElement("option");
-    option.value = year;
-    option.textContent = year;
-    yearSelect.appendChild(option);
-}
+  const yearSelect = document.getElementById("yearSelect");
+  const monthSelect = document.getElementById("monthSelect");
+  const daySelect = document.getElementById("daySelect");
+  const selectedDate = document.getElementById("selectedDate");
+  const dailyContent = document.getElementById("dailyContent");
+  const months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  let activeDateKey = null;
 
-months.forEach((month, index) => {
-    let option = document.createElement("option");
-    option.value = index;
-    option.textContent = month;
-    monthSelect.appendChild(option);
-});
+  const pageDateLabel = document.getElementById("pageDateLabel");
+  const quickDaySelect = document.getElementById("quickDaySelect");
+  const quickMonthSelect = document.getElementById("quickMonthSelect");
+  const quickYearSelect = document.getElementById("quickYearSelect");
+  const previousDayBtn = document.getElementById("previousDayBtn");
+  const nextDayBtn = document.getElementById("nextDayBtn");
 
-yearSelect.value = new Date().getFullYear();
-monthSelect.value = new Date().getMonth();
-daySelect.value = new Date().getDate();
+  for (let year = 2020; year <= 2040; year++) {
+    [yearSelect, quickYearSelect].forEach(sel => {
+      if (!sel) return;
+      const option = document.createElement("option");
+      option.value = year;
+      option.textContent = year;
+      sel.appendChild(option);
+    });
+  }
 
-function updateDays() {
-    const year = Number(yearSelect.value);
-    const month = Number(monthSelect.value);
-    const totalDays = new Date(year, month + 1, 0).getDate();
+  months.forEach((month, index) => {
+    [monthSelect, quickMonthSelect].forEach(sel => {
+      if (!sel) return;
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent = month;
+      sel.appendChild(option);
+    });
+  });
 
-    daySelect.innerHTML = "";
+  const today = new Date();
+  yearSelect.value = today.getFullYear();
+  monthSelect.value = today.getMonth();
+  if (quickYearSelect) quickYearSelect.value = today.getFullYear();
+  if (quickMonthSelect) quickMonthSelect.value = today.getMonth();
 
-    for (let day = 1; day <= totalDays; day++) {
-        let option = document.createElement("option");
-        option.value = day;
-        option.textContent = day;
-        daySelect.appendChild(option);
+  const lessonDefaults = {
+    year2: [],
+    year3: []
+  };
+
+  function saveCustomLessonCards(yearKey) {
+    const list = document.getElementById(yearKey + "Lessons");
+    if (!list) return;
+    const cards = [...list.querySelectorAll(":scope > .lesson-card")].map(card => ({
+      subject: card.querySelector("[data-meta='subject']")?.value || "",
+      teacher: card.querySelector("[data-meta='teacher']")?.value || "",
+      time: card.querySelector("[data-meta='time']")?.value || "",
+      count: card.querySelectorAll(".lesson-row").length,
+      lessons: [...card.querySelectorAll(".lesson-row")].map(row => ({
+        done: !!row.querySelector("input[type='checkbox']")?.checked,
+        note: row.querySelector("textarea")?.value || ""
+      }))
+    }));
+    localStorage.setItem("wazir-custom-lessons-" + yearKey, JSON.stringify(cards));
+  }
+
+  function refreshLessonCardTitles(yearKey) {
+    const list = document.getElementById(yearKey + "Lessons");
+    if (!list) return;
+    [...list.querySelectorAll(":scope > .lesson-card")].forEach((card, index) => {
+      const heading = card.querySelector(".lesson-title");
+      if (heading) heading.textContent = "📚 كارت الحصة " + (index + 1);
+    });
+  }
+
+  function createLessonCard(yearKey, item = {}) {
+    const list = document.getElementById(yearKey + "Lessons");
+    if (!list) return;
+    const card = document.createElement("div");
+    card.className = "lesson-card";
+    const heading = document.createElement("h3");
+    heading.className = "lesson-title";
+    heading.textContent = "📚 كارت الحصة " + (list.querySelectorAll(":scope > .lesson-card").length + 1);
+    card.appendChild(heading);
+
+    const meta = document.createElement("div");
+    meta.className = "lesson-meta";
+    [["subject", "اسم المادة", item.subject || item.title || ""], ["teacher", "اسم المدرس", item.teacher || ""], ["time", "الموعد", item.time || ""]].forEach(([key, placeholder, value]) => {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "lesson-meta-input";
+      input.dataset.meta = key;
+      input.placeholder = placeholder;
+      input.value = value;
+      input.addEventListener("input", () => saveCustomLessonCards(yearKey));
+      meta.appendChild(input);
+    });
+    card.appendChild(meta);
+
+    const labels = ["1", "2", "3", "4"];
+    const defaultCount = yearKey === "year3" ? 4 : 3;
+    const count = Math.max(1, Math.min(4, Number(item.count) || defaultCount));
+    for (let i = 1; i <= count; i++) {
+      const savedLesson = Array.isArray(item.lessons) ? item.lessons[i - 1] || {} : {};
+      const row = document.createElement("div");
+      row.className = "lesson-row";
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !!savedLesson.done;
+      checkbox.addEventListener("change", () => saveCustomLessonCards(yearKey));
+      label.appendChild(checkbox);
+      const note = document.createElement("textarea");
+      note.placeholder = "تفاصيل الحصة " + labels[i - 1];
+      note.value = savedLesson.note || "";
+      note.addEventListener("input", () => saveCustomLessonCards(yearKey));
+      row.appendChild(label);
+      row.appendChild(note);
+      card.appendChild(row);
     }
 
-    updateDate();
-}
-function updateSchoolYearButtons() {
-    const selectedDate = new Date(
-        Number(yearSelect.value),
-        Number(monthSelect.value),
-        1
-    );
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "delete-lesson-btn";
+    remove.textContent = "حذف الكارت";
+    remove.addEventListener("click", () => {
+      card.remove();
+      refreshLessonCardTitles(yearKey);
+      saveCustomLessonCards(yearKey);
+      saveDay();
+    });
+    card.appendChild(remove);
+    list.appendChild(card);
+  }
 
+  function loadCustomLessonCards() {
+    ["year2", "year3"].forEach(yearKey => {
+      try {
+        const custom = JSON.parse(localStorage.getItem("wazir-custom-lessons-" + yearKey) || "[]");
+        const limit = yearKey === "year2" ? 10 : 7;
+        if (Array.isArray(custom)) custom.slice(0, limit).forEach(item => {
+          if (item && typeof item === "object") createLessonCard(yearKey, item);
+          else if (typeof item === "string") createLessonCard(yearKey, { title: item });
+        });
+        refreshLessonCardTitles(yearKey);
+      } catch (error) {
+        console.warn("تعذر تحميل الكروت الإضافية:", error);
+      }
+    });
+  }
+
+  window.addLessonCard = function (yearKey) {
+    if (yearKey !== "year2" && yearKey !== "year3") return;
+    const list = document.getElementById(yearKey + "Lessons");
+    if (!list) return;
+    const limit = yearKey === "year2" ? 10 : 7;
+    const currentCount = list.querySelectorAll(":scope > .lesson-card").length;
+    if (currentCount >= limit) {
+      alert(yearKey === "year2" ? "وصلت للحد الأقصى: 10 كروت لسنة تانية." : "وصلت للحد الأقصى: 7 كروت لسنة تالتة.");
+      return;
+    }
+    createLessonCard(yearKey, { count: yearKey === "year3" ? 4 : 3 });
+    saveCustomLessonCards(yearKey);
+    saveDay();
+  };
+
+  Object.entries(lessonDefaults).forEach(([yearKey, cards]) => {
+    cards.forEach(card => createLessonCard(yearKey, card));
+  });
+  loadCustomLessonCards();
+
+  function getDateKey() {
+    return `${yearSelect.value}-${String(Number(monthSelect.value) + 1).padStart(2, "0")}-${String(daySelect.value).padStart(2, "0")}`;
+  }
+
+  function updateSchoolYearButtons() {
+    const selectedMonth = new Date(Number(yearSelect.value), Number(monthSelect.value), 1);
     const year2Start = new Date(2026, 7, 1);
     const year2End = new Date(2027, 5, 1);
-
     const year3Start = new Date(2027, 6, 1);
     const year3End = new Date(2028, 5, 1);
+    const year2 = document.getElementById("year2Section");
+    const year3 = document.getElementById("year3Section");
+    if (year2) year2.hidden = !(selectedMonth >= year2Start && selectedMonth <= year2End);
+    if (year3) year3.hidden = !(selectedMonth >= year3Start && selectedMonth <= year3End);
+  }
 
-    document.getElementById("year2Section").hidden =
-        !(selectedDate >= year2Start && selectedDate <= year2End);
-
-    document.getElementById("year3Section").hidden =
-        !(selectedDate >= year3Start && selectedDate <= year3End);
-    }
-function updateDate() {
-    selectedDate.textContent =
-        "اليوم المختار: " +
-        daySelect.value + " " +
-        months[Number(monthSelect.value)] + " " +
-        yearSelect.value;
-  updateSchoolYearButtons();
-}
-
-yearSelect.addEventListener("change", updateDays);
-monthSelect.addEventListener("change", updateDays);
-daySelect.addEventListener("change", updateDate);
-
-updateDays();
-    daySelect.value = new Date().getDate();
-updateDate();
-    const dailyContent = document.getElementById("dailyContent");
-
-function getDateKey() {
-    return yearSelect.value + "-" +
-        String(Number(monthSelect.value) + 1).padStart(2, "0") + "-" +
-        String(daySelect.value).padStart(2, "0");
-}
-    function saveDay() {
-    const data = {
-        checkboxes: [],
-        texts: []
-    };
-
-    dailyContent.querySelectorAll('input[type="checkbox"]').forEach(input => {
-        data.checkboxes.push(input.checked);
-    });
-
-    dailyContent.querySelectorAll('input[type="text"], textarea').forEach(input => {
-        data.texts.push(input.value);
-    });
-
-    localStorage.setItem("wazir-" + getDateKey(), JSON.stringify(data));
-    }
-    function loadDay() {
-    const saved = localStorage.getItem("wazir-" + getDateKey());
-
-    const data = saved
-        ? JSON.parse(saved)
-        : { checkboxes: [], texts: [] };
-
-    dailyContent.querySelectorAll('input[type="checkbox"]').forEach((input, index) => {
-        input.checked = data.checkboxes[index] || false;
-    });
-
-    dailyContent.querySelectorAll('input[type="text"], textarea').forEach((input, index) => {
-        input.value = data.texts[index] || "";
-    });
-    }
-function updateSummary() {
-    const checkboxes = dailyContent.querySelectorAll('input[type="checkbox"]');
-
-    const total = checkboxes.length;
-    let done = 0;
-
-    checkboxes.forEach(input => {
-        if (input.checked) {
-            done++;
-        }
-    });
-
-    const percent = total === 0
-        ? 0
-        : Math.round((done / total) * 100);
-
-    document.getElementById("doneCount").textContent = done;
-    document.getElementById("totalCount").textContent = total;
-    document.getElementById("progressPercent").textContent = percent + "%";
-}
-function updateMonthlySummary() {
+  function updateDays() {
     const year = Number(yearSelect.value);
     const month = Number(monthSelect.value);
+    const oldDay = Number(daySelect.value) || today.getDate();
+    const totalDays = new Date(year, month + 1, 0).getDate();
 
-    const days = new Date(year, month + 1, 0).getDate();
-    const tasksPerDay = dailyContent.querySelectorAll('input[type="checkbox"]').length;
-
-    let totalDone = 0;
-
-    for (let day = 1; day <= days; day++) {
-        const key = "wazir-" + year + "-" +
-            String(month + 1).padStart(2, "0") + "-" +
-            String(day).padStart(2, "0");
-
-        const saved = localStorage.getItem(key);
-
-        if (saved) {
-            const data = JSON.parse(saved);
-
-            if (Array.isArray(data.checkboxes)) {
-                totalDone += data.checkboxes.filter(Boolean).length;
-            } else if (Array.isArray(data)) {
-                totalDone += data.filter(Boolean).length;
-            }
-        }
-    }
-
-    const totalTasks = days * tasksPerDay;
-    const percent = totalTasks
-        ? Math.round(totalDone / totalTasks * 100)
-        : 0;
-
-    document.getElementById("monthDays").textContent = days;
-    document.getElementById("monthDone").textContent = totalDone;
-    document.getElementById("monthPercent").textContent = percent + "%";
-}
-
-yearSelect.addEventListener("change", updateMonthlySummary);
-monthSelect.addEventListener("change", updateMonthlySummary);
-dailyContent.addEventListener("change", updateMonthlySummary);
-dailyContent.addEventListener("change", updateSummary);
-
-yearSelect.addEventListener("change", updateSummary);
-monthSelect.addEventListener("change", updateSummary);
-daySelect.addEventListener("change", updateSummary);
-dailyContent.addEventListener("change", saveDay);
-dailyContent.addEventListener("input", saveDay);
-yearSelect.addEventListener("change", loadDay);
-monthSelect.addEventListener("change", loadDay);
-daySelect.addEventListener("change", loadDay);
-
-loadDay();
-    updateSummary();
-    updateMonthlySummary();
-    function exportBackup() {
-    const backup = {};
-
-    for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-
-        if (key.startsWith("wazir-")) {
-            backup[key] = localStorage.getItem(key);
-        }
-    }
-
-    const file = new Blob(
-        [JSON.stringify(backup, null, 2)],
-        { type: "application/json" }
-    );
-
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(file);
-    link.download = "Wazir-Backup.json";
-    link.click();
-
-    URL.revokeObjectURL(link.href);
-}
-
-function importBackup() {
-    const fileInput = document.getElementById("backupFile");
-    const file = fileInput.files[0];
-
-    if (!file) {
-        alert("اختر ملف النسخة الاحتياطية أولاً");
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function(event) {
-        try {
-            const backup = JSON.parse(event.target.result);
-
-            for (const key in backup) {
-                if (key.startsWith("wazir-")) {
-                    localStorage.setItem(key, backup[key]);
-                }
-            }
-
-            alert("تم استعادة النسخة الاحتياطية بنجاح");
-            location.reload();
-
-        } catch (error) {
-            alert("ملف النسخة الاحتياطية غير صالح");
-        }
-    };
-
-    reader.readAsText(file);
-}
-    // حفظ ملاحظات الكتب
-function saveBooksNotes() {
-    const books = {};
-
-    document.querySelectorAll("#booksSection textarea[data-book]").forEach(field => {
-        books[field.dataset.book] = field.value;
+    [daySelect, quickDaySelect].forEach(sel => {
+      if (!sel) return;
+      sel.innerHTML = "";
+      for (let day = 1; day <= totalDays; day++) {
+        const option = document.createElement("option");
+        option.value = day;
+        option.textContent = day;
+        sel.appendChild(option);
+      }
+      sel.value = String(Math.min(oldDay, totalDays));
     });
 
-    localStorage.setItem("wazir-books-notes", JSON.stringify(books));
+    updateDateAndLoad();
+  }
 
-    const status = document.getElementById("booksSaveStatus");
-    if (status) {
-        status.textContent = "تم حفظ ملاحظات الكتب.";
-    }
-}
+  function updateDateLabel() {
+    const date = new Date(Number(yearSelect.value), Number(monthSelect.value), Number(daySelect.value));
+    const label = `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+    selectedDate.textContent = `اليوم المختار: ${label}`;
+    if (pageDateLabel) pageDateLabel.textContent = label;
+    if (quickYearSelect) quickYearSelect.value = yearSelect.value;
+    if (quickMonthSelect) quickMonthSelect.value = monthSelect.value;
+    if (quickDaySelect) quickDaySelect.value = daySelect.value;
+    updateSchoolYearButtons();
+  }
 
-// تحميل ملاحظات الكتب
-function loadBooksNotes() {
-    const savedBooks = localStorage.getItem("wazir-books-notes");
+  function getDailyFields() {
+    return {
+      checkboxes: [...dailyContent.querySelectorAll('input[type="checkbox"]')],
+      texts: [...dailyContent.querySelectorAll('input[type="text"]:not(.lesson-meta-input), textarea')]
+    };
+  }
 
-    if (!savedBooks) return;
+  function hasText(el) {
+    return Boolean(el && typeof el.value === "string" && el.value.trim().length > 0);
+  }
 
+  function isSectionHidden(el) {
+    return Boolean(el && el.closest(".school-year-wrapper[hidden]"));
+  }
+
+  function computeTrackedTasksStats() {
+    let done = 0;
+    let total = 0;
+
+    // 1. الصلوات والأذكار (حسب مربع الاختيار)
+    const worshipBoxes = [
+      ...dailyContent.querySelectorAll('.prayer-card input[type="checkbox"], .azkar-card input[type="checkbox"]')
+    ];
+    total += worshipBoxes.length;
+    done += worshipBoxes.filter(box => box.checked).length;
+
+    // 2. حصص المذاكرة (حسب المكتوب في حقل النص وليس الفارغ)
+    const lessonRows = [...dailyContent.querySelectorAll('.lesson-manager .lesson-row')].filter(row => !isSectionHidden(row));
+    total += lessonRows.length;
+    done += lessonRows.filter(row => hasText(row.querySelector('textarea'))).length;
+
+    // 3. التقييمات الوزارية والمنصات التعليمية (حسب المكتوب في الملاحظات التي بجانب مربع الاختيار)
+    const evalSections = [...dailyContent.querySelectorAll('.evaluation-section')].filter(sec => !isSectionHidden(sec));
+    evalSections.forEach(sec => {
+      const boxes = [...sec.querySelectorAll('input[type="checkbox"]')];
+      boxes.forEach(box => {
+        total += 1;
+        let noteField = null;
+        let sibling = box.closest('label')?.nextElementSibling || box.nextElementSibling;
+        while (sibling) {
+          if (sibling.matches && sibling.matches('input[type="text"], textarea')) {
+            noteField = sibling;
+            break;
+          }
+          if (sibling.matches && sibling.matches('input[type="checkbox"], label')) {
+            break;
+          }
+          sibling = sibling.nextElementSibling;
+        }
+        if (hasText(noteField)) {
+          done += 1;
+        }
+      });
+    });
+
+    return { done, total };
+  }
+
+  function saveDay() {
+    if (!activeDateKey) return;
+    const fields = getDailyFields();
+    const trackedStats = computeTrackedTasksStats();
+    const data = {
+      version: 3,
+      checkboxes: fields.checkboxes.map(field => field.checked),
+      texts: fields.texts.map(field => field.value),
+      totalCheckboxes: fields.checkboxes.length,
+      trackedDone: trackedStats.done,
+      trackedTotal: trackedStats.total,
+      savedAt: new Date().toISOString()
+    };
     try {
-        const books = JSON.parse(savedBooks);
-
-        document.querySelectorAll("#booksSection textarea[data-book]").forEach(field => {
-            field.value = books[field.dataset.book] || "";
-        });
-
+      localStorage.setItem("wazir-" + activeDateKey, JSON.stringify(data));
     } catch (error) {
-        console.error("خطأ في تحميل ملاحظات الكتب:", error);
+      console.error("تعذر حفظ بيانات اليوم:", error);
     }
-}
+    updateSummary();
+    updateMonthlySummary();
+  }
 
-// الحفظ عند الكتابة
-document.addEventListener("input", function(event) {
-    if (event.target.matches("#booksSection textarea[data-book]")) {
-        saveBooksNotes();
+  function loadDay() {
+    activeDateKey = getDateKey();
+    let data = { checkboxes: [], texts: [] };
+    const saved = localStorage.getItem("wazir-" + activeDateKey);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) data.checkboxes = parsed;
+        else if (parsed && typeof parsed === "object") data = parsed;
+      } catch (error) {
+        console.warn("بيانات اليوم المحفوظة غير قابلة للقراءة:", error);
+      }
     }
-});
+    const fields = getDailyFields();
+    fields.checkboxes.forEach((field, index) => {
+      field.checked = Boolean(data.checkboxes && data.checkboxes[index]);
+    });
+    fields.texts.forEach((field, index) => {
+      field.value = data.texts && data.texts[index] != null ? data.texts[index] : "";
+    });
+    updateDateLabel();
+    updateSummary();
+    updateMonthlySummary();
+  }
 
-// تحميل الملاحظات عند فتح الموقع
-loadBooksNotes();
-    // تحميل الملاحظات الشخصية
-function loadPersonalNotes() {
-    const savedNotes = localStorage.getItem("wazir-personal-notes");
-    const notesField = document.getElementById("personalNotes");
+  function updateDateAndLoad() {
+    updateDateLabel();
+    loadDay();
+  }
 
-    if (notesField && savedNotes !== null) {
-        notesField.value = savedNotes;
+  function updateSummary() {
+    const { done, total } = computeTrackedTasksStats();
+    document.getElementById("doneCount").textContent = String(done);
+    document.getElementById("totalCount").textContent = String(total);
+    document.getElementById("progressPercent").textContent = (total ? Math.round(done / total * 100) : 0) + "%";
+  }
+
+  function updateMonthlySummary() {
+    const year = Number(yearSelect.value);
+    const month = Number(monthSelect.value);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    let totalDone = 0;
+    let totalTasks = 0;
+    let recordedDays = 0;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const key = `wazir-${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      try {
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object" && Number.isFinite(data.trackedDone) && Number.isFinite(data.trackedTotal)) {
+          recordedDays++;
+          totalDone += data.trackedDone;
+          totalTasks += data.trackedTotal;
+          continue;
+        }
+        const checks = Array.isArray(data) ? data : data.checkboxes;
+        if (!Array.isArray(checks)) continue;
+        recordedDays++;
+        totalDone += checks.filter(Boolean).length;
+        totalTasks += Number.isFinite(data.totalCheckboxes) ? data.totalCheckboxes : checks.length;
+      } catch (error) {
+        console.warn("تم تجاهل سجل يومي غير صالح:", key);
+      }
     }
-}
+    const percent = totalTasks ? Math.round(totalDone / totalTasks * 100) : 0;
+    document.getElementById("monthDays").textContent = `${recordedDays} من ${daysInMonth}`;
+    document.getElementById("monthDone").textContent = String(totalDone);
+    document.getElementById("monthPercent").textContent = percent + "%";
+  }
 
-// حفظ الملاحظات الشخصية تلقائيًا
-function savePersonalNotes() {
-    const notesField = document.getElementById("personalNotes");
+  function saveBooksNotes() {
+    const books = {};
+    document.querySelectorAll("#booksSection textarea[data-book]").forEach(field => {
+      books[field.dataset.book] = field.value;
+    });
+    localStorage.setItem("wazir-books-notes", JSON.stringify(books));
+    const status = document.getElementById("booksSaveStatus");
+    if (status) status.textContent = "تم حفظ ملاحظات الكتب.";
+  }
+
+  function loadBooksNotes() {
+    const raw = localStorage.getItem("wazir-books-notes");
+    if (!raw) return;
+    try {
+      const books = JSON.parse(raw);
+      document.querySelectorAll("#booksSection textarea[data-book]").forEach(field => {
+        field.value = books[field.dataset.book] || "";
+      });
+    } catch (error) {
+      console.warn("تعذر تحميل ملاحظات الكتب:", error);
+    }
+  }
+
+  function savePersonalNotes() {
+    const field = document.getElementById("personalNotes");
+    if (!field) return;
+    localStorage.setItem("wazir-personal-notes", field.value);
     const status = document.getElementById("personalNotesStatus");
+    if (status) status.textContent = "تم حفظ ملاحظاتك تلقائيًا.";
+  }
 
-    if (!notesField) return;
+  function loadPersonalNotes() {
+    const field = document.getElementById("personalNotes");
+    const saved = localStorage.getItem("wazir-personal-notes");
+    if (field && saved !== null) field.value = saved;
+  }
 
-    localStorage.setItem("wazir-personal-notes", notesField.value);
-
-    if (status) {
-        status.textContent = "تم حفظ ملاحظاتك تلقائيًا.";
+  window.exportBackup = function () {
+    const backup = { format: "Wazir-Backup", version: 2, createdAt: new Date().toISOString(), data: {} };
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith("wazir-")) backup.data[key] = localStorage.getItem(key);
     }
-}
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Wazir-Backup.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
-// تشغيل الحفظ عند الكتابة
-document.addEventListener("input", function(event) {
-    if (event.target.id === "personalNotes") {
-        savePersonalNotes();
+  window.importBackup = function () {
+    const fileInput = document.getElementById("backupFile");
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) { alert("اختر ملف النسخة الاحتياطية أولاً"); return; }
+    const reader = new FileReader();
+    reader.onload = function (event) {
+      try {
+        const backup = JSON.parse(event.target.result);
+        const entries = backup && backup.data && typeof backup.data === "object" ? backup.data : backup;
+        let restored = 0;
+        for (const [key, value] of Object.entries(entries)) {
+          if (key.startsWith("wazir-") && typeof value === "string") {
+            localStorage.setItem(key, value);
+            restored++;
+          }
+        }
+        if (!restored) throw new Error("empty backup");
+        alert(`تمت استعادة ${restored} عنصرًا من النسخة الاحتياطية. سيتم تحديث الموقع.`);
+        location.reload();
+      } catch (error) {
+        alert("ملف النسخة الاحتياطية غير صالح أو لا يحتوي على بيانات Wazir.");
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  function animatePage(direction) {
+    dailyContent.classList.remove("page-turn-next", "page-turn-prev");
+    void dailyContent.offsetWidth;
+    dailyContent.classList.add(direction === "next" ? "page-turn-next" : "page-turn-prev");
+    window.setTimeout(() => dailyContent.classList.remove("page-turn-next", "page-turn-prev"), 360);
+  }
+
+  function goToDate(date, direction = "next") {
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) return;
+    saveDay();
+    animatePage(direction);
+    yearSelect.value = String(date.getFullYear());
+    monthSelect.value = String(date.getMonth());
+    updateDays();
+    daySelect.value = String(date.getDate());
+    updateDateAndLoad();
+  }
+
+  function moveOneDay(amount) {
+    const current = new Date(Number(yearSelect.value), Number(monthSelect.value), Number(daySelect.value));
+    current.setDate(current.getDate() + amount);
+    goToDate(current, amount > 0 ? "next" : "prev");
+  }
+
+  yearSelect.addEventListener("change", () => { saveDay(); updateDays(); });
+  monthSelect.addEventListener("change", () => { saveDay(); updateDays(); });
+  daySelect.addEventListener("change", () => { saveDay(); updateDateAndLoad(); });
+
+  if (quickYearSelect) quickYearSelect.addEventListener("change", () => {
+    saveDay();
+    yearSelect.value = quickYearSelect.value;
+    updateDays();
+  });
+  if (quickMonthSelect) quickMonthSelect.addEventListener("change", () => {
+    saveDay();
+    monthSelect.value = quickMonthSelect.value;
+    updateDays();
+  });
+  if (quickDaySelect) quickDaySelect.addEventListener("change", () => {
+    saveDay();
+    daySelect.value = quickDaySelect.value;
+    updateDateAndLoad();
+  });
+
+  if (previousDayBtn) previousDayBtn.addEventListener("click", () => moveOneDay(-1));
+  if (nextDayBtn) nextDayBtn.addEventListener("click", () => moveOneDay(1));
+
+  let swipeStartX = null;
+  let swipeStartY = null;
+  dailyContent.addEventListener("touchstart", event => {
+    if (event.target.closest("input, textarea, select, button, summary, a")) {
+      swipeStartX = swipeStartY = null;
+      return;
     }
-});
+    const touch = event.changedTouches[0];
+    swipeStartX = touch.clientX;
+    swipeStartY = touch.clientY;
+  }, { passive: true });
+  dailyContent.addEventListener("touchend", event => {
+    if (swipeStartX === null || swipeStartY === null) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStartX;
+    const dy = touch.clientY - swipeStartY;
+    swipeStartX = swipeStartY = null;
+    if (Math.abs(dx) < 75 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    moveOneDay(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
-// تحميل الملاحظات عند فتح الموقع
-loadPersonalNotes();
-      </script>
+  dailyContent.addEventListener("change", event => {
+    if (event.target.matches('input[type="checkbox"]')) saveDay();
+  });
+  dailyContent.addEventListener("input", event => {
+    if (event.target.matches('input[type="text"], textarea')) {
+      const evalSec = event.target.closest('.evaluation-section');
+      if (evalSec) {
+        let prev = event.target.previousElementSibling;
+        while (prev) {
+          if (prev.matches && prev.matches('label')) {
+            const box = prev.querySelector('input[type="checkbox"]');
+            if (box) box.checked = event.target.value.trim().length > 0;
+            break;
+          }
+          prev = prev.previousElementSibling;
+        }
+      }
+      saveDay();
+    }
+  });
+  document.addEventListener("input", event => {
+    if (event.target.matches("#booksSection textarea[data-book]")) saveBooksNotes();
+    if (event.target.id === "personalNotes") savePersonalNotes();
+  });
+
+
+  // --- نظام الإشعارات المستمرة للمهام المكتوبة حتى الضغط على مربع الاختيار ---
+  const pendingTaskListEl = document.getElementById("pendingTaskList");
+  const pendingTaskCountEl = document.getElementById("pendingTaskCount");
+  const enableNotificationsBtn = document.getElementById("enableNotificationsBtn");
+  const reminderIntervalSelect = document.getElementById("reminderIntervalSelect");
+  const remindNowBtn = document.getElementById("remindNowBtn");
+  const notificationStatusText = document.getElementById("notificationStatusText");
+  const toastContainerEl = document.getElementById("reminderToastContainer");
+
+  let reminderTimerId = null;
+  const alertedTaskKeys = new Set();
+
+  function getLessonCheckboxForRow(row) {
+    if (!row) return null;
+    return row.querySelector('input[type="checkbox"]');
+  }
+
+  function getEvaluationCheckboxForField(field) {
+    if (!field) return null;
+    // Check if inside a label first
+    const parentLabel = field.closest("label");
+    if (parentLabel) {
+      const cb = parentLabel.querySelector('input[type="checkbox"]');
+      if (cb) return cb;
+    }
+    // Otherwise walk backwards among siblings to find the preceding label or checkbox
+    let prev = field.previousElementSibling;
+    while (prev) {
+      if (prev.matches && prev.matches("input[type='checkbox']")) return prev;
+      if (prev.matches && prev.matches("label")) {
+        const cb = prev.querySelector('input[type="checkbox"]');
+        if (cb) return cb;
+      }
+      if (prev.querySelector) {
+        const nestedCb = prev.querySelector('input[type="checkbox"]');
+        if (nestedCb) return nestedCb;
+      }
+      prev = prev.previousElementSibling;
+    }
+    return null;
+  }
+
+  function collectUncheckedWrittenTasks() {
+    const tasks = [];
+
+    // 1. حصص المذاكرة: أي حقل نص مكتوب فيه ولم يتم تحديد مربع الاختيار الخاص به
+    const lessonRows = [...dailyContent.querySelectorAll(".lesson-manager .lesson-row")];
+    lessonRows.forEach((row, idx) => {
+      if (row.closest(".school-year-wrapper[hidden]")) return;
+      const textarea = row.querySelector("textarea");
+      const checkbox = getLessonCheckboxForRow(row);
+      if (!textarea) return;
+      const textVal = textarea.value.trim();
+      if (!textVal) return;
+      const isChecked = Boolean(checkbox && checkbox.checked);
+      if (isChecked) return;
+
+      const card = row.closest(".lesson-card");
+      const subjectVal = card?.querySelector("[data-meta='subject']")?.value.trim() || "";
+      const cardTitle = card?.querySelector(".lesson-title")?.textContent.trim() || "حصة مذاكرة";
+      const labelPrefix = subjectVal ? `${cardTitle} (${subjectVal})` : `${cardTitle} #${idx + 1}`;
+      tasks.push({
+        id: `lesson-${activeDateKey || "day"}-${idx}-${textVal.slice(0, 30)}`,
+        sourceLabel: labelPrefix,
+        text: textVal,
+        targetEl: textarea
+      });
+    });
+
+    // 2. التقييمات الوزارية والمنصات التعليمية: أي ملاحظة مكتوبة بجانب مربع اختيار غير محدد
+    const yearSections = [...dailyContent.querySelectorAll(".school-year-wrapper")];
+    yearSections.forEach(sec => {
+      if (sec.hidden) return;
+      const cards = [...sec.querySelectorAll("section.card:not(.lesson-manager)")];
+      cards.forEach(card => {
+        const headingText = card.querySelector("h2")?.textContent.trim() || "التقييمات والمنصات";
+        const fields = [...card.querySelectorAll('input[type="text"]:not(.lesson-meta-input), textarea')];
+        fields.forEach((field, fIdx) => {
+          const textVal = field.value.trim();
+          if (!textVal) return;
+          const checkbox = getEvaluationCheckboxForField(field);
+          if (checkbox && checkbox.checked) return;
+
+          let itemName = "";
+          const cbLabel = checkbox ? checkbox.closest("label") : null;
+          if (cbLabel) {
+            itemName = cbLabel.textContent.trim();
+          }
+          const titlePart = itemName ? `${headingText} - ${itemName}` : `${headingText} #${fIdx + 1}`;
+          tasks.push({
+            id: `eval-${activeDateKey || "day"}-${titlePart}-${fIdx}-${textVal.slice(0, 30)}`,
+            sourceLabel: titlePart,
+            text: textVal,
+            targetEl: field
+          });
+        });
+      });
+    });
+
+    return tasks;
+  }
+
+  function showInAppToast(title, body) {
+    if (!toastContainerEl) return;
+    const toast = document.createElement("div");
+    toast.className = "reminder-toast";
+    const top = document.createElement("div");
+    top.className = "reminder-toast-top";
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = title;
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "reminder-toast-close";
+    closeBtn.setAttribute("aria-label", "إغلاق");
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", () => toast.remove());
+    top.appendChild(titleSpan);
+    top.appendChild(closeBtn);
+
+    const bodyDiv = document.createElement("div");
+    bodyDiv.textContent = body;
+
+    toast.appendChild(top);
+    toast.appendChild(bodyDiv);
+    toastContainerEl.appendChild(toast);
+
+    window.setTimeout(() => {
+      if (toast.isConnected) toast.remove();
+    }, 9000);
+  }
+
+  function playGentleBeep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        ctx.resume().catch(() => {});
+      }
+      const notes = [
+        { freq: 659.25, start: 0.0, duration: 0.16, peak: 0.16 },
+        { freq: 880.0,  start: 0.18, duration: 0.24, peak: 0.18 }
+      ];
+      let maxEnd = 0.45;
+      notes.forEach(n => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n.freq, ctx.currentTime + n.start);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + n.start);
+        gain.gain.exponentialRampToValueAtTime(n.peak, ctx.currentTime + n.start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + n.start + n.duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + n.start);
+        osc.stop(ctx.currentTime + n.start + n.duration + 0.02);
+        maxEnd = Math.max(maxEnd, n.start + n.duration + 0.06);
+      });
+      window.setTimeout(() => {
+        ctx.close().catch(() => {});
+      }, Math.ceil(maxEnd * 1000) + 120);
+    } catch (_) {}
+  }
+
+  function triggerTaskNotifications(forceAll = false) {
+    const pending = collectUncheckedWrittenTasks();
+    if (!pending.length) return;
+
+    const toNotify = forceAll
+      ? pending
+      : pending.filter(t => !alertedTaskKeys.has(t.id));
+
+    const listToSend = toNotify.length ? toNotify : pending;
+    listToSend.forEach(t => alertedTaskKeys.add(t.id));
+
+    const summaryLines = listToSend.slice(0, 4).map(t => `• ${t.sourceLabel}: ${t.text}`).join("\n");
+    const extraNote = listToSend.length > 4 ? `\nو${listToSend.length - 4} مهام أخرى...` : "";
+    const title = `تذكير بمهامك المكتوبة (${pending.length} غير محددة)`;
+    const body = `${summaryLines}${extraNote}`;
+
+    showInAppToast(title, body);
+    playGentleBeep();
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      sendSystemNotificationViaSWOrWindow(title, body, "wazir-written-tasks-reminder");
+    }
+  }
+
+  function renderPendingTasksUI() {
+    const pending = collectUncheckedWrittenTasks();
+    const currentIds = new Set(pending.map(t => t.id));
+    for (const oldId of [...alertedTaskKeys]) {
+      if (!currentIds.has(oldId)) alertedTaskKeys.delete(oldId);
+    }
+
+    if (pendingTaskCountEl) pendingTaskCountEl.textContent = String(pending.length);
+    if (!pendingTaskListEl) return;
+    pendingTaskListEl.innerHTML = "";
+
+    if (!pending.length) {
+      const emptyLi = document.createElement("li");
+      emptyLi.className = "task-reminder-status";
+      emptyLi.textContent = "لا توجد مهام مكتوبة بانتظار الضغط على مربع الاختيار حاليًا.";
+      pendingTaskListEl.appendChild(emptyLi);
+      return;
+    }
+
+    pending.forEach(task => {
+      const li = document.createElement("li");
+      li.className = "pending-task-item";
+
+      const span = document.createElement("span");
+      span.className = "pending-task-text";
+      span.textContent = `${task.sourceLabel}: ${task.text}`;
+
+      const jumpBtn = document.createElement("button");
+      jumpBtn.type = "button";
+      jumpBtn.className = "pending-task-jump";
+      jumpBtn.textContent = "الذهاب للمهمة";
+      jumpBtn.addEventListener("click", () => {
+        const parentDetails = task.targetEl?.closest("details");
+        if (parentDetails) parentDetails.open = true;
+        task.targetEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+        task.targetEl?.focus?.();
+      });
+
+      li.appendChild(span);
+      li.appendChild(jumpBtn);
+      pendingTaskListEl.appendChild(li);
+    });
+  }
+
+  function updateNotificationStatusLabel() {
+    if (!notificationStatusText) return;
+    const hasSysNotif = ("Notification" in window);
+    if (hasSysNotif && Notification.permission === "granted") {
+      notificationStatusText.textContent = "إشعارات الجهاز + الإشعارات العلوية + النغمة الصوتية مفعّلة حتى تضغط على مربع الاختيار.";
+    } else if (hasSysNotif && Notification.permission === "denied") {
+      notificationStatusText.textContent = "إشعارات النظام مقفولة من المتصفح (خاصة عند فتح الملف محليًا)؛ الإشعارات العلوية + النغمة الصوتية شغالة حتى تضغط على مربع الاختيار.";
+    } else {
+      notificationStatusText.textContent = "سيصلك إشعار علوي + نغمة صوتية (وإشعارات الجهاز عند التفعيل) حتى تضغط على مربع الاختيار الخاص بالمهمة.";
+    }
+  }
+
+  function restartReminderInterval() {
+    if (reminderTimerId !== null) {
+      window.clearInterval(reminderTimerId);
+      reminderTimerId = null;
+    }
+    const mins = Number(reminderIntervalSelect?.value) || 30;
+    reminderTimerId = window.setInterval(() => {
+      const pending = collectUncheckedWrittenTasks();
+      if (pending.length > 0) {
+        // Reset alerted keys periodically so unchecked tasks keep reminding
+        alertedTaskKeys.clear();
+        triggerTaskNotifications(false);
+      }
+    }, mins * 60 * 1000);
+  }
+
+  if (enableNotificationsBtn) {
+    enableNotificationsBtn.addEventListener("click", async () => {
+      playGentleBeep();
+      if ("Notification" in window) {
+        try {
+          await Notification.requestPermission();
+        } catch (_) {}
+      }
+      updateNotificationStatusLabel();
+      const pending = collectUncheckedWrittenTasks();
+      if (pending.length > 0) {
+        triggerTaskNotifications(true);
+      } else {
+        showInAppToast("🔔 تم تفعيل التنبيهات والنغمة", "اكتب مهمة في حصص المذاكرة أو التقييمات وسيصلك إشعار علوي ونغمة حتى تضغط على مربع الاختيار.");
+      }
+    });
+  }
+
+  if (remindNowBtn) {
+    remindNowBtn.addEventListener("click", () => {
+      triggerTaskNotifications(true);
+    });
+  }
+
+  if (reminderIntervalSelect) {
+    reminderIntervalSelect.addEventListener("change", () => {
+    
+  let swRegistrationRef = null;
+
+  async function registerPlannerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return null;
+    const isSecureOrLocal = window.isSecureContext ||
+      location.protocol === "https:" ||
+      location.hostname === "localhost" ||
+      location.hostname === "127.0.0.1";
+    if (!isSecureOrLocal) return null;
+    try {
+      const reg = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      swRegistrationRef = reg;
+      await navigator.serviceWorker.ready;
+      return reg;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function sendSystemNotificationViaSWOrWindow(title, body, tag) {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.ready.then(readyReg => {
+        swRegistrationRef = readyReg;
+        const targetWorker = readyReg.active || readyReg.waiting || readyReg.installing;
+        if (targetWorker && typeof targetWorker.postMessage === "function") {
+          targetWorker.postMessage({
+            type: "SHOW_TASK_NOTIFICATION",
+            title,
+            body,
+            tag
+          });
+          return;
+        }
+        if (typeof readyReg.showNotification === "function") {
+          return readyReg.showNotification(title, {
+            body,
+            tag,
+            renotify: true,
+            dir: "rtl",
+            lang: "ar"
+          });
+        }
+      }).catch(() => {
+        try {
+          new Notification(title, { body, tag, renotify: true });
+        } catch (_) {}
+      });
+      return;
+    }
+    try {
+      new Notification(title, { body, tag, renotify: true });
+    } catch (_) {}
+  }
+
+  registerPlannerServiceWorker();
+  restartReminderInterval();
+    });
+  }
+
+  // Update pending tasks list whenever inputs or checkboxes change or day changes
+  dailyContent.addEventListener("input", () => {
+    renderPendingTasksUI();
+  });
+  dailyContent.addEventListener("change", event => {
+    if (event.target.matches('input[type="checkbox"]')) {
+      renderPendingTasksUI();
+    }
+  });
+  [yearSelect, monthSelect, daySelect, quickYearSelect, quickMonthSelect, quickDaySelect, previousDayBtn, nextDayBtn].forEach(el => {
+    if (!el) return;
+    el.addEventListener("click", () => window.setTimeout(renderPendingTasksUI, 50));
+    el.addEventListener("change", () => window.setTimeout(renderPendingTasksUI, 50));
+  });
+
+  updateNotificationStatusLabel();
+  renderPendingTasksUI();
+  restartReminderInterval();
+
+  loadBooksNotes();
+  loadPersonalNotes();
+  updateDays();
+})();
+</script>
 </body>
 </html>

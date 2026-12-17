@@ -190,7 +190,7 @@
     }
 
     .school-year-button::-webkit-details-marker {
-        display: none;
+        display: flex;
     }
 
     .school-year-button span {
@@ -232,6 +232,26 @@
         color: #FFFFFF;
     }
     
+.worship-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.worship-grid .card {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 12px 0;
+}
+
+.worship-grid .card label {
+    font-size: 13px;
+    padding: 7px;
+    margin: 4px 0;
+}
+
     .prayer-card {
         background: linear-gradient(145deg, #183B68, #24558A);
         border: 2px solid #D6B96C;
@@ -809,6 +829,248 @@
         border-color: #facc15;
         color: #713f12;
     }
+    /* تنسيق الكراسة الرقمية */
+#notebookSection .school-year-content {
+    background: #fdfaf0;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+#notebookSection input {
+    box-sizing: border-box;
+    font-size: 16px;
+    border: 1px solid #c9c1ae;
+    border-radius: 8px;
+}
+
+#notebookText {
+    box-sizing: border-box;
+    resize: vertical;
+    background-color: #fffef8 !important;
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 35px,
+        #d8e1ec 36px
+    );
+    background-attachment: local;
+    border: 1px solid #c9c1ae;
+    border-radius: 4px;
+    line-height: 36px !important;
+    padding: 10px 14px !important;
+    font-family: Tahoma, sans-serif;
+    outline: none;
+}
+
+#notebookText:focus {
+    border-color: #7895b5;
+}
+
+  
+/* كراسة ورقية متعددة الصفحات */
+#notebookSection .notebook-book-area { background:#f4ead2; border-radius:16px; padding:14px; }
+.notebook-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.notebook-toolbar button { border:0; border-radius:11px; padding:11px 16px; background:#4338ca; color:#fff; font:inherit; font-weight:bold; cursor:pointer; }
+#notebookPageNumber { color:#17365d; font-weight:bold; }
+.notebook-hint { margin:8px 0 12px; color:#6b5b43; font-size:13px; }
+.notebook-page { position:relative; background:#fffdf5; border:1px solid #d7c9a8; border-right:7px solid #c6ad7b; border-radius:8px 15px 15px 8px; padding:16px 14px 12px; box-shadow:0 7px 18px rgba(74,55,25,.14); transform-origin:right center; touch-action:pan-y; }
+.notebook-page.turn-next { animation:notebookTurnNext .28s ease; }
+.notebook-page.turn-prev { animation:notebookTurnPrev .28s ease; }
+.notebook-page-fields { display:grid; gap:8px; margin-bottom:12px; }
+.notebook-page-fields input { width:100%; box-sizing:border-box; padding:10px 12px; margin:0 !important; background:#fffefb; border:1px solid #d8c9a8; border-radius:7px; font:inherit; }
+#notebookText { width:100%; min-height:430px; box-sizing:border-box; margin:0; padding:8px 12px !important; resize:vertical; direction:rtl; color:#222; background-color:#fffef8 !important; background-image:repeating-linear-gradient(transparent,transparent 35px,#d8e1ec 36px); background-attachment:local; border:1px solid #e1d8c4; border-radius:4px; line-height:36px !important; font:17px/36px Tahoma,sans-serif; outline:none; }
+.notebook-page-footer { text-align:center; color:#a18d68; font-size:12px; padding-top:8px; }
+.notebook-status { color:#526174; font-size:13px; }
+@keyframes notebookTurnNext { from {opacity:.55;transform:perspective(900px) rotateY(-8deg) translateX(16px)} to {opacity:1;transform:none} }
+@keyframes notebookTurnPrev { from {opacity:.55;transform:perspective(900px) rotateY(8deg) translateX(-16px)} to {opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce) { .notebook-page.turn-next,.notebook-page.turn-prev {animation:none} }
+    /* تنسيق أنشطة الرياضة والترفيه */
+.leisure-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.leisure-card {
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid var(--card-border, #ddd);
+    background: var(--card-bg, #fff);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    border-right: 5px solid var(--activity-color);
+}
+
+.leisure-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.leisure-card p {
+    margin: 0 0 13px;
+    line-height: 1.7;
+    opacity: 0.85;
+}
+
+.leisure-card label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.leisure-card input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--activity-color);
+}
+
+.leisure-card textarea {
+    width: 100%;
+    min-height: 65px;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.leisure-card--sport { --activity-color: #16a085; }
+.leisure-card--walk { --activity-color: #3498db; }
+.leisure-card--reading { --activity-color: #9b59b6; }
+.leisure-card--games { --activity-color: #e67e22; }
+.leisure-card--family { --activity-color: #e84393; }
+.leisure-card--friends { --activity-color: #d35400; }
+.leisure-card--outing { --activity-color: #27ae60; }
+.leisure-card--watch { --activity-color: #2980b9; }
+.leisure-card--skills { --activity-color: #8e44ad; }
+    
+    /* زر الرياضة والترفيه */
+.leisure-main-button {
+    width: 135px;
+    height: 115px;
+    margin-right: 0;
+margin-left: auto;
+    box-sizing: border-box;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    background: linear-gradient(135deg, #16a085, #2980b9);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+
+.leisure-main-button span:last-child {
+    font-size: 20px;
+}
+    /* زر وجبات اليوم */
+.meals-toggle {
+    display: block;
+    width: 145px;
+    min-height: 48px;
+    margin: 15px 0 15px auto;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #20bf6b, #3867d6);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.meals-content {
+    display: none;
+    margin: 15px 0;
+}
+
+.meals-content.open {
+    display: block;
+}
+
+.meals-section {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.meal-card {
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #2d3436);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid var(--card-border, #ddd);
+    border-top: 5px solid #20bf6b;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.meal-card.breakfast { border-top-color: #f7b731; }
+.meal-card.lunch { border-top-color: #eb3b5a; }
+.meal-card.snack { border-top-color: #20bf6b; }
+.meal-card.dinner { border-top-color: #3867d6; }
+
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.meal-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.meal-time {
+    font-size: 13px;
+    color: #57606f;
+}
+
+.meal-items {
+    padding-right: 20px;
+    margin-bottom: 12px;
+    line-height: 2;
+}
+
+.meal-footer {
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+    color: #e17055;
+    font-weight: bold;
+}
+    .meal-entry {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dfe6e9;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: right;
+    outline: none;
+}
+
+.meal-entry:focus {
+    border-color: #20bf6b;
+}
 
   </style>
 </head>
@@ -821,6 +1083,18 @@
 </header>
 
 <main>
+  <section class="day-page-navigation" aria-label="التنقل بين الأيام">
+    <button type="button" id="previousDayBtn">‹ اليوم السابق</button>
+    <div class="day-page-center">
+        <div class="day-page-date" id="pageDateLabel">تاريخ اليوم</div>
+        <div class="quick-selects">
+            <select class="day-page-picker" id="quickDaySelect" aria-label="اليوم"></select>
+            <select class="day-page-picker" id="quickMonthSelect" aria-label="الشهر"></select>
+            <select class="day-page-picker" id="quickYearSelect" aria-label="السنة"></select>
+        </div>
+    </div>
+    <button type="button" id="nextDayBtn">اليوم التالي ›</button>
+  </section>
     
 <section class="welcome-card">
     <h2>مرحبًا بك في مخططك اليومي</h2>
@@ -944,39 +1218,36 @@
     </details>
 </section>
 
-<section class="day-page-navigation" aria-label="التنقل بين الأيام">
-    <button type="button" id="previousDayBtn">‹ اليوم السابق</button>
-    <div class="day-page-center">
-        <div class="day-page-date" id="pageDateLabel">تاريخ اليوم</div>
-        <div class="quick-selects">
-            <select class="day-page-picker" id="quickDaySelect" aria-label="اليوم"></select>
-            <select class="day-page-picker" id="quickMonthSelect" aria-label="الشهر"></select>
-            <select class="day-page-picker" id="quickYearSelect" aria-label="السنة"></select>
-        </div>
-    </div>
-    <button type="button" id="nextDayBtn">اليوم التالي ›</button>
-</section>
 
-
-<section class="task-reminder-bar" id="taskReminderBar" aria-label="إشعارات المهام المكتوبة">
-    <div class="task-reminder-header">
-        <div class="task-reminder-title">🔔 تذكير المهام المكتوبة (<span id="pendingTaskCount">0</span> متبقية)</div>
-        <div class="task-reminder-controls">
-            <button type="button" class="task-reminder-btn" id="enableNotificationsBtn">تفعيل إشعارات الجهاز</button>
-            <select class="task-reminder-select" id="reminderIntervalSelect" aria-label="تكرار الإشعار">
-                <option value="5">كل 5 دقائق</option>
-                <option value="15">كل 15 دقيقة</option>
-                <option value="30" selected>كل 30 دقيقة</option>
-                <option value="60">كل ساعة</option>
-            </select>
-            <button type="button" class="task-reminder-btn secondary" id="remindNowBtn">تنبيه الآن</button>
-        </div>
-    </div>
-    <p class="task-reminder-status" id="notificationStatusText">يستمر التذكير بالمهام المكتوبة في حصص المذاكرة وملاحظات التقييمات والمنصات حتى تضغط على مربع الاختيار الخاص بها.</p>
-    <ul class="pending-task-list" id="pendingTaskList"></ul>
-</section>
 <div class="toast-container" id="reminderToastContainer" aria-live="polite"></div>
-
+  <!-- كراسة المفاهيم والأساسيات والبراهين -->
+<section class="card" id="notebookSection">
+    <details class="school-year-details">
+        <summary class="school-year-button">
+            📒 كراسة المفاهيم والأساسيات والبراهين
+            <span>⌄</span>
+        </summary>
+        <div class="school-year-content notebook-book-area">
+            <div class="notebook-toolbar">
+                <button type="button" id="addNotebookPageBtn">＋ صفحة جديدة</button>
+                <span id="notebookPageNumber" aria-live="polite">صفحة 1 من 1</span>
+            </div>
+            <p class="notebook-hint">اقلب صفحات الكراسة بالسحب يمينًا أو يسارًا على الصفحة.</p>
+            <div id="notebookPage" class="notebook-page">
+                <div class="notebook-page-fields">
+                    <input type="text" id="notebookStage" placeholder="المرحلة الدراسية">
+                    <input type="text" id="notebookSubject" placeholder="المادة">
+                    <input type="text" id="notebookTitle" placeholder="عنوان الصفحة">
+                </div>
+                <textarea id="notebookText" placeholder="اكتب مفاهيمك وأساسياتك وبراهينك هنا..."></textarea>
+                <div class="notebook-page-footer">كراسة المفاهيم والأساسيات والبراهين</div>
+            </div>
+            <p id="notebookStatus" class="notebook-status">يتم حفظ كل صفحة تلقائيًا على هذا الجهاز.</p>
+        </div>
+    </details>
+</section>
+<!-- نهاية الكراسة -->
+<div id="dailyContent">
 <div id="dailyContent">
 
     <section class="card dua-card">
@@ -992,6 +1263,9 @@
 
         <p>• اللهم لا سهل إلا ما جعلته سهلًا، فأنت تجعل الحزن إذا شئت سهلًا.</p>
     </section>
+
+    
+<div class="worship-grid">
 
     <section class="card prayer-card">
         <h2>🕌 الصلوات</h2>
@@ -1010,15 +1284,83 @@
 
         <label><input type="checkbox"> أذكار الصباح</label><br>
         <label><input type="checkbox"> أذكار المساء</label><br>
-        <label><input type="checkbox"> قِرَاءَةُ الْقُرْآنِ </label>
+        <label><input type="checkbox"> قِرَاءَةُ الْقُرْآنِ</label>
     </section>
 
-    <section class="school-year-wrapper" id="year2Section">
+
+</div>
+
+<button type="button" class="meals-toggle" onclick="toggleMeals()">
+    🍽️ وجبات اليوم
+    <span>⌄</span>
+</button>
+
+<div class="meals-content" id="mealsContent">
+    <section class="meals-section">
+        <div class="meals-grid">
+
+            <div class="meal-card breakfast">
+                <div class="meal-header">
+                    <span class="meal-title">🌅 الفطار</span>
+                    <span class="meal-time">ميعاد الفطار</span>
+                </div>
+                <ul class="meal-items">
+                    <li>الصنف الأول</li>
+                    <li>الصنف الثاني</li>
+                    <li>الصنف الثالث</li>
+                </ul>
+                <div class="meal-footer">🔥 السعرات</div>
+            </div>
+
+            <div class="meal-card lunch">
+                <div class="meal-header">
+                    <span class="meal-title">☀️ الغداء</span>
+                    <span class="meal-time">ميعاد الغداء</span>
+                </div>
+                <ul class="meal-items">
+                    <li>الصنف الأول</li>
+                    <li>الصنف الثاني</li>
+                    <li>الصنف الثالث</li>
+                </ul>
+                <div class="meal-footer">🔥 السعرات</div>
+            </div>
+
+            <div class="meal-card snack">
+                <div class="meal-header">
+                    <span class="meal-title">🍎 سناك</span>
+                    <span class="meal-time">ميعاد السناك</span>
+                </div>
+                <ul class="meal-items">
+                    <li>الصنف الأول</li>
+                    <li>الصنف الثاني</li>
+                </ul>
+                <div class="meal-footer">🔥 السعرات</div>
+            </div>
+
+            <div class="meal-card dinner">
+                <div class="meal-header">
+                    <span class="meal-title">🌙 العشاء</span>
+                    <span class="meal-time">ميعاد العشاء</span>
+                </div>
+                <ul class="meal-items">
+                    <li>الصنف الأول</li>
+                    <li>الصنف الثاني</li>
+                </ul>
+                <div class="meal-footer">🔥 السعرات</div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<section class="school-year-wrapper" id="year2Section">
+
         <details class="school-year-details">
             <summary class="school-year-button">
                 🎓 سنة تانية بكالوريا
                 <span>⌄</span>
             </summary>
+
             <div class="school-year-content">
                 <section class="card lesson-manager" data-lesson-year="year2">
                     <h2>الحصص والمذاكرة</h2>
@@ -1048,8 +1390,8 @@
                     <br><br>
                 </section>
             </div>
-        </details>
-    </section>
+                </details>
+    </section>>
 
     <section class="school-year-wrapper" id="year3Section">
         <details class="school-year-details">
@@ -1072,39 +1414,78 @@
             </div>
         </details>
     </section>
+          <details class="school-year-details">
+    <summary class="school-year-button leisure-main-button">
+        ⚽ الرياضة والترفيه
+        <span>⌄</span>
+    </summary>
+    <div class="school-year-content">
+    <div class="leisure-grid">
+        <div class="leisure-card leisure-card--sport">
+            <h3>🏃 ممارسة الرياضة</h3>
+            <p>الجيم، لعب الكورة، أو ممارسة تمارين خفيفة.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اكتب ملاحظاتك عن النشاط..."></textarea>
+        </div>
+        <div class="leisure-card leisure-card--walk">
+            <h3>🚶 المشي</h3>
+            <p>تمشية في الهواء الطلق والاستمتاع بالجو.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اكتب ملاحظاتك عن التمشية..."></textarea>
+        </div>
 
-    <section class="school-year-wrapper">
-        <details class="school-year-details">
-            <summary class="school-year-button">
-                ⚽ الرياضة والترفيه والفصل
-                <span>⌄</span>
-            </summary>
+        <div class="leisure-card leisure-card--reading">
+            <h3>📖 القراءة الحرة</h3>
+            <p>قراءة كتاب مفيد بعيدًا عن الكتب الدراسية.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اسم الكتاب وما قرأته..."></textarea>
+        </div>
 
-            <div class="school-year-content">
-                <label>
-                    <input type="checkbox">
-                    حجز كورة / جيم (ساعة)
-                </label>
-                <textarea placeholder="اكتب تفاصيل حجز الكورة أو الجيم"></textarea>
-                <br><br>
+        <div class="leisure-card leisure-card--games">
+            <h3>🎮 الألعاب الإلكترونية</h3>
+            <p>وقت محدد للعب والاستمتاع.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اكتب ملاحظاتك..."></textarea>
+        </div>
 
-                <label>
-                    <input type="checkbox">
-                    تمشية (مشي بالقدم / عجلة) (ساعة)
-                </label>
-                <textarea placeholder="اكتب تفاصيل التمشية أو ركوب العجلة"></textarea>
-                <br><br>
+        <div class="leisure-card leisure-card--family">
+            <h3>👨‍👩‍👦 الوقت العائلي</h3>
+            <p>الجلوس والتحدث وقضاء وقت ممتع مع العائلة.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اكتب ملاحظاتك..."></textarea>
+        </div>
 
-                <label>
-                    <input type="checkbox">
-                    بيس / فيسبوك (نصف ساعة)
-                </label>
-                <textarea placeholder="اكتب تفاصيل الترفيه ووقت الراحة"></textarea>
-            </div>
-        </details>
-    </section>
+        <div class="leisure-card leisure-card--friends">
+            <h3>🤝 صلة الرحم والأصدقاء</h3>
+            <p>زيارة الأقارب والتواصل مع الأصدقاء.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اكتب ملاحظاتك..."></textarea>
+        </div>
 
-</div>
+        <div class="leisure-card leisure-card--outing">
+            <h3>🌳 خروج وتغيير الجو</h3>
+            <p>رحلة قصيرة أو زيارة مكان هادئ.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اكتب المكان أو تفاصيل الخروجة..."></textarea>
+        </div>
+
+        <div class="leisure-card leisure-card--watch">
+            <h3>📺 المشاهدة</h3>
+            <p>مشاهدة ماتش كورة أو فيلم على التلفاز.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="اكتب ما شاهدته..."></textarea>
+        </div>
+
+        <div class="leisure-card leisure-card--skills">
+            <h3>💡 تنمية المهارات</h3>
+            <p>تعلم لغة جديدة أو اكتساب مهارة مفيدة.</p>
+            <label><input type="checkbox"> تم إنجاز النشاط</label>
+            <textarea placeholder="ما المهارة التي تعلمتها؟"></textarea>
+        </div>
+
+    </div>
+    </div>
+  </details>
 
 <section class="card" id="dailySummary">
     <h2>📊 ملخص إنجاز اليوم</h2>
@@ -1247,6 +1628,36 @@
         </div>
     </details>
 </section>
+  <section class="card" id="selfDevelopmentSection">
+    <details class="school-year-details">
+        <summary class="school-year-button">
+            🌱 اعرف نفسك وطوّرها
+            <span>⌄</span>
+        </summary>
+
+        <div class="school-year-content">
+            <h3>🔴 نقاط الضعف</h3>
+            <p>ما الأشياء التي تحتاج إلى العمل عليها؟</p>
+            <textarea id="selfWeakness"
+                placeholder="اكتب نقاط ضعفك هنا..."
+                style="width:100%; min-height:120px; padding:12px; font-size:16px;"></textarea>
+
+            <h3>🔵 أشياء أريد تحسينها</h3>
+            <p>ما المهارات والعادات التي تريد تطويرها؟</p>
+            <textarea id="selfImprove"
+                placeholder="اكتب الأشياء التي تريد تحسينها..."
+                style="width:100%; min-height:120px; padding:12px; font-size:16px;"></textarea>
+
+            <h3>🟢 نقاط القوة</h3>
+            <p>ما الأشياء التي تتميز بها وتريد الحفاظ عليها؟</p>
+            <textarea id="selfStrength"
+                placeholder="اكتب نقاط قوتك هنا..."
+                style="width:100%; min-height:120px; padding:12px; font-size:16px;"></textarea>
+
+            <p id="selfDevelopmentStatus">يتم حفظ كتابتك تلقائيًا على هذا الجهاز.</p>
+        </div>
+    </details>
+  </section>
   
 <section class="card" id="personalNotesSection">
     <details class="school-year-details">
@@ -1278,7 +1689,7 @@
 
 </main>
 
-<div class="calendar-box">
+<div class="calendar-box" style="display:none;">
     <h2>📅 المخطط السنوي</h2>
 
     <label for="yearSelect">السنة:</label>
@@ -1481,17 +1892,35 @@
   }
 
   function updateSchoolYearButtons() {
-    const selectedMonth = new Date(Number(yearSelect.value), Number(monthSelect.value), 1);
+    const selectedMonth = new Date(
+        Number(yearSelect.value),
+        Number(monthSelect.value),
+        1
+    );
+
     const year2Start = new Date(2026, 7, 1);
-    const year2End = new Date(2027, 5, 1);
-    const year3Start = new Date(2027, 6, 1);
+    const year2End = new Date(2027, 4, 1);
+
+    const year3Start = new Date(2027, 7, 1);
     const year3End = new Date(2028, 5, 1);
+
     const year2 = document.getElementById("year2Section");
     const year3 = document.getElementById("year3Section");
-    if (year2) year2.hidden = !(selectedMonth >= year2Start && selectedMonth <= year2End);
-    if (year3) year3.hidden = !(selectedMonth >= year3Start && selectedMonth <= year3End);
-  }
 
+    if (year2) {
+        year2.hidden = !(
+            selectedMonth >= year2Start &&
+            selectedMonth < year2End
+        );
+    }
+
+    if (year3) {
+        year3.hidden = !(
+            selectedMonth >= year3Start &&
+            selectedMonth < year3End
+        );
+    }
+          }
   function updateDays() {
     const year = Number(yearSelect.value);
     const month = Number(monthSelect.value);
@@ -1513,16 +1942,29 @@
     updateDateAndLoad();
   }
 
-  function updateDateLabel() {
-    const date = new Date(Number(yearSelect.value), Number(monthSelect.value), Number(daySelect.value));
-    const label = `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+function updateDateLabel() {
+    const date = new Date(
+        Number(yearSelect.value),
+        Number(monthSelect.value),
+        Number(daySelect.value)
+    );
+
+    const weekdays = [
+        "الأحد", "الاثنين", "الثلاثاء",
+        "الأربعاء", "الخميس", "الجمعة", "السبت"
+    ];
+
+    const label = `${weekdays[date.getDay()]}، ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+
     selectedDate.textContent = `اليوم المختار: ${label}`;
+
     if (pageDateLabel) pageDateLabel.textContent = label;
     if (quickYearSelect) quickYearSelect.value = yearSelect.value;
     if (quickMonthSelect) quickMonthSelect.value = monthSelect.value;
     if (quickDaySelect) quickDaySelect.value = daySelect.value;
+
     updateSchoolYearButtons();
-  }
+}
 
   function getDailyFields() {
     return {
@@ -1539,48 +1981,71 @@
     return Boolean(el && el.closest(".school-year-wrapper[hidden]"));
   }
 
-  function computeTrackedTasksStats() {
+  
+function computeTrackedTasksStats() {
     let done = 0;
     let total = 0;
 
-    // 1. الصلوات والأذكار (حسب مربع الاختيار)
+    // الصلاة والأذكار: كل مربع اختيار يُحسب مهمة
     const worshipBoxes = [
-      ...dailyContent.querySelectorAll('.prayer-card input[type="checkbox"], .azkar-card input[type="checkbox"]')
+        ...dailyContent.querySelectorAll(
+            '.prayer-card input[type="checkbox"], .azkar-card input[type="checkbox"]'
+        )
     ];
+
     total += worshipBoxes.length;
     done += worshipBoxes.filter(box => box.checked).length;
 
-    // 2. حصص المذاكرة (حسب المكتوب في حقل النص وليس الفارغ)
-    const lessonRows = [...dailyContent.querySelectorAll('.lesson-manager .lesson-row')].filter(row => !isSectionHidden(row));
-    total += lessonRows.length;
-    done += lessonRows.filter(row => hasText(row.querySelector('textarea'))).length;
+    // حصص سنة تانية وتالتة: لا تُحسب إلا إذا كان حقل النص مكتوبًا
+    const lessonRows = [
+        ...dailyContent.querySelectorAll('.lesson-manager .lesson-row')
+    ].filter(row => !isSectionHidden(row));
 
-    // 3. التقييمات الوزارية والمنصات التعليمية (حسب المكتوب في الملاحظات التي بجانب مربع الاختيار)
-    const evalSections = [...dailyContent.querySelectorAll('.evaluation-section')].filter(sec => !isSectionHidden(sec));
+    lessonRows.forEach(row => {
+        const note = row.querySelector('textarea');
+        if (!hasText(note)) return;
+
+        total++;
+
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        if (checkbox && checkbox.checked) done++;
+    });
+
+    // التقييمات: لا تُحسب إلا إذا كانت الملاحظات مكتوبة
+    const evalSections = [
+        ...dailyContent.querySelectorAll('.evaluation-section')
+    ].filter(sec => !isSectionHidden(sec));
+
     evalSections.forEach(sec => {
-      const boxes = [...sec.querySelectorAll('input[type="checkbox"]')];
-      boxes.forEach(box => {
-        total += 1;
-        let noteField = null;
-        let sibling = box.closest('label')?.nextElementSibling || box.nextElementSibling;
-        while (sibling) {
-          if (sibling.matches && sibling.matches('input[type="text"], textarea')) {
-            noteField = sibling;
-            break;
-          }
-          if (sibling.matches && sibling.matches('input[type="checkbox"], label')) {
-            break;
-          }
-          sibling = sibling.nextElementSibling;
-        }
-        if (hasText(noteField)) {
-          done += 1;
-        }
-      });
+        const boxes = [...sec.querySelectorAll('input[type="checkbox"]')];
+
+        boxes.forEach(box => {
+            let noteField = null;
+            let sibling = box.closest('label')?.nextElementSibling || box.nextElementSibling;
+
+            while (sibling) {
+                if (sibling.matches('input[type="text"], textarea')) {
+                    noteField = sibling;
+                    break;
+                }
+
+                if (sibling.matches('input[type="checkbox"], label')) {
+                    break;
+                }
+
+                sibling = sibling.nextElementSibling;
+            }
+
+            if (!hasText(noteField)) return;
+
+            total++;
+            if (box.checked) done++;
+        });
     });
 
     return { done, total };
-  }
+}
+
 
   function saveDay() {
     if (!activeDateKey) return;
@@ -1711,6 +2176,58 @@
     const saved = localStorage.getItem("wazir-personal-notes");
     if (field && saved !== null) field.value = saved;
   }
+  function saveSelfDevelopment() {
+    const data = {
+        weakness: document.getElementById("selfWeakness").value,
+        improve: document.getElementById("selfImprove").value,
+        strength: document.getElementById("selfStrength").value
+    };
+
+    localStorage.setItem("wazir-self-development", JSON.stringify(data));
+
+    document.getElementById("selfDevelopmentStatus").textContent =
+        "تم حفظ بياناتك تلقائيًا.";
+}
+
+function loadSelfDevelopment() {
+    const saved = localStorage.getItem("wazir-self-development");
+    if (!saved) return;
+
+    try {
+        const data = JSON.parse(saved);
+        document.getElementById("selfWeakness").value = data.weakness || "";
+        document.getElementById("selfImprove").value = data.improve || "";
+        document.getElementById("selfStrength").value = data.strength || "";
+    } catch (error) {
+        console.warn("تعذر تحميل بيانات تطوير الذات:", error);
+    }
+}
+  function saveSelfDevelopment() {
+    const data = {
+        weakness: document.getElementById("selfWeakness").value,
+        improve: document.getElementById("selfImprove").value,
+        strength: document.getElementById("selfStrength").value
+    };
+
+    localStorage.setItem("wazir-self-development", JSON.stringify(data));
+
+    document.getElementById("selfDevelopmentStatus").textContent =
+        "تم حفظ بياناتك تلقائيًا.";
+}
+
+function loadSelfDevelopment() {
+    const saved = localStorage.getItem("wazir-self-development");
+    if (!saved) return;
+
+    try {
+        const data = JSON.parse(saved);
+        document.getElementById("selfWeakness").value = data.weakness || "";
+        document.getElementById("selfImprove").value = data.improve || "";
+        document.getElementById("selfStrength").value = data.strength || "";
+    } catch (error) {
+        console.warn("تعذر تحميل بيانات تطوير الذات:", error);
+    }
+}
 
   window.exportBackup = function () {
     const backup = { format: "Wazir-Backup", version: 2, createdAt: new Date().toISOString(), data: {} };
@@ -1846,7 +2363,11 @@
   document.addEventListener("input", event => {
     if (event.target.matches("#booksSection textarea[data-book]")) saveBooksNotes();
     if (event.target.id === "personalNotes") savePersonalNotes();
-  });
+
+    if (event.target.closest("#selfDevelopmentSection")) {
+        saveSelfDevelopment();
+    }
+});
 
 
   // --- نظام الإشعارات المستمرة للمهام المكتوبة حتى الضغط على مربع الاختيار ---
@@ -2215,9 +2736,130 @@
   restartReminderInterval();
 
   loadBooksNotes();
-  loadPersonalNotes();
+loadPersonalNotes();
+loadSelfDevelopment();
   updateDays();
 })();
+// كراسة المفاهيم: صفحات مستقلة مع التقليب بالسحب
+(function initNotebookPages() {
+    const pageEl = document.getElementById("notebookPage");
+    const stageEl = document.getElementById("notebookStage");
+    const subjectEl = document.getElementById("notebookSubject");
+    const titleEl = document.getElementById("notebookTitle");
+    const textEl = document.getElementById("notebookText");
+    const numberEl = document.getElementById("notebookPageNumber");
+    const statusEl = document.getElementById("notebookStatus");
+    const addBtn = document.getElementById("addNotebookPageBtn");
+    if (!pageEl || !stageEl || !subjectEl || !titleEl || !textEl || !addBtn) return;
+
+    const pagesKey = "wazir-notebook-pages-v2";
+    const oldKey = "wazir-notebook-current";
+    let pages = [];
+    let currentPage = 0;
+    let saveTimer = null;
+
+    function blankPage() { return { stage:"", subject:"", title:"", text:"" }; }
+
+    try {
+        const savedPages = localStorage.getItem(pagesKey);
+        if (savedPages) {
+            const parsed = JSON.parse(savedPages);
+            if (Array.isArray(parsed) && parsed.length) pages = parsed;
+        }
+        if (!pages.length) {
+            const oldSaved = localStorage.getItem(oldKey);
+            if (oldSaved) {
+                const old = JSON.parse(oldSaved);
+                pages = [{ stage:old.stage || "", subject:old.subject || "", title:old.title || "", text:old.text || "" }];
+            }
+        }
+    } catch (error) {
+        console.warn("تعذر قراءة صفحات الكراسة المحفوظة:", error);
+    }
+    if (!pages.length) pages = [blankPage()];
+
+    function saveCurrentPage() {
+        pages[currentPage] = {
+            stage:stageEl.value,
+            subject:subjectEl.value,
+            title:titleEl.value,
+            text:textEl.value
+        };
+        try {
+            localStorage.setItem(pagesKey, JSON.stringify(pages));
+            statusEl.textContent = "تم حفظ الصفحة تلقائيًا.";
+        } catch (error) {
+            statusEl.textContent = "تعذر الحفظ؛ قد تكون مساحة التخزين ممتلئة.";
+        }
+    }
+
+    function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveCurrentPage, 180);
+    }
+
+    function renderPage(animationClass) {
+        const data = pages[currentPage] || blankPage();
+        stageEl.value = data.stage || "";
+        subjectEl.value = data.subject || "";
+        titleEl.value = data.title || "";
+        textEl.value = data.text || "";
+        numberEl.textContent = "صفحة " + (currentPage + 1) + " من " + pages.length;
+        if (animationClass) {
+            pageEl.classList.remove("turn-next", "turn-prev");
+            void pageEl.offsetWidth;
+            pageEl.classList.add(animationClass);
+        }
+        try { localStorage.setItem(pagesKey, JSON.stringify(pages)); } catch (_) {}
+    }
+
+    function turnPage(direction) {
+        const target = currentPage + direction;
+        if (target < 0 || target >= pages.length) return;
+        saveCurrentPage();
+        currentPage = target;
+        renderPage(direction > 0 ? "turn-next" : "turn-prev");
+    }
+
+    [stageEl, subjectEl, titleEl, textEl].forEach(el => el.addEventListener("input", scheduleSave));
+    addBtn.addEventListener("click", function () {
+        saveCurrentPage();
+        pages.push(blankPage());
+        currentPage = pages.length - 1;
+        renderPage("turn-next");
+        textEl.focus();
+    });
+
+    // السحب أفقيًا يقلب الصفحة؛ السحب الرأسي يظل للتمرير والكتابة.
+    let touchStartX = 0;
+    let touchStartY = 0;
+    pageEl.addEventListener("touchstart", function (event) {
+        if (!event.touches || event.touches.length !== 1) return;
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+    }, { passive:true });
+    pageEl.addEventListener("touchend", function (event) {
+        if (!event.changedTouches || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < 75 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+        // في اتجاه القراءة العربية: السحب لليسار يفتح الصفحة التالية.
+        turnPage(dx < 0 ? 1 : -1);
+    }, { passive:true });
+
+    window.addEventListener("beforeunload", saveCurrentPage);
+    renderPage();
+})();
+  function toggleMeals() {
+    document.getElementById("mealsContent").classList.toggle("open");
+  }
+  document.querySelectorAll("#mealsContent .meal-items li").forEach(item => {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "meal-entry";
+    input.placeholder = "اكتب أكلت إيه...";
+    item.replaceChildren(input);
+});
 </script>
 </body>
 </html>

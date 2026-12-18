@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wazir Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     .cards {
         display: grid;
@@ -529,6 +531,7 @@
     .time-item.realistic { border-color: #d97706; background: #fffbeb; }
     .time-item.persistence { border-color: #dc2626; background: #fef2f2; }
   
+
     /* إشعارات المهام المكتوبة حتى الضغط على مربع الاختيار */
     .task-reminder-bar {
         max-width: 1000px;
@@ -1072,14 +1075,149 @@ margin-left: auto;
     border-color: #20bf6b;
 }
 
+  
+    /* ================= التصميم الموحّد ================= */
+    :root{--bg:#f3f5fb;--surface:#fff;--ink:#1e293b;--muted:#64748b;--line:#e5e9f2;--brand:#4f46e5;--brand-2:#4338ca;--brand-soft:#eef0ff;--ok:#16a34a;--r:18px;--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif !important;background:var(--bg) !important;color:var(--ink) !important;margin:0 !important;padding:0 0 40px !important;line-height:1.8;-webkit-text-size-adjust:100%}
+
+    /* الشريط العلوي */
+    body header.appbar{position:sticky;top:0;z-index:1000;margin:0;padding:10px 12px 0;border-radius:0 0 20px 20px;background:linear-gradient(135deg,#312e81,#4f46e5);color:#fff;box-shadow:0 6px 20px rgba(49,46,129,.25)}
+    body header.appbar .brand{display:flex;align-items:center;gap:10px;width:min(920px,100%);margin:0 auto 8px}
+    body header.appbar .brand-logo{font-size:26px;background:rgba(255,255,255,.16);border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+    body header.appbar h1{margin:0;font-size:20px;line-height:1.2;color:#fff}
+    body header.appbar p{margin:0;font-size:12.5px;opacity:.85;color:#fff}
+    body .appnav{display:flex;gap:6px;overflow-x:auto;width:min(920px,100%);margin:0 auto;padding:0 0 10px;scrollbar-width:none}
+    body .appnav::-webkit-scrollbar{display:none}
+    body .appnav a{flex:none;color:#fff;text-decoration:none;font-size:13.5px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap;transition:background .15s}
+    body .appnav a:hover{background:rgba(255,255,255,.26)}
+    body .appnav a.active{background:#fff;color:var(--brand-2);font-weight:700}
+
+    /* الحاوية */
+    body main{width:min(920px,calc(100% - 24px));max-width:none;margin:16px auto 0;padding:0}
+    body .calendar-box{width:min(920px,calc(100% - 24px));max-width:none;box-sizing:border-box;margin:14px auto}
+
+    /* البطاقات */
+    body .card,body section.card,body .calendar-box,body .welcome-card,body .task-reminder-bar,body .time-management,body .meals-section,body .notebook-page{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin:14px 0;text-align:right}
+    body .card .card,body .school-year-content .card{box-shadow:none;background:#f8fafc;margin:10px 0}
+    body section.card h2,body .calendar-box h2,body .welcome-card h2,body .meals-section h2{margin:0 0 12px;padding:0;border:0;font-size:18px;font-weight:700;color:var(--ink);line-height:1.5}
+    body .card h3{color:var(--ink);font-size:16px}
+    body .card p{color:var(--muted)}
+    body section.card{line-height:1.9}
+
+    /* التنقل بين الأيام */
+    body .day-page-navigation{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;margin:0 0 14px}
+    body .day-page-navigation button{background:var(--brand-soft);color:var(--brand-2);border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+    body .day-page-center{text-align:center}
+    body .day-page-date{font-weight:700;font-size:17px;color:var(--ink);margin-bottom:6px}
+    body .quick-selects{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+
+    /* الترحيب (مختصر) */
+    body .welcome-card{background:linear-gradient(135deg,#eef0ff,#f5f3ff);border-color:#dfe3ff}
+    body .welcome-items{display:flex;flex-wrap:wrap;gap:8px}
+    body .welcome-row{display:contents}
+    body .welcome-item{background:#fff;border:1px solid #e3e6ff;border-radius:999px;padding:4px 12px;font-size:14px;margin:0}
+    body .welcome-message{flex-basis:100%;color:var(--brand-2);font-weight:500;font-size:14px;margin-top:2px}
+
+    /* التذكير */
+    body .task-reminder-bar{border-right:5px solid var(--brand)}
+    body .task-reminder-title{font-weight:700;color:var(--ink)}
+    body .task-reminder-btn{background:var(--brand);color:#fff;border-radius:12px;padding:9px 14px}
+    body .task-reminder-btn.secondary{background:var(--brand-soft);color:var(--brand-2);border:0}
+    body .task-reminder-select{border-radius:12px;border:1px solid var(--line);background:#fff}
+    body .pending-task-item{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px}
+
+    /* الأقسام القابلة للطي */
+    body details.school-year-details,body .time-management details{border:0}
+    body .school-year-button,body .time-management summary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none;box-shadow:none;transition:background .15s}
+    body .school-year-button:hover,body .time-management summary:hover{background:var(--brand-soft)}
+    body details[open]>.school-year-button{background:var(--brand-soft);color:var(--brand-2);border-color:#dfe3ff}
+    body .school-year-content{padding:12px 2px 2px}
+    body .time-item{border-radius:14px;margin:8px 0}
+
+    /* الحقول والأزرار */
+    body input[type="text"],body textarea,body select,body input[type="file"]{font:inherit;color:var(--ink);background:#fff;border:1px solid #d7dcea;border-radius:12px;padding:10px 12px;box-sizing:border-box;max-width:100%}
+    body textarea{width:100%;min-height:84px;resize:vertical}
+    body input[type="text"]{width:100%}
+    body input[type="text"]:focus,body textarea:focus,body select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+    body input[type="checkbox"]{accent-color:var(--brand);width:18px;height:18px;vertical-align:middle;margin-inline:0 6px}
+    body button:not([class]){background:var(--brand);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+    body button:not([class]):hover{background:var(--brand-2)}
+    body .delete-lesson-btn{border-radius:10px}
+    body .lesson-card,body .meal-card,body .leisure-card{border-radius:14px}
+    body .lesson-card{background:#f8fafc;border:1px solid var(--line);padding:14px;margin:10px 0}
+    body .prayer-card label,body .azkar-card label{display:inline-flex;align-items:center;background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:4px 3px}
+
+    /* ملخصات */
+    body #dailySummary,body #monthlySummary{border-top:4px solid var(--ok)}
+    body .calendar-box select{border-radius:12px}
+
+    /* زر الدخول والتذييل */
+    body > button{max-width:420px;width:calc(100% - 24px);box-sizing:border-box;border-radius:14px !important;box-shadow:var(--shadow)}
+
+
+    body header.appbar .account-box{margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;max-width:55%}
+    body header.appbar .account-box button{white-space:normal;text-align:center}
+
+    /* الصلوات والأذكار في بطاقة واحدة */
+    body .worship-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin:14px 0}
+    body .worship-group .prayer-card,body .worship-group .azkar-card{background:none;border:0;box-shadow:none;padding:0;margin:0}
+    body .worship-group .azkar-card{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px}
+    body .worship-group h2{font-size:17px;margin-bottom:8px}
+    body .worship-group label{display:flex;align-items:center;margin:4px 0;border:0;background:none;padding:2px 0;border-radius:0}
+    body .worship-group br{display:none}
+    body .worship-group .prayer-card,body .worship-group .azkar-card{color:var(--ink)}
+    body .worship-group .prayer-card h2,body .worship-group .azkar-card h2{color:var(--ink);text-align:right;border:0;padding:0}
+    body .worship-group .prayer-card label,body .worship-group .azkar-card label{color:var(--ink) !important;font-size:16px;gap:8px;cursor:pointer}
+    body .worship-group label .cb-text{display:inline !important;visibility:visible !important;opacity:1 !important;color:#1e293b !important;-webkit-text-fill-color:#1e293b !important;font-size:16px !important;font-weight:500;line-height:1.6}
+
+    /* ===== ترتيب وتنظيم إضافي ===== */
+    body .sec-title{display:flex;align-items:center;gap:10px;margin:26px 4px 6px;font-size:15px;font-weight:700;color:var(--brand-2)}
+    body .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+    body #dailyContent{display:block}
+    body .worship-grid{display:block}
+    body .meals-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;margin:14px 0;padding:14px 18px;min-height:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font-size:16px;box-shadow:var(--shadow)}
+    body .meals-toggle:hover{background:var(--brand-soft);color:var(--brand-2)}
+    body .meals-content{margin:0 0 14px}
+    body #dailyContent > details.school-year-details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;margin:14px 0}
+    body .leisure-main-button{width:100%;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:right;min-height:0;margin:0}
+    body .school-year-wrapper{margin:12px 0}
+    body #secSettings{box-sizing:border-box;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    body #secSettings h2{flex-basis:100%;margin:0}
+    body #secSettings input[type="file"]{flex:1;min-width:200px}
+    body #secSettings br{display:none}
+    body .to-top{position:fixed;bottom:16px;left:16px;z-index:900;width:44px;height:44px;border:0;border-radius:50%;background:var(--brand);color:#fff;font-size:20px;box-shadow:0 6px 16px rgba(49,46,129,.35);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+    body .to-top.show{opacity:1;pointer-events:auto}
+    @media (max-width:600px){
+      body .card,body section.card,body .calendar-box,body .welcome-card,body .task-reminder-bar,body .time-management,body .meals-section{padding:14px;border-radius:16px}
+      body .day-page-navigation{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "p n"}
+      body .day-page-center{grid-area:c}
+      body #previousDayBtn{grid-area:p}body #nextDayBtn{grid-area:n}
+      body .school-year-button,body .time-management summary{font-size:15px;padding:12px 14px}
+    }
   </style>
 </head>
 
 <body>
 
-<header>
-    <h1>DayCraft</h1>
-    <p>نظّم يومك، وحقق أهدافك، وارتقِ بنفسك</p>
+<header class="appbar" id="top">
+  <div class="brand">
+    <span class="brand-logo">📅</span>
+    <div><h1>DayCraft</h1><p>نظّم يومك، وحقق أهدافك، وارتقِ بنفسك</p></div>
+    <div class="account-box" id="accountBox"></div>
+  </div>
+  <nav class="appnav" aria-label="أقسام الموقع">
+    <a href="#taskReminderBar">✅ المهام</a>
+    <a href="#notebookSection">📓 الكراسة</a>
+    <a href="#secWorship">🕌 العبادات</a>
+    <a href="#mealsToggle">🍽️ الوجبات</a>
+    <a href="#secStudy">📚 المذاكرة</a>
+    <a href="#dailySummary">📊 الإنجاز</a>
+    <a href="#booksSection">📖 الكتب</a>
+    <a href="#selfDevelopmentSection">🌱 تطوير الذات</a>
+    <a href="#personalNotesSection">🗒️ ملاحظات</a>
+    <a href="#secSettings">💾 النسخة الاحتياطية</a>
+  </nav>
 </header>
 
 <main>
@@ -1096,6 +1234,24 @@ margin-left: auto;
     <button type="button" id="nextDayBtn">اليوم التالي ›</button>
   </section>
     
+<div class="task-reminder-bar" id="taskReminderBar">
+  <div class="task-reminder-header">
+    <div class="task-reminder-title">🔔 مهامك المكتوبة بانتظار الإنجاز (<span id="pendingTaskCount">0</span>)</div>
+    <div class="task-reminder-controls">
+      <button type="button" class="task-reminder-btn" id="enableNotificationsBtn">تفعيل الإشعارات</button>
+      <button type="button" class="task-reminder-btn secondary" id="remindNowBtn">ذكّرني الآن</button>
+      <select class="task-reminder-select" id="reminderIntervalSelect" aria-label="مدة التذكير">
+        <option value="15">كل 15 دقيقة</option>
+        <option value="30" selected>كل 30 دقيقة</option>
+        <option value="60">كل ساعة</option>
+        <option value="120">كل ساعتين</option>
+      </select>
+    </div>
+  </div>
+  <div class="task-reminder-status" id="notificationStatusText"></div>
+  <ul class="pending-task-list" id="pendingTaskList"></ul>
+</div>
+
 <section class="welcome-card">
     <h2>مرحبًا بك في مخططك اليومي</h2>
 
@@ -1248,8 +1404,9 @@ margin-left: auto;
 </section>
 <!-- نهاية الكراسة -->
 <div id="dailyContent">
-<div id="dailyContent">
+<div id="dailyContentInner">
 
+    <h2 class="sec-title" id="secWorship">🕌 العبادات</h2>
     <section class="card dua-card">
         <h2>🤲 الأدعية</h2>
 
@@ -1266,25 +1423,27 @@ margin-left: auto;
 
     <div class="worship-grid">
 
+        <div class="worship-group">
         <section class="card prayer-card">
             <h2>🕌 الصلوات</h2>
 
-            <label><input type="checkbox" data-key="prayer_fajr"> الفجر</label><br>
-            <label><input type="checkbox" data-key="prayer_duha"> الضحى</label><br>
-            <label><input type="checkbox" data-key="prayer_dhuhr"> الظهر</label><br>
-            <label><input type="checkbox" data-key="prayer_asr"> العصر</label><br>
-            <label><input type="checkbox" data-key="prayer_maghrib"> المغرب</label><br>
-            <label><input type="checkbox" data-key="prayer_isha"> العشاء</label><br>
-            <label><input type="checkbox" data-key="prayer_witr"> قيام الليل والوتر</label>
+            <label><input type="checkbox" data-key="prayer_fajr"><span class="cb-text">الفجر</span></label><br>
+            <label><input type="checkbox" data-key="prayer_duha"><span class="cb-text">الضحى</span></label><br>
+            <label><input type="checkbox" data-key="prayer_dhuhr"><span class="cb-text">الظهر</span></label><br>
+            <label><input type="checkbox" data-key="prayer_asr"><span class="cb-text">العصر</span></label><br>
+            <label><input type="checkbox" data-key="prayer_maghrib"><span class="cb-text">المغرب</span></label><br>
+            <label><input type="checkbox" data-key="prayer_isha"><span class="cb-text">العشاء</span></label><br>
+            <label><input type="checkbox" data-key="prayer_witr"><span class="cb-text">قيام الليل والوتر</span></label>
         </section>
 
         <section class="card azkar-card">
             <h2>📿 الأذكار</h2>
 
-            <label><input type="checkbox" data-key="azkar_morning"> أذكار الصباح</label><br>
-            <label><input type="checkbox" data-key="azkar_evening"> أذكار المساء</label><br>
-            <label><input type="checkbox" data-key="azkar_quran"> قِرَاءَةُ الْقُرْآنِ</label>
+            <label><input type="checkbox" data-key="azkar_morning"><span class="cb-text">أذكار الصباح</span></label><br>
+            <label><input type="checkbox" data-key="azkar_evening"><span class="cb-text">أذكار المساء</span></label><br>
+            <label><input type="checkbox" data-key="azkar_quran"><span class="cb-text">قراءة قرآن</span></label>
         </section>
+        </div>
 
     </div>
 
@@ -1292,7 +1451,7 @@ margin-left: auto;
     
 
 
-<button type="button" class="meals-toggle" onclick="toggleMeals()">
+<button type="button" class="meals-toggle" id="mealsToggle" onclick="toggleMeals()">
     🍽️ وجبات اليوم
     <span>⌄</span>
 </button>
@@ -1355,6 +1514,7 @@ margin-left: auto;
     </section>
 </div>
 
+<h2 class="sec-title" id="secStudy">📚 المذاكرة</h2>
 <section class="school-year-wrapper" id="year2Section">
 
         <details class="school-year-details">
@@ -1707,7 +1867,7 @@ margin-left: auto;
     <p id="selectedDate"></p>
 </div>
 
-<div class="calendar-box">
+<div class="calendar-box" id="secSettings">
     <h2>💾 النسخة الاحتياطية</h2>
 
     <button onclick="exportBackup()">حفظ نسخة احتياطية</button>
@@ -1718,6 +1878,9 @@ margin-left: auto;
 
     <button onclick="importBackup()">استعادة نسخة احتياطية</button>
 </div>
+
+
+
 
 <script>
 /* ====== طبقة الحفظ والثبات (Wazir Store) ====== */
@@ -2505,6 +2668,7 @@ function loadSelfDevelopment() {
   const toastContainerEl = document.getElementById("reminderToastContainer");
 
   let reminderTimerId = null;
+  let lastReminderAt = 0;
   const alertedTaskKeys = new Set();
 
   function getLessonCheckboxForRow(row) {
@@ -2619,11 +2783,15 @@ function loadSelfDevelopment() {
 
     toast.appendChild(top);
     toast.appendChild(bodyDiv);
-    toastContainerEl.appendChild(toast);
+    toastContainerEl.replaceChildren(toast);
+    toast.addEventListener("click", ev => {
+      if (ev.target.closest(".reminder-toast-close")) return;
+      document.getElementById("taskReminderBar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     window.setTimeout(() => {
       if (toast.isConnected) toast.remove();
-    }, 9000);
+    }, 15000);
   }
 
   function playGentleBeep() {
@@ -2672,9 +2840,10 @@ function loadSelfDevelopment() {
 
     const summaryLines = listToSend.slice(0, 4).map(t => `• ${t.sourceLabel}: ${t.text}`).join("\n");
     const extraNote = listToSend.length > 4 ? `\nو${listToSend.length - 4} مهام أخرى...` : "";
-    const title = `تذكير بمهامك المكتوبة (${pending.length} غير محددة)`;
+    const title = `⏰ عندك ${pending.length} مهام غير منجزة`;
     const body = `${summaryLines}${extraNote}`;
 
+    lastReminderAt = Date.now();
     showInAppToast(title, body);
     playGentleBeep();
 
@@ -2747,7 +2916,7 @@ function loadSelfDevelopment() {
     const mins = Number(reminderIntervalSelect?.value) || 30;
     reminderTimerId = window.setInterval(() => {
       const pending = collectUncheckedWrittenTasks();
-      if (pending.length > 0) {
+      if (pending.length > 0 && isViewingToday()) {
         // Reset alerted keys periodically so unchecked tasks keep reminding
         alertedTaskKeys.clear();
         triggerTaskNotifications(false);
@@ -2855,6 +3024,12 @@ function loadSelfDevelopment() {
     el.addEventListener("click", () => window.setTimeout(renderPendingTasksUI, 50));
     el.addEventListener("change", () => window.setTimeout(renderPendingTasksUI, 50));
   });
+
+  function isViewingToday() {
+    const d = new Date();
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    return activeDateKey === key;
+  }
 
   updateNotificationStatusLabel();
   renderPendingTasksUI();
@@ -2994,6 +3169,8 @@ function loadSelfDevelopment() {
   }
 </script>
   
+
+
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3032,8 +3209,16 @@ const wazirGoogleProvider = new firebase.auth.GoogleAuthProvider();
   loginButton.style.cssText = "display:block;margin:20px auto 6px;padding:14px 22px;border:0;border-radius:14px;background:#4285f4;color:white;font-size:16px;font-weight:bold;cursor:pointer;";
   var statusEl = document.createElement("div");
   statusEl.style.cssText = "text-align:center;font-size:14px;margin:0 auto 20px;min-height:1.2em;direction:rtl;";
-  document.body.appendChild(loginButton);
-  document.body.appendChild(statusEl);
+  var box = document.getElementById("accountBox");
+  if (box) {
+    loginButton.style.cssText = "display:block;margin:0;padding:7px 12px;border:0;border-radius:12px;background:#fff;color:#312e81;font-size:13px;font-weight:bold;cursor:pointer;max-width:100%;";
+    statusEl.style.cssText = "font-size:11.5px;color:#e0e7ff;text-align:left;margin:2px 0 0;min-height:0;";
+    box.appendChild(loginButton);
+    box.appendChild(statusEl);
+  } else {
+    document.body.appendChild(loginButton);
+    document.body.appendChild(statusEl);
+  }
 
   var user = null, busy = false, pushTimer = null;
   function setStatus(t) { statusEl.textContent = t; }
@@ -3154,5 +3339,28 @@ const wazirGoogleProvider = new firebase.auth.GoogleAuthProvider();
 })();
 </script>
 
+
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".appnav a")); if(!links.length)return;
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
+  var tick=false;
+  function update(){
+    tick=false; var y=window.scrollY+120, cur=-1;
+    targets.forEach(function(el,i){ if(el && el.offsetParent!==null && el.getBoundingClientRect().top+window.scrollY<=y) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle("active",i===cur); });
+    if(cur>=0){ var a=links[cur], nav=a.parentNode; nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.clientWidth/2; }
+  }
+  window.addEventListener("scroll",function(){ if(!tick){tick=true;requestAnimationFrame(update);} },{passive:true});
+  update();
+})();
+</script>
+<button type="button" class="to-top" id="toTop" aria-label="للأعلى">↑</button>
+<script>
+(function(){var b=document.getElementById("toTop");if(!b)return;
+b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+window.addEventListener("scroll",function(){b.classList.toggle("show",window.scrollY>600);},{passive:true});})();
+</script>
 </body>
 </html>

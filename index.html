@@ -2861,5 +2861,66 @@ loadSelfDevelopment();
     item.replaceChildren(input);
 });
 </script>
+  
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDElaVO6LLPfbjYrYxkcnTmVX-ZQ7Zj1zk",
+  authDomain: "wazir-study-planner.firebaseapp.com",
+  projectId: "wazir-study-planner",
+  storageBucket: "wazir-study-planner.firebasestorage.app",
+  messagingSenderId: "891512803702",
+  appId: "1:891512803702:web:1b1c8470e1666a72e46a57",
+  measurementId: "G-71LTPKG0YK"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const wazirAuth = firebase.auth();
+const wazirDB = firebase.firestore();
+const wazirGoogleProvider = new firebase.auth.GoogleAuthProvider();
+</script>
+
+<script>
+const loginButton = document.createElement("button");
+loginButton.textContent = "🔐 تسجيل الدخول بحساب Google";
+loginButton.style.cssText = `
+  display:block;
+  margin:20px auto;
+  padding:14px 22px;
+  border:0;
+  border-radius:14px;
+  background:#4285f4;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+`;
+
+document.body.appendChild(loginButton);
+
+loginButton.onclick = async function() {
+  try {
+    await wazirAuth.signInWithPopup(wazirGoogleProvider);
+  } catch (error) {
+    alert("تعذر تسجيل الدخول: " + error.message);
+  }
+};
+
+wazirAuth.onAuthStateChanged(user => {
+  if (user) {
+    loginButton.textContent = "✅ تم تسجيل الدخول: " + user.displayName;
+  } else {
+    loginButton.textContent = "🔐 تسجيل الدخول بحساب Google";
+  }
+});
+</script>
+
 </body>
 </html>

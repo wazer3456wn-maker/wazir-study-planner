@@ -1264,31 +1264,33 @@ margin-left: auto;
         <p>• اللهم لا سهل إلا ما جعلته سهلًا، فأنت تجعل الحزن إذا شئت سهلًا.</p>
     </section>
 
+    <div class="worship-grid">
+
+        <section class="card prayer-card">
+            <h2>🕌 الصلوات</h2>
+
+            <label><input type="checkbox" data-key="prayer_fajr"> الفجر</label><br>
+            <label><input type="checkbox" data-key="prayer_duha"> الضحى</label><br>
+            <label><input type="checkbox" data-key="prayer_dhuhr"> الظهر</label><br>
+            <label><input type="checkbox" data-key="prayer_asr"> العصر</label><br>
+            <label><input type="checkbox" data-key="prayer_maghrib"> المغرب</label><br>
+            <label><input type="checkbox" data-key="prayer_isha"> العشاء</label><br>
+            <label><input type="checkbox" data-key="prayer_witr"> قيام الليل والوتر</label>
+        </section>
+
+        <section class="card azkar-card">
+            <h2>📿 الأذكار</h2>
+
+            <label><input type="checkbox" data-key="azkar_morning"> أذكار الصباح</label><br>
+            <label><input type="checkbox" data-key="azkar_evening"> أذكار المساء</label><br>
+            <label><input type="checkbox" data-key="azkar_quran"> قِرَاءَةُ الْقُرْآنِ</label>
+        </section>
+
+    </div>
+
+
     
-<div class="worship-grid">
 
-    <section class="card prayer-card">
-        <h2>🕌 الصلوات</h2>
-
-        <label><input type="checkbox"> الفجر</label><br>
-        <label><input type="checkbox"> الضحى</label><br>
-        <label><input type="checkbox"> الظهر</label><br>
-        <label><input type="checkbox"> العصر</label><br>
-        <label><input type="checkbox"> المغرب</label><br>
-        <label><input type="checkbox"> العشاء</label><br>
-        <label><input type="checkbox"> قيام الليل والوتر</label>
-    </section>
-
-    <section class="card azkar-card">
-        <h2>📿 الأذكار</h2>
-
-        <label><input type="checkbox"> أذكار الصباح</label><br>
-        <label><input type="checkbox"> أذكار المساء</label><br>
-        <label><input type="checkbox"> قِرَاءَةُ الْقُرْآنِ</label>
-    </section>
-
-
-</div>
 
 <button type="button" class="meals-toggle" onclick="toggleMeals()">
     🍽️ وجبات اليوم
@@ -1388,10 +1390,11 @@ margin-left: auto;
                     <label><input type="checkbox"> منصة الثقافة المالية</label>
                     <input type="text" placeholder="اكتب ملاحظاتك هنا">
                     <br><br>
-                </section>
+                                </section>
             </div>
-                </details>
-    </section>>
+        </details>
+    </section>
+
 
     <section class="school-year-wrapper" id="year3Section">
         <details class="school-year-details">
@@ -1717,6 +1720,66 @@ margin-left: auto;
 </div>
 
 <script>
+/* ====== طبقة الحفظ والثبات (Wazir Store) ====== */
+(function () {
+  "use strict";
+  var rawSet = Storage.prototype.setItem;
+  var META = "wazirmeta-sync";
+  var meta = { ts: {}, synced: {} };
+  try {
+    var m = JSON.parse(localStorage.getItem(META) || "null");
+    if (m && m.ts && m.synced) meta = m;
+  } catch (_) {}
+  function saveMeta() { try { rawSet.call(localStorage, META, JSON.stringify(meta)); } catch (_) {} }
+
+  var listeners = [];
+  var flushers = [];
+  function flush() { flushers.forEach(function (f) { try { f(); } catch (e) { console.warn(e); } }); }
+
+  var warned = false;
+  function warn() {
+    if (warned) return; warned = true;
+    var d = document.createElement("div");
+    d.style.cssText = "position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#b91c1c;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:bold;direction:rtl";
+    d.textContent = "⚠️ مساحة التخزين ممتلئة أو غير متاحة، بياناتك الأخيرة ممكن ماتتحفظش. حمّل نسخة احتياطية الآن.";
+    (document.body || document.documentElement).appendChild(d);
+  }
+
+  Storage.prototype.setItem = function (k, v) {
+    var ours = this === localStorage && typeof k === "string" && k.indexOf("wazir-") === 0;
+    var same = ours && localStorage.getItem(k) === String(v);
+    try { rawSet.call(this, k, v); }
+    catch (err) { if (ours) { warn(); console.error("فشل الحفظ:", k, err); return; } throw err; }
+    if (ours && !same) {
+      meta.ts[k] = Date.now();
+      saveMeta();
+      listeners.forEach(function (fn) { try { fn(k); } catch (_) {} });
+    }
+  };
+
+  window.WazirStore = {
+    meta: meta,
+    saveMeta: saveMeta,
+    rawSet: function (k, v) { rawSet.call(localStorage, k, v); },
+    onChange: function (fn) { listeners.push(fn); },
+    flushers: flushers,
+    flush: flush
+  };
+
+  // حفظ فوري عند الخروج أو تبديل التبويب أو قفل الشاشة
+  window.addEventListener("pagehide", flush);
+  window.addEventListener("beforeunload", flush);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") flush();
+  });
+
+  // طلب تخزين دائم عشان المتصفح ما يمسحش البيانات
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  } catch (_) {}
+})();
+</script>
+<script>
 (() => {
   "use strict";
 
@@ -1966,7 +2029,18 @@ function updateDateLabel() {
     updateSchoolYearButtons();
 }
 
+  // الصيغة الجديدة (v4): كروت الحصص ليها تخزين مستقل فمش بنحسبها بالترتيب
+  // عشان إضافة/حذف كارت ما يلخبطش باقي بيانات اليوم.
   function getDailyFields() {
+    const keep = el => !el.closest(".lesson-manager, .lesson-card");
+    return {
+      checkboxes: [...dailyContent.querySelectorAll('input[type="checkbox"]')].filter(keep),
+      texts: [...dailyContent.querySelectorAll('input[type="text"]:not(.lesson-meta-input), textarea')].filter(keep)
+    };
+  }
+
+  // الصيغة القديمة (v1-v3): كل الحقول بالترتيب، للقراءة فقط من البيانات القديمة.
+  function getLegacyFields() {
     return {
       checkboxes: [...dailyContent.querySelectorAll('input[type="checkbox"]')],
       texts: [...dailyContent.querySelectorAll('input[type="text"]:not(.lesson-meta-input), textarea')]
@@ -2045,17 +2119,92 @@ function computeTrackedTasksStats() {
 
     return { done, total };
 }
+function initMealInputs() {
+  document.querySelectorAll("#mealsContent .meal-card").forEach((card, cIdx) => {
+    const type = card.classList.contains("breakfast") ? "breakfast"
+      : card.classList.contains("lunch") ? "lunch"
+      : card.classList.contains("snack") ? "snack"
+      : card.classList.contains("dinner") ? "dinner"
+      : `meal_${cIdx}`;
+
+    card.querySelectorAll(".meal-items li").forEach((li, iIdx) => {
+      if (li.querySelector(".meal-entry")) return;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "meal-entry";
+      input.dataset.key = `meal_${type}_${iIdx}`;
+      input.placeholder = "اكتب أكلت إيه...";
+      li.replaceChildren(input);
+    });
+  });
+}
+
+function collectDaySections() {
+  const prayers = {};
+  document.querySelectorAll('.prayer-card input[type="checkbox"][data-key]').forEach(cb => {
+    prayers[cb.dataset.key] = cb.checked;
+  });
+
+  const azkar = {};
+  document.querySelectorAll('.azkar-card input[type="checkbox"][data-key]').forEach(cb => {
+    azkar[cb.dataset.key] = cb.checked;
+  });
+
+  const meals = {};
+  document.querySelectorAll('#mealsContent .meal-entry[data-key]').forEach(inp => {
+    meals[inp.dataset.key] = inp.value;
+  });
+
+  const leisure = [];
+  document.querySelectorAll('.leisure-grid .leisure-card').forEach((card, idx) => {
+    leisure.push({
+      key: `leisure_${idx}`,
+      done: Boolean(card.querySelector('input[type="checkbox"]')?.checked),
+      note: card.querySelector('textarea')?.value || ""
+    });
+  });
+
+  return { prayers, azkar, meals, leisure };
+}
+
+function applyDaySections(sections = {}) {
+  const { prayers = {}, azkar = {}, meals = {}, leisure = [] } = sections;
+
+  document.querySelectorAll('.prayer-card input[type="checkbox"][data-key]').forEach(cb => {
+    if (cb.dataset.key in prayers) cb.checked = Boolean(prayers[cb.dataset.key]);
+  });
+
+  document.querySelectorAll('.azkar-card input[type="checkbox"][data-key]').forEach(cb => {
+    if (cb.dataset.key in azkar) cb.checked = Boolean(azkar[cb.dataset.key]);
+  });
+
+  document.querySelectorAll('#mealsContent .meal-entry[data-key]').forEach(inp => {
+    if (inp.dataset.key in meals) inp.value = meals[inp.dataset.key] || "";
+  });
+
+  const cards = [...document.querySelectorAll('.leisure-grid .leisure-card')];
+  (Array.isArray(leisure) ? leisure : []).forEach((item, idx) => {
+    const card = cards[idx];
+    if (!card) return;
+    const cb = card.querySelector('input[type="checkbox"]');
+    const ta = card.querySelector('textarea');
+    if (cb) cb.checked = Boolean(item.done);
+    if (ta) ta.value = item.note || "";
+  });
+}
 
 
   function saveDay() {
     if (!activeDateKey) return;
     const fields = getDailyFields();
     const trackedStats = computeTrackedTasksStats();
-    const data = {
-      version: 3,
+       const data = {
+      version: 4,
       checkboxes: fields.checkboxes.map(field => field.checked),
       texts: fields.texts.map(field => field.value),
+      sections: collectDaySections(),
       totalCheckboxes: fields.checkboxes.length,
+
       trackedDone: trackedStats.done,
       trackedTotal: trackedStats.total,
       savedAt: new Date().toISOString()
@@ -2082,13 +2231,16 @@ function computeTrackedTasksStats() {
         console.warn("بيانات اليوم المحفوظة غير قابلة للقراءة:", error);
       }
     }
-    const fields = getDailyFields();
+    const isLegacy = !(data && Number(data.version) >= 4);
+    const fields = isLegacy ? getLegacyFields() : getDailyFields();
     fields.checkboxes.forEach((field, index) => {
       field.checked = Boolean(data.checkboxes && data.checkboxes[index]);
     });
     fields.texts.forEach((field, index) => {
       field.value = data.texts && data.texts[index] != null ? data.texts[index] : "";
     });
+    // الصلاة والأذكار والوجبات والترفيه محفوظة بمفاتيح ثابتة، فنرجعها بالمفتاح
+    if (data && data.sections && typeof data.sections === "object") applyDaySections(data.sections);
     updateDateLabel();
     updateSummary();
     updateMonthlySummary();
@@ -2202,33 +2354,6 @@ function loadSelfDevelopment() {
         console.warn("تعذر تحميل بيانات تطوير الذات:", error);
     }
 }
-  function saveSelfDevelopment() {
-    const data = {
-        weakness: document.getElementById("selfWeakness").value,
-        improve: document.getElementById("selfImprove").value,
-        strength: document.getElementById("selfStrength").value
-    };
-
-    localStorage.setItem("wazir-self-development", JSON.stringify(data));
-
-    document.getElementById("selfDevelopmentStatus").textContent =
-        "تم حفظ بياناتك تلقائيًا.";
-}
-
-function loadSelfDevelopment() {
-    const saved = localStorage.getItem("wazir-self-development");
-    if (!saved) return;
-
-    try {
-        const data = JSON.parse(saved);
-        document.getElementById("selfWeakness").value = data.weakness || "";
-        document.getElementById("selfImprove").value = data.improve || "";
-        document.getElementById("selfStrength").value = data.strength || "";
-    } catch (error) {
-        console.warn("تعذر تحميل بيانات تطوير الذات:", error);
-    }
-}
-
   window.exportBackup = function () {
     const backup = { format: "Wazir-Backup", version: 2, createdAt: new Date().toISOString(), data: {} };
     for (let i = 0; i < localStorage.length; i++) {
@@ -2735,10 +2860,23 @@ function loadSelfDevelopment() {
   renderPendingTasksUI();
   restartReminderInterval();
 
+  // لازم حقول الوجبات تتبني قبل تحميل اليوم، وإلا بيانات اليوم بتتلخبط
+  initMealInputs();
   loadBooksNotes();
-loadPersonalNotes();
-loadSelfDevelopment();
+  loadPersonalNotes();
+  loadSelfDevelopment();
   updateDays();
+
+  if (window.WazirStore) {
+    window.WazirStore.flushers.push(() => {
+      saveDay();
+      saveCustomLessonCards("year2");
+      saveCustomLessonCards("year3");
+      saveBooksNotes();
+      savePersonalNotes();
+      if (document.getElementById("selfWeakness")) saveSelfDevelopment();
+    });
+  }
 })();
 // كراسة المفاهيم: صفحات مستقلة مع التقليب بالسحب
 (function initNotebookPages() {
@@ -2848,18 +2986,12 @@ loadSelfDevelopment();
     }, { passive:true });
 
     window.addEventListener("beforeunload", saveCurrentPage);
+    if (window.WazirStore) window.WazirStore.flushers.push(saveCurrentPage);
     renderPage();
 })();
   function toggleMeals() {
     document.getElementById("mealsContent").classList.toggle("open");
   }
-  document.querySelectorAll("#mealsContent .meal-items li").forEach(item => {
-    const input = document.createElement("input");
-    input.type = "text";
-    input.className = "meal-entry";
-    input.placeholder = "اكتب أكلت إيه...";
-    item.replaceChildren(input);
-});
 </script>
   
 <!-- Firebase -->
@@ -2888,38 +3020,138 @@ const wazirGoogleProvider = new firebase.auth.GoogleAuthProvider();
 </script>
 
 <script>
-const loginButton = document.createElement("button");
-loginButton.textContent = "🔐 تسجيل الدخول بحساب Google";
-loginButton.style.cssText = `
-  display:block;
-  margin:20px auto;
-  padding:14px 22px;
-  border:0;
-  border-radius:14px;
-  background:#4285f4;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-`;
+/* ====== تسجيل الدخول + مزامنة سحابية (Firestore) ====== */
+(function () {
+  "use strict";
+  var S = window.WazirStore;
+  if (!S || typeof wazirAuth === "undefined" || typeof wazirDB === "undefined") return; // أوفلاين: الحفظ المحلي شغال
 
-document.body.appendChild(loginButton);
+  var loginButton = document.createElement("button");
+  loginButton.type = "button";
+  loginButton.textContent = "🔐 تسجيل الدخول بحساب Google";
+  loginButton.style.cssText = "display:block;margin:20px auto 6px;padding:14px 22px;border:0;border-radius:14px;background:#4285f4;color:white;font-size:16px;font-weight:bold;cursor:pointer;";
+  var statusEl = document.createElement("div");
+  statusEl.style.cssText = "text-align:center;font-size:14px;margin:0 auto 20px;min-height:1.2em;direction:rtl;";
+  document.body.appendChild(loginButton);
+  document.body.appendChild(statusEl);
 
-loginButton.onclick = async function() {
-  try {
-    await wazirAuth.signInWithRedirect(wazirGoogleProvider);
-  } catch (error) {
-    alert("تعذر تسجيل الدخول: " + error.message);
+  var user = null, busy = false, pushTimer = null;
+  function setStatus(t) { statusEl.textContent = t; }
+  function col() { return wazirDB.collection("users").doc(user.uid).collection("data"); }
+  function docId(k) { return encodeURIComponent(k); }
+  function localKeys() {
+    var keys = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf("wazir-") === 0) keys.push(k);
+    }
+    return keys;
   }
-};
+  function nowLabel() { return new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); }
 
-wazirAuth.onAuthStateChanged(user => {
-  if (user) {
-    loginButton.textContent = "✅ تم تسجيل الدخول: " + user.displayName;
-  } else {
-    loginButton.textContent = "🔐 تسجيل الدخول بحساب Google";
+  async function pushDirty() {
+    if (!user || busy || !navigator.onLine) return;
+    var keys = localKeys().filter(function (k) { return (S.meta.ts[k] || 0) > (S.meta.synced[k] || 0); });
+    if (!keys.length) return;
+    busy = true;
+    try {
+      setStatus("⏳ جاري حفظ بياناتك في السحابة...");
+      for (var i = 0; i < keys.length; i += 400) {
+        var chunk = keys.slice(i, i + 400);
+        var batch = wazirDB.batch();
+        chunk.forEach(function (k) {
+          batch.set(col().doc(docId(k)), { key: k, value: localStorage.getItem(k), updatedAt: S.meta.ts[k] || Date.now() });
+        });
+        await batch.commit();
+        chunk.forEach(function (k) { S.meta.synced[k] = S.meta.ts[k] || Date.now(); });
+        S.saveMeta();
+      }
+      setStatus("☁️ تمت المزامنة " + nowLabel());
+    } catch (e) {
+      console.warn("فشلت المزامنة:", e);
+      setStatus("⚠️ تعذرت المزامنة، هتتكرر تلقائيًا (بياناتك محفوظة على الجهاز)");
+    } finally { busy = false; }
   }
-});
+
+  async function reconcile() {
+    setStatus("⏳ جاري مزامنة بياناتك...");
+    var snap = await col().get();
+    var remote = {};
+    snap.forEach(function (d) {
+      var x = d.data();
+      if (x && typeof x.key === "string" && typeof x.value === "string" && x.key.indexOf("wazir-") === 0) remote[x.key] = x;
+    });
+    var all = {};
+    Object.keys(remote).forEach(function (k) { all[k] = 1; });
+    localKeys().forEach(function (k) { all[k] = 1; });
+    var pulled = 0;
+    Object.keys(all).forEach(function (k) {
+      var r = remote[k], lv = localStorage.getItem(k), lt = S.meta.ts[k] || 0;
+      var applyRemote = function () {
+        S.rawSet(k, r.value);
+        S.meta.ts[k] = S.meta.synced[k] = r.updatedAt || Date.now();
+        pulled++;
+      };
+      if (r && lv === null) applyRemote();
+      else if (r && lv !== r.value) { if ((r.updatedAt || 0) > lt) applyRemote(); }
+      else if (r) { S.meta.ts[k] = S.meta.synced[k] = r.updatedAt || lt || Date.now(); }
+      else { if (!lt) S.meta.ts[k] = Date.now(); } // موجود محليًا فقط: هيترفع
+    });
+    S.saveMeta();
+    if (pulled) {
+      setStatus("☁️ تم تحميل بياناتك من حسابك، جاري التحديث...");
+      var last = Number(sessionStorage.getItem("wazirmeta-reload") || 0);
+      if (Date.now() - last > 10000) {
+        sessionStorage.setItem("wazirmeta-reload", String(Date.now()));
+        location.reload();
+        return;
+      }
+    }
+    await pushDirty();
+    if (!S.meta.ts || !Object.keys(all).length) setStatus("☁️ متصل بحسابك " + nowLabel());
+  }
+
+  S.onChange(function () {
+    if (!user) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushDirty, 2500);
+  });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushDirty(); });
+  window.addEventListener("pagehide", pushDirty);
+  window.addEventListener("online", pushDirty);
+
+  loginButton.onclick = async function () {
+    if (user) {
+      if (confirm("تسجيل الخروج؟ بياناتك هتفضل محفوظة على الجهاز.")) await wazirAuth.signOut();
+      return;
+    }
+    try {
+      await wazirAuth.signInWithPopup(wazirGoogleProvider);
+    } catch (error) {
+      var c = error && error.code;
+      if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return;
+      if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") {
+        try { await wazirAuth.signInWithRedirect(wazirGoogleProvider); return; } catch (e2) { error = e2; }
+      }
+      alert("تعذر تسجيل الدخول: " + (error && error.message));
+    }
+  };
+
+  wazirAuth.getRedirectResult().catch(function (e) { console.warn("redirect:", e); });
+  wazirAuth.onAuthStateChanged(function (u) {
+    user = u;
+    if (u) {
+      loginButton.textContent = "✅ تم تسجيل الدخول: " + (u.displayName || u.email || "");
+      reconcile().catch(function (e) {
+        console.warn("reconcile:", e);
+        setStatus("⚠️ تعذر الاتصال بالسحابة (تأكد من قواعد Firestore)، البيانات محفوظة على جهازك");
+      });
+    } else {
+      loginButton.textContent = "🔐 تسجيل الدخول بحساب Google";
+      setStatus("");
+    }
+  });
+})();
 </script>
 
 </body>

@@ -1171,6 +1171,23 @@ margin-left: auto;
     body .worship-group .prayer-card label,body .worship-group .azkar-card label{color:var(--ink) !important;font-size:16px;gap:8px;cursor:pointer}
     body .worship-group label .cb-text{display:inline !important;visibility:visible !important;opacity:1 !important;color:#1e293b !important;-webkit-text-fill-color:#1e293b !important;font-size:16px !important;font-weight:500;line-height:1.6}
 
+
+    /* ===== كارت الجمعة ===== */
+    body .friday-card{position:relative;max-width:1000px;margin:14px auto;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(135deg,#fff,#f5f3ff);box-shadow:var(--shadow)}
+    body .friday-card[hidden]{display:none}
+    body .fr-close{position:absolute;top:8px;left:8px;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 8px}
+    body .fr-title{font-weight:700;color:var(--brand-2);font-size:15px;margin-bottom:6px}
+    body .fr-main{font-size:18px;font-weight:700;margin-bottom:8px}
+    body .fr-bars{display:flex;gap:6px;align-items:flex-end;height:54px;margin-bottom:6px}
+    body .fr-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--muted)}
+    body .fr-bar i{display:block;width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:var(--brand);min-height:3px;opacity:.85}
+    body .fr-bar i.none{background:var(--line)}
+    body .fr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+    body .fr-chips span{background:var(--brand-soft);color:var(--brand-2);border-radius:999px;padding:2px 10px;font-size:13px}
+    body .fr-quote{margin:0;padding:10px 14px;border-radius:12px;border-right:4px solid var(--brand);background:#fff;font-size:15px;line-height:1.9}
+    body .fr-quote.high{border-color:#d97706;background:#fffbeb}
+    body .fr-quote.mid{border-color:#16a34a;background:#f0fdf4}
+    body .fr-quote.low{border-color:#dc2626;background:#fef2f2}
     /* ===== ترتيب وتنظيم إضافي ===== */
     body .sec-title{display:flex;align-items:center;gap:10px;margin:26px 4px 6px;font-size:15px;font-weight:700;color:var(--brand-2)}
     body .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -1251,6 +1268,15 @@ margin-left: auto;
   <div class="task-reminder-status" id="notificationStatusText"></div>
   <ul class="pending-task-list" id="pendingTaskList"></ul>
 </div>
+
+<section class="card friday-card" id="fridayCard" hidden aria-label="ملخص الأسبوع">
+  <button type="button" class="fr-close" id="frClose" aria-label="إخفاء">✕</button>
+  <div class="fr-title" id="frTitle">🌙 جمعة مباركة، دي حصيلة أسبوعك</div>
+  <div class="fr-main" id="frMain"></div>
+  <div class="fr-bars" id="frBars" aria-hidden="true"></div>
+  <div class="fr-chips" id="frChips"></div>
+  <blockquote class="fr-quote" id="frQuote"></blockquote>
+</section>
 
 <section class="welcome-card">
     <h2>مرحبًا بك في مخططك اليومي</h2>
@@ -1849,6 +1875,9 @@ margin-left: auto;
         </div>
     </details>
 </section>
+
+  </div><!-- /dailyContentInner -->
+</div><!-- /dailyContent -->
 
 </main>
 
@@ -3354,6 +3383,113 @@ const wazirGoogleProvider = new firebase.auth.GoogleAuthProvider();
   }
   window.addEventListener("scroll",function(){ if(!tick){tick=true;requestAnimationFrame(update);} },{passive:true});
   update();
+})();
+</script>
+<script>
+/* ====== كارت الجمعة: حصيلة الأسبوع (بيظهر على أي يوم جمعة بتفتحه) ====== */
+(function () {
+  "use strict";
+  var card = document.getElementById("fridayCard");
+  if (!card) return;
+  var HIDE = "wazirmeta-friday-hide";
+  var QUOTES = {
+    high: "«افرح بإنجازك، واحمد ربك، لكن لا تجعل نجاحك سقفًا لطموحك؛ فالقمة تتسع للمزيد.» 🌟",
+    mid: "«أنا لا أقارن نفسي بأمسِ غيري بل أسعى أن أكون أفضل من نفسي كل يوم.» 🌱",
+    low: "«تقييمك السيئ ليس حكمًا على قدراتك بل رسالة تخبرك أن القادم يحتاج منك تغييرًا لا استسلامًا.» 💪"
+  };
+  var DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function key(d) { return "wazir-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function trueCount(o) { return o && typeof o === "object" ? Object.keys(o).filter(function (k) { return o[k] === true; }).length : 0; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var lastKey = "";
+
+  // اليوم المعروض حاليًا في الصفحة (من القوائم المخفية اللي بيستخدمها الموقع)
+  function viewedDate() {
+    var y = document.getElementById("yearSelect"), m = document.getElementById("monthSelect"), d = document.getElementById("daySelect");
+    if (y && m && d && y.value !== "" && m.value !== "" && d.value !== "") {
+      var dt = new Date(Number(y.value), Number(m.value), Number(d.value));
+      if (!isNaN(dt.getTime())) return dt;
+    }
+    var n = new Date(); n.setHours(0, 0, 0, 0); return n;
+  }
+
+  function compute(friday) {
+    var start = new Date(friday); start.setDate(start.getDate() - 6); // السبت → الجمعة
+    var res = { days: [], done: 0, total: 0, prayers: 0, azkar: 0, recorded: 0 };
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start); d.setDate(start.getDate() + i);
+      var item = { name: DAYS[i], done: 0, total: 0 };
+      try {
+        var raw = localStorage.getItem(key(d)), o = raw ? JSON.parse(raw) : null;
+        if (o && typeof o === "object") {
+          if (Number.isFinite(o.trackedDone) && Number.isFinite(o.trackedTotal)) { item.done = o.trackedDone; item.total = o.trackedTotal; }
+          else { var c = Array.isArray(o) ? o : o.checkboxes; if (Array.isArray(c)) { item.done = c.filter(Boolean).length; item.total = c.length; } }
+          if (item.total) res.recorded++;
+          if (o.sections) { res.prayers += trueCount(o.sections.prayers); res.azkar += trueCount(o.sections.azkar); }
+        }
+      } catch (_) {}
+      res.done += item.done; res.total += item.total; res.days.push(item);
+    }
+    res.percent = res.total ? Math.round(res.done / res.total * 100) : 0;
+    return res;
+  }
+
+  function render() {
+    try {
+      var v = viewedDate();
+      lastKey = key(v);
+      var hiddenFor = ""; try { hiddenFor = localStorage.getItem(HIDE) || ""; } catch (_) {}
+      var preview = /[?&#]friday/.test(location.search + location.hash); // للمعاينة في أي يوم
+      if (!preview && (v.getDay() !== 5 || hiddenFor === lastKey)) { card.hidden = true; return; } // الجمعة بس
+      var r = compute(v);
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      document.getElementById("frTitle").textContent = key(v) === key(today)
+        ? "🌙 جمعة مباركة، دي حصيلة أسبوعك"
+        : "🌙 حصيلة الأسبوع المنتهي يوم " + v.toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
+      var main = document.getElementById("frMain"), quote = document.getElementById("frQuote");
+      var chips = document.getElementById("frChips"), bars = document.getElementById("frBars");
+      bars.replaceChildren(); chips.replaceChildren();
+      card.hidden = false;
+      if (!r.total) {
+        main.textContent = "مفيش مهام اتسجلت الأسبوع ده.";
+        quote.className = "fr-quote"; quote.textContent = "ابدأ الأسبوع الجاي بمهمة صغيرة النهارده، والباقي بييجي بالتدريج. 🌱";
+        return;
+      }
+      main.textContent = "خلّصت " + r.done + " من " + r.total + " مهمة (" + r.percent + "%)";
+      r.days.forEach(function (d) {
+        var b = el("div", "fr-bar"), bar = el("i", d.total ? "" : "none");
+        bar.style.height = d.total ? Math.max(6, Math.round(d.done / d.total * 100)) + "%" : "3px";
+        bar.title = d.name + ": " + d.done + "/" + d.total;
+        b.appendChild(bar); b.appendChild(el("span", null, d.name.replace("ال", ""))); bars.appendChild(b);
+      });
+      chips.appendChild(el("span", null, "🕌 صلوات: " + r.prayers));
+      chips.appendChild(el("span", null, "📿 أذكار: " + r.azkar));
+      chips.appendChild(el("span", null, "📅 أيام مسجّلة: " + r.recorded + " من 7"));
+      var tier = r.percent >= 75 ? "high" : r.percent >= 40 ? "mid" : "low";
+      quote.className = "fr-quote " + tier; quote.textContent = QUOTES[tier];
+    } catch (e) { console.warn("friday card:", e); }
+  }
+
+  document.getElementById("frClose").addEventListener("click", function () {
+    try { localStorage.setItem(HIDE, lastKey); } catch (_) {}
+    card.hidden = true;
+  });
+
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(render, 250); }
+  // تغيير اليوم المعروض
+  var lbl = document.getElementById("pageDateLabel");
+  if (lbl && window.MutationObserver) new MutationObserver(later).observe(lbl, { childList: true, characterData: true, subtree: true });
+  ["yearSelect", "monthSelect", "daySelect"].forEach(function (id) {
+    var e = document.getElementById(id); if (e) e.addEventListener("change", later);
+  });
+  // تحديث لما بيانات الأيام تتغير
+  if (window.WazirStore) window.WazirStore.onChange(function (k) { if (/^wazir-\d{4}-\d{2}-\d{2}$/.test(k)) later(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") later(); });
+  window.addEventListener("load", later);
+  setTimeout(render, 600);
+  render();
 })();
 </script>
 <button type="button" class="to-top" id="toTop" aria-label="للأعلى">↑</button>

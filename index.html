@@ -1731,6 +1731,31 @@ margin-left: auto;
   <blockquote class="fr-quote" id="frQuote"></blockquote>
 </section>
 
+
+<section class="card" id="calmCard" aria-label="ركن الهدوء">
+  <h2>🎧 ركن الهدوء</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <select id="calmQuran" style="flex:1;min-width:160px;padding:10px;border-radius:8px">
+      <option value="https://qurango.net/radio/mishary_alafasi">مشاري العفاسي</option>
+      <option value="https://qurango.net/radio/maher">ماهر المعيقلي</option>
+      <option value="https://backup.qurango.net/radio/abdulbasit_abdulsamad">عبد الباسط عبد الصمد</option>
+    </select>
+    <button type="button" id="calmPlay">▶ تشغيل القرآن</button>
+  </div>
+  <audio id="calmAudio" preload="none"></audio>
+  <label style="display:flex;gap:8px;align-items:center">🔊 صوت القرآن <input type="range" id="calmVol" min="0" max="100" value="70" style="flex:1"></label>
+  <label style="display:flex;gap:8px;align-items:center">🌧️ مطر <input type="range" class="calmNoise" data-kind="rain" min="0" max="100" value="0" style="flex:1"></label>
+  <label style="display:flex;gap:8px;align-items:center">🌊 بحر <input type="range" class="calmNoise" data-kind="sea" min="0" max="100" value="0" style="flex:1"></label>
+  <label style="display:flex;gap:8px;align-items:center">🍃 هدوء <input type="range" class="calmNoise" data-kind="calm" min="0" max="100" value="0" style="flex:1"></label>
+</section>
+<section class="card" id="myVideosCard" aria-label="فيديوهاتي">
+  <h2>📺 فيديوهاتي</h2>
+  <input type="file" id="myVideoFile" accept="video/*" multiple hidden>
+  <button type="button" id="myVideoAdd">＋ أضف فيديو من موبايلك</button>
+  <video id="myVideoPlayer" controls playsinline style="width:100%;margin-top:12px;border-radius:12px;display:none;background:#000"></video>
+  <div id="myVideoNow" style="margin-top:6px;font-weight:bold"></div>
+  <ul id="myVideoList" style="list-style:none;padding:0;margin:10px 0 0"></ul>
+</section>
 <section class="card todo-card" id="todoCard" aria-label="مهام اليوم">
   <div class="todo-head"><h2>✅ مهام اليوم</h2><span class="todo-count" id="todoCount"></span></div>
   <div class="todo-carry" id="todoCarry" hidden></div>
@@ -1897,39 +1922,54 @@ margin-left: auto;
 </section>
 
 <section class="card ai-card" id="aiCard" aria-label="مساعد الذكاء الاصطناعي">
-  <div class="ai-head">
-    <span class="ai-ico">🤖</span>
-    <div class="ai-title"><h2>مساعد الذكاء الاصطناعي</h2><p class="sc-sub">رتّب يومك، لخّص دروسك، اعمل أسئلة من ملخصك، واسأل في أي حاجة.</p></div>
-    <button type="button" class="icon-btn" id="aiSettingsBtn" aria-label="إعدادات المساعد" title="إعدادات المساعد">⚙</button>
-  </div>
-  <div class="ai-settings" id="aiSettings" hidden>
-    <label for="aiKey">مفتاح API (Anthropic)</label>
-    <input type="password" id="aiKey" dir="ltr" placeholder="sk-ant-..." autocomplete="off">
-    <label for="aiModel">النموذج</label>
-    <select id="aiModel">
-      <option value="claude-sonnet-5-5">أذكى (Sonnet)</option>
-      <option value="claude-haiku-5-5">أسرع وأوفر (Haiku)</option>
+  <h2>🤖 مساعد الذكاء الاصطناعي</h2>
+  <p class="sc-sub">حط مصادرك الأول، وبعدين ارفع صورة أو فيديو وكلمه يعملك أي حاجة.</p>
+  <details>
+    <summary>⚙ مفتاح API والنموذج</summary>
+    <label>مفتاح API (Anthropic)</label>
+    <input type="password" id="aiKey" dir="ltr" placeholder="sk-ant-..." autocomplete="off" style="width:100%;box-sizing:border-box">
+    <label>النموذج</label>
+    <select id="aiModel" style="width:100%">
+      <option value="claude-haiku-5-5">أسرع وأوفر (Haiku) - السؤال بحوالي 8 قروش</option>
+      <option value="claude-sonnet-5-5">أذكى (Sonnet) - السؤال بحوالي جنيه و60 قرش</option>
     </select>
-    <div class="ai-set-actions"><button type="button" class="sc-add" id="aiKeySave">حفظ</button><button type="button" class="icon-btn del" id="aiKeyDel" aria-label="مسح المفتاح" title="مسح المفتاح">🗑</button></div>
-    <p class="ai-note">المفتاح بيتحفظ على جهازك بس (مش بيترفع للسحابة ولا بيدخل النسخة الاحتياطية). هتلاقيه من console.anthropic.com. بدون مفتاح تقدر تضغط «انسخ الطلب» وتلصقه في أي مساعد تاني.</p>
+    <button type="button" class="sc-add" id="aiKeySave">حفظ</button>
+    <p class="ai-note">المفتاح بيتحفظ على جهازك بس. هتلاقيه من console.anthropic.com</p>
+  </details>
+  <div style="margin-top:12px;border:2px dashed #16a34a;border-radius:14px;padding:12px">
+    <strong>1️⃣ 📚 المصادر</strong>
+    <p class="sc-sub">الصق هنا من الكتب أو الملخصات أو أي مصدر، وهيعتمد عليه في كل إجابة. بيتحفظ على طول.</p>
+    <textarea id="aiSources" rows="6" placeholder="الصق نص المصدر هنا..." style="width:100%;box-sizing:border-box"></textarea>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="aiUseBooks" checked> استخدم اللي كتبته في الكتب المستخدمة كمصدر</label>
+    <label class="tl-btn" style="display:inline-block;margin-top:8px">📄 ارفع ملف نصي<input type="file" id="aiTextFile" accept=".txt,.md,text/plain" hidden></label>
   </div>
-  <div class="ai-modes" role="group" aria-label="نوع المساعدة">
-    <button type="button" data-mode="plan" aria-pressed="true">🗓️ رتّب يومي</button>
-    <button type="button" data-mode="summary" aria-pressed="false">📝 لخّص درس</button>
-    <button type="button" data-mode="quiz" aria-pressed="false">❓ أسئلة من ملخصي</button>
-    <button type="button" data-mode="ask" aria-pressed="false">💬 اسأل أي حاجة</button>
+  <div style="margin-top:12px;border:2px dashed #2563eb;border-radius:14px;padding:12px">
+    <strong>2️⃣ 🖼️🎬 ارفع صور أو فيديو</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <label class="tl-btn">🖼️ ارفع صور<input type="file" id="aiImgFile" accept="image/*" multiple hidden></label>
+      <label class="tl-btn">🎬 ارفع فيديو<input type="file" id="aiVidFile" accept="video/*" hidden></label>
+      <button type="button" class="tl-btn" id="aiMediaClear">🗑 شيل الصور والفيديو</button>
+    </div>
+    <div id="aiMediaInfo" style="margin-top:8px;font-weight:700"></div>
   </div>
-  <div class="ai-hint" id="aiHint"></div>
-  <textarea id="aiInput" rows="6"></textarea>
-  <div class="ai-actions">
-    <button type="button" class="sc-add" id="aiRun">✨ اسأل</button>
-    <button type="button" class="icon-btn wide" id="aiCopyPrompt">📋 انسخ الطلب</button>
-    <button type="button" class="icon-btn wide" id="aiClear">مسح</button>
+  <div style="margin-top:12px">
+    <strong>3️⃣ 💬 كلمه</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button type="button" class="tl-btn" data-aiquick="exam">📝 أنشئ امتحان</button>
+      <button type="button" class="tl-btn" data-aiquick="analyze">🔍 حلل امتحان</button>
+      <button type="button" class="tl-btn" data-aiquick="homework">✏️ حل واجب</button>
+    </div>
+    <textarea id="aiInput" rows="5" placeholder="اكتب عاوز يعملك إيه: اشرح، حل، لخص، اعمل أسئلة، أو أي حاجة..." style="width:100%;box-sizing:border-box;margin-top:8px"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button type="button" class="sc-add" id="aiRun">✨ اسأل</button>
+      <button type="button" class="tl-btn" id="aiCopyPrompt">📋 انسخ الطلب</button>
+      <button type="button" class="tl-btn" id="aiClear">مسح الكلام</button>
+    </div>
   </div>
   <div class="ai-status" id="aiStatus" role="status"></div>
   <div class="ai-out" id="aiOut" hidden>
     <div class="ai-text" id="aiText"></div>
-    <button type="button" class="icon-btn wide" id="aiCopyAns">نسخ الإجابة</button>
+    <button type="button" class="tl-btn" id="aiCopyAns">نسخ الإجابة</button>
   </div>
 </section>
 
@@ -2044,14 +2084,21 @@ margin-left: auto;
 </section>
 
 <section class="card calc-card" id="calcCard" aria-label="الآلة الحاسبة">
-  <h2>🧮 الآلة الحاسبة المتكاملة</h2>
+  <button type="button" id="calcToggle" aria-expanded="false" style="width:100%;max-width:320px;margin:auto;display:block;background:#111827;border:0;border-radius:22px;padding:16px;cursor:pointer;font:inherit;box-shadow:0 8px 20px rgba(0,0,0,.25)">
+    <span style="display:block;background:#d1fae5;color:#065f46;border-radius:10px;padding:12px;font-size:22px;font-weight:800;text-align:left" dir="ltr">🧮 1234567890</span>
+    <span style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px"><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">7</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">8</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">9</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">÷</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">4</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">5</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">6</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">×</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">1</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">2</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">3</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">−</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">0</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">.</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">=</span><span style="background:#374151;color:#fff;border-radius:8px;padding:8px 0;text-align:center;font-weight:700">+</span></span>
+    <span style="display:block;color:#fff;font-size:20px;font-weight:800;margin-top:14px">🧮 الآلة الحاسبة المتكاملة ⌄</span>
+  </button>
+  <div id="calcWrap" hidden>
   <p class="sc-sub">علمية + معادلات + إحصاء + مصفوفات + أعداد مركبة + نظم عدّ + مشتقة وتكامل + تحويل وحدات.</p>
   <div class="calc-tabs" id="calcTabs" role="tablist"></div>
   <div id="calcBody"></div>
+  </div>
 </section>
 
 <section class="card dict-card" id="dictCard" aria-label="مترجم وقاموس">
-  <h2>🔤 مترجم وقاموس إنجليزي</h2>
+  <button type="button" id="dictToggle" aria-expanded="false" style="width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:0;font:inherit;font-size:20px;font-weight:800;cursor:pointer;color:inherit"><span>🔤 مترجم وقاموس إنجليزي</span><span id="dictToggleIcon">⌄</span></button>
+  <div id="dictBody" hidden>
   <p class="sc-sub">ترجم أي كلمة أو جملة واحفظها في قاموسك الشخصي.</p>
   <div class="tl-row">
     <input type="text" class="tl-in" id="dictInput" placeholder="اكتب كلمة أو جملة..." maxlength="300" style="flex:1;min-width:160px">
@@ -2063,6 +2110,18 @@ margin-left: auto;
   <input type="text" class="tl-in" id="dictFilter" placeholder="ابحث في قاموسك..." style="margin-top:8px">
   <div class="dict-quiz" id="dictQuizBox" hidden></div>
   <div class="dict-list" id="dictList"></div>
+  </div>
+</section>
+
+<section class="card" id="lexCard" aria-label="معجم الكلمات">
+  <button type="button" id="lexToggle" style="width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:#15803d;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer">📖 معجم الكلمات العربية</button>
+  <div id="lexBody" hidden style="margin-top:8px">
+    <input type="text" class="tl-in" id="lexWord" placeholder="الكلمة العربية اللي واقفة معاك..." style="width:100%;box-sizing:border-box">
+    <textarea id="lexContext" placeholder="حط الجملة أو السؤال اللي جت فيه الكلمة (اختياري، بس بيفرق في المعنى المقصود)..." style="width:100%;box-sizing:border-box;margin-top:8px"></textarea>
+    <button type="button" class="tl-btn primary" id="lexGo" style="width:100%">اعرف معناها والمقصود بيها</button>
+    <div class="tl-out" id="lexOut" hidden style="margin-top:8px;line-height:1.9"></div>
+  </div>
+
 </section>
 
 <section class="card" id="notebookSection">
@@ -4588,116 +4647,6 @@ const wazirGoogleProvider = new firebase.auth.GoogleAuthProvider();
 })();
 </script>
 <script>
-/* ====== مساعد الذكاء الاصطناعي (مساعد واحد بدل 3 ميزات) ====== */
-(function () {
-  "use strict";
-  try {
-    var KEY = "wazirmeta-ai-key", MODEL = "wazirmeta-ai-model"; // wazirmeta-: على الجهاز بس (مش بيتزامن)
-    var $ = function (id) { return document.getElementById(id); };
-    var BASE = "أنت مساعد دراسة ودود وذكي للطالب. ردّ بنفس لغة ولهجة الطالب (عامية مصرية مبسطة لو كتب بالعامية). خلّي الإجابة منظمة ومختصرة ومفيدة، استخدم ترقيم وشرطات وإيموجي بسيط، وما تستخدمش جداول أو ماركداون ثقيل. لو المعلومة مش مؤكدة قولها بصراحة.";
-    var MODES = {
-      plan: {
-        hint: "هجهّز لك خطة لليوم من مهامك المكتوبة (بأولوياتها) والعبادات اللي لسه. تقدر تكتب هنا ملاحظات: الوقت المتاح، عندك امتحان، تعبان... (اختياري).",
-        ph: "مثال: فاضي من 4 العصر لـ 10 بالليل، وعندي امتحان فيزياء بعد بكرة",
-        btn: "✨ رتّب يومي", needs: false,
-        sys: BASE + " مهمتك ترتيب يوم الطالب: قسّم الوقت لجلسات مذاكرة مناسبة (حوالي 40-50 دقيقة وبينهم راحة قصيرة)، قدّم العاجل ثم المهم ثم الخفيف، وحافظ على الصلوات والأذكار وراحة وأكل. اكتب الخطة كجدول زمني بسيط بالترتيب، وفي الآخر نصيحة قصيرة.",
-        build: function (t) { return (window.wazirDayContext ? window.wazirDayContext() : "") + (t ? "\n\nملاحظات مني:\n" + t : ""); }
-      },
-      summary: {
-        hint: "الصق الدرس الطويل هنا وهطلّع لك ملخص مرتب في ثواني.",
-        ph: "الصق نص الدرس هنا...", btn: "✨ لخّص", needs: true,
-        sys: BASE + " مهمتك تلخيص الدرس اللي يلصقه الطالب: اكتب عناوين رئيسية، ونقاط قصيرة، وأبرز التعريفات والقوانين والتواريخ، وفي الآخر 'أهم 5 حاجات تحفظها'. ما تضيفش معلومات من برّه الدرس.",
-        build: function (t) { return "لخّص لي الدرس ده:\n\n" + t; }
-      },
-      quiz: {
-        hint: "الصق ملخصك وهحوّله لأسئلة امتحان تختبر بيها نفسك (مع الإجابات في الآخر).",
-        ph: "الصق ملخصك هنا...", btn: "✨ اعمل أسئلة", needs: true,
-        sys: BASE + " مهمتك عمل أسئلة امتحان من الملخص: 8 أسئلة متنوعة (اختيار من متعدد أ/ب/ج/د، صح وغلط، وسؤال أو اتنين مقالي قصير). رتّبها من السهل للصعب، واكتب الإجابات الصحيحة مع شرح سطر واحد في قسم منفصل في الآخر بعنوان 'الإجابات'. الأسئلة من الملخص بس.",
-        build: function (t) { return "اعمل لي أسئلة امتحان من الملخص ده:\n\n" + t; }
-      },
-      ask: {
-        hint: "اسأل في أي حاجة: شرح درس، حل مسألة، فكرة لمشروع برمجة، تنظيم وقت، أو أي سؤال تاني.",
-        ph: "اكتب سؤالك هنا...", btn: "✨ اسأل", needs: true,
-        sys: BASE + " جاوب على أي سؤال بوضوح، واشرح الخطوات في المسائل، ولو السؤال مش واضح اسأل سؤال توضيحي واحد.",
-        build: function (t) { return t; }
-      }
-    };
-    var mode = "plan", history = [], busy = false;
-    var modeBtns = [].slice.call(document.querySelectorAll("#aiCard .ai-modes button"));
-
-    function status(t, err) { var e = $("aiStatus"); e.textContent = t || ""; e.className = "ai-status" + (err ? " err" : ""); }
-    function setMode(m) {
-      mode = m; history = [];
-      modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"); });
-      $("aiHint").textContent = MODES[m].hint; $("aiInput").placeholder = MODES[m].ph; $("aiRun").textContent = MODES[m].btn;
-      $("aiOut").hidden = true; status("");
-    }
-    modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
-    setMode("plan");
-
-    // الإعدادات
-    function getKey() { try { return localStorage.getItem(KEY) || ""; } catch (_) { return ""; } }
-    $("aiSettingsBtn").addEventListener("click", function () {
-      var box = $("aiSettings"); box.hidden = !box.hidden;
-      $("aiKey").value = getKey(); try { $("aiModel").value = localStorage.getItem(MODEL) || "claude-sonnet-5-5"; } catch (_) {}
-    });
-    $("aiKeySave").addEventListener("click", function () {
-      try { localStorage.setItem(KEY, $("aiKey").value.trim()); localStorage.setItem(MODEL, $("aiModel").value); } catch (_) {}
-      $("aiSettings").hidden = true; status("✅ اتحفظت الإعدادات على جهازك.");
-    });
-    $("aiKeyDel").addEventListener("click", function () {
-      try { localStorage.removeItem(KEY); } catch (_) {}
-      $("aiKey").value = ""; status("🗑 اتمسح المفتاح من الجهاز.");
-    });
-
-    function userText() {
-      var cfg = MODES[mode], t = $("aiInput").value.trim();
-      if (cfg.needs && !t) { $("aiInput").focus(); return null; }
-      return cfg.build(t);
-    }
-    $("aiCopyPrompt").addEventListener("click", async function () {
-      var u = userText(); if (u == null) return;
-      var full = MODES[mode].sys + "\n\n" + u;
-      try { await navigator.clipboard.writeText(full); status("📋 اتنسخ الطلب، الصقه في أي مساعد ذكاء اصطناعي."); }
-      catch (_) { status("تعذر النسخ التلقائي.", true); }
-    });
-    $("aiClear").addEventListener("click", function () { $("aiInput").value = ""; $("aiOut").hidden = true; history = []; status(""); });
-    $("aiCopyAns").addEventListener("click", async function () {
-      try { await navigator.clipboard.writeText($("aiText").textContent); status("📋 اتنسخت الإجابة."); } catch (_) { status("تعذر النسخ التلقائي.", true); }
-    });
-
-    $("aiRun").addEventListener("click", async function () {
-      if (busy) return;
-      var key = getKey();
-      if (!key) { $("aiSettings").hidden = false; status("ضيف مفتاح API من ⚙ الأول، أو اضغط «انسخ الطلب» واستخدمه في أي مساعد.", true); return; }
-      var u = userText(); if (u == null) return;
-      var model = "claude-sonnet-5-5"; try { model = localStorage.getItem(MODEL) || model; } catch (_) {}
-      var msgs = (mode === "ask" ? history : []).concat([{ role: "user", content: u }]);
-      busy = true; $("aiRun").disabled = true; status("⏳ بفكّر...");
-      try {
-        var res = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
-          body: JSON.stringify({ model: model, max_tokens: 1800, system: MODES[mode].sys, messages: msgs })
-        });
-        if (!res.ok) {
-          var msg = res.status === 401 ? "المفتاح غير صحيح، راجعه من ⚙." : res.status === 429 ? "طلبات كتير، جرّب بعد شوية." : res.status === 400 ? "الطلب مرفوض (ممكن النص طويل أو الرصيد خلص)." : "حصلت مشكلة (" + res.status + ").";
-          throw new Error(msg);
-        }
-        var data = await res.json();
-        var text = (data.content || []).filter(function (c) { return c.type === "text"; }).map(function (c) { return c.text; }).join("\n").trim();
-        if (!text) throw new Error("ما وصلتش إجابة، جرّب تاني.");
-        if (mode === "ask") { history = msgs.concat([{ role: "assistant", content: text }]).slice(-12); $("aiInput").value = ""; }
-        $("aiText").textContent = text; $("aiOut").hidden = false; status("");
-        $("aiOut").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (e) {
-        status("❌ " + (e && e.message && !/Failed to fetch|NetworkError/i.test(e.message) ? e.message : "تعذر الاتصال، تأكد من النت."), true);
-      } finally { busy = false; $("aiRun").disabled = false; }
-    });
-  } catch (e) { console.warn("ai assistant:", e); }
-})();
-</script>
-<script>
 /* ====== منهج المواد: نسبة إنجاز كل مادة + خريطة الدروس ====== */
 (function () {
   "use strict";
@@ -5392,27 +5341,57 @@ window.WazirKit = (function () {
         acts.appendChild(sp); acts.appendChild(dl); it.appendChild(m); it.appendChild(acts); box.appendChild(it);
       });
     }
+    var BAC2 = {"achieve": ["يحقق", "ينجز", "يصل إلى"], "benefit": ["فائدة", "منفعة", "يستفيد"], "challenge": ["تحدي", "صعوبة", "يتحدى"], "environment": ["بيئة", "محيط"], "pollution": ["تلوث"], "recycle": ["يعيد تدوير", "يُدوّر"], "technology": ["تكنولوجيا", "تقنية"], "device": ["جهاز", "أداة"], "invent": ["يخترع", "يبتكر"], "discover": ["يكتشف", "يعثر على"], "education": ["تعليم", "تربية"], "knowledge": ["معرفة", "علم"], "skill": ["مهارة", "قدرة"], "experience": ["خبرة", "تجربة"], "opportunity": ["فرصة"], "success": ["نجاح", "تفوق"], "failure": ["فشل", "إخفاق"], "health": ["صحة"], "disease": ["مرض", "داء"], "treatment": ["علاج", "معالجة"], "society": ["مجتمع"], "culture": ["ثقافة", "حضارة"], "tradition": ["تقليد", "عادة"], "custom": ["عادة", "تقليد"], "future": ["مستقبل"], "career": ["مهنة", "مسيرة مهنية"], "job": ["وظيفة", "عمل"], "responsibility": ["مسؤولية"], "decision": ["قرار"], "choice": ["اختيار", "خيار"], "advantage": ["ميزة", "أفضلية"], "disadvantage": ["عيب", "مساوئ"], "important": ["مهم", "ذو أهمية"], "necessary": ["ضروري", "لازم"], "possible": ["ممكن", "محتمل"], "impossible": ["مستحيل"], "develop": ["يطور", "ينمو", "يتطور"], "improve": ["يحسن", "يتحسن"], "increase": ["يزيد", "زيادة"], "decrease": ["يقلل", "ينقص", "انخفاض"], "reduce": ["يقلل", "يخفض"], "protect": ["يحمي", "يصون"], "save": ["ينقذ", "يوفر", "يحفظ"], "waste": ["يضيع", "نفايات", "إهدار"], "energy": ["طاقة", "نشاط"], "power": ["قوة", "طاقة", "سلطة"], "resource": ["مورد", "مصدر"], "natural": ["طبيعي"], "artificial": ["صناعي", "مصطنع"], "modern": ["حديث", "عصري"], "ancient": ["قديم", "عتيق"], "famous": ["مشهور", "معروف"], "popular": ["شعبي", "محبوب", "شائع"], "different": ["مختلف", "متنوع"], "similar": ["مشابه", "مماثل"], "common": ["شائع", "مشترك", "عام"], "special": ["خاص", "مميز"], "general": ["عام", "شامل"], "local": ["محلي"], "global": ["عالمي", "شامل"], "public": ["عام", "جمهور"], "private": ["خاص", "سري"], "safe": ["آمن", "سليم"], "dangerous": ["خطير"], "careful": ["حريص", "منتبه"], "serious": ["جاد", "خطير"], "hard": ["صعب", "قاسٍ", "بجد"], "easy": ["سهل", "بسيط"], "difficult": ["صعب", "عسير"], "simple": ["بسيط", "سهل"], "complex": ["معقد", "مركب"], "clear": ["واضح", "صافٍ", "يمسح"], "bright": ["لامع", "مشرق", "ذكي"], "dark": ["مظلم", "داكن"], "light": ["ضوء", "خفيف", "فاتح"], "heavy": ["ثقيل", "شديد"], "strong": ["قوي", "شديد"], "weak": ["ضعيف"], "free": ["حر", "مجاني", "فارغ"], "busy": ["مشغول", "مزدحم"], "ready": ["جاهز", "مستعد"], "available": ["متاح", "متوفر"], "useful": ["مفيد", "نافع"], "useless": ["عديم الفائدة"], "valuable": ["قيم", "ثمين"], "cheap": ["رخيص"], "expensive": ["غالي", "مكلف"], "agree": ["يوافق", "يتفق"], "disagree": ["يختلف", "لا يوافق"], "believe": ["يؤمن", "يعتقد", "يصدق"], "think": ["يفكر", "يعتقد"], "remember": ["يتذكر"], "forget": ["ينسى"], "understand": ["يفهم", "يدرك"], "explain": ["يشرح", "يوضح"], "describe": ["يصف"], "discuss": ["يناقش", "يبحث"], "suggest": ["يقترح", "يوحي"], "advise": ["ينصح"], "warn": ["يحذر", "ينذر"], "encourage": ["يشجع"], "support": ["يدعم", "يساند", "دعم"], "depend": ["يعتمد", "يتوقف على"], "belong": ["ينتمي", "يخص"], "include": ["يشمل", "يتضمن"], "contain": ["يحتوي", "يضم"], "consist": ["يتكون", "يتألف"], "produce": ["ينتج", "يصنع"], "create": ["يخلق", "ينشئ", "يبتكر"], "build": ["يبني", "ينشئ"], "destroy": ["يدمر", "يهدم"], "damage": ["ضرر", "يتلف", "يضر"], "repair": ["يصلح", "إصلاح"], "collect": ["يجمع", "يحصل"], "share": ["يشارك", "حصة", "سهم"], "exchange": ["يتبادل", "تبادل"], "travel": ["يسافر", "سفر"], "journey": ["رحلة"], "trip": ["رحلة قصيرة", "يتعثر"], "visit": ["يزور", "زيارة"], "arrive": ["يصل"], "leave": ["يغادر", "يترك", "إجازة"], "return": ["يعود", "يرجع", "إرجاع"], "spend": ["يقضي", "ينفق"], "waste time": ["يضيع الوقت"], "goal": ["هدف", "مرمى"], "plan": ["خطة", "يخطط"], "project": ["مشروع"], "research": ["بحث", "يبحث"], "science": ["علم", "علوم"], "scientist": ["عالم"], "experiment": ["تجربة", "اختبار"], "result": ["نتيجة", "يؤدي إلى"], "reason": ["سبب", "عقل"], "effect": ["تأثير", "أثر"], "cause": ["سبب", "يسبب"], "solution": ["حل", "محلول"], "problem": ["مشكلة", "مسألة"], "question": ["سؤال", "يشكك"], "answer": ["إجابة", "يرد"], "information": ["معلومات"], "message": ["رسالة"], "language": ["لغة"], "word": ["كلمة"], "sentence": ["جملة", "حكم"], "meaning": ["معنى", "مغزى"], "example": ["مثال", "قدوة"], "rule": ["قاعدة", "حكم", "يحكم"], "law": ["قانون", "شريعة"], "right": ["صحيح", "يمين", "حق"], "wrong": ["خطأ", "خاطئ"], "true": ["حقيقي", "صحيح"], "false": ["زائف", "خاطئ"], "real": ["حقيقي", "واقعي"], "dream": ["حلم", "يحلم"], "hope": ["أمل", "يأمل"], "wish": ["أمنية", "يتمنى"], "fear": ["خوف", "يخشى"], "brave": ["شجاع"], "kind": ["طيب", "نوع", "لطيف"], "polite": ["مهذب", "مؤدب"], "honest": ["صادق", "أمين"], "patient": ["صبور", "مريض"], "active": ["نشيط", "فعال"], "lazy": ["كسول"], "tired": ["متعب", "مرهق"], "hungry": ["جائع"], "thirsty": ["عطشان"], "happy": ["سعيد"], "sad": ["حزين"], "angry": ["غاضب"], "surprised": ["مندهش", "متفاجئ"], "excited": ["متحمس", "مثار"], "worried": ["قلق"], "interested": ["مهتم"], "interesting": ["مثير للاهتمام", "شيّق"], "boring": ["ممل"], "amazing": ["مذهل", "رائع"], "wonderful": ["رائع", "بديع"], "terrible": ["فظيع", "رهيب"], "awful": ["فظيع", "سيئ جداً"]};
+    function bacLookup(q, dir) {
+      q = q.trim().toLowerCase();
+      if (dir === "en|ar" && BAC2[q]) return { word: q, meanings: BAC2[q] };
+      if (dir === "ar|en") {
+        var hits = [];
+        Object.keys(BAC2).forEach(function (w) { if (BAC2[w].some(function (m) { return m === q || m.indexOf(q) !== -1; })) hits.push(w); });
+        if (hits.length) return { word: hits[0], meanings: hits };
+      }
+      return null;
+    }
+    function makeSentence(word, pos) {
+      if (pos === "verb") return "We should " + word + " to improve ourselves every day.";
+      if (pos === "adjective") return "This is a very " + word + " thing for students.";
+      return "The word “" + word + "” is important in our lesson today.";
+    }
     async function go() {
       var q = $("dictInput").value.trim(), out = $("dictOut"); if (!q) { $("dictInput").focus(); return; }
       var dir = $("dictDir").value; if (dir === "auto") dir = isAr(q) ? "ar|en" : "en|ar";
       out.hidden = false; out.textContent = "⏳ بترجم..."; cur = null;
       try {
+        var bac = bacLookup(q, dir), meanings = bac ? bac.meanings.slice() : [];
         var r = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(q) + "&langpair=" + dir), j = await r.json();
         var tr = j && j.responseData && j.responseData.translatedText;
-        if (!tr || /MYMEMORY WARNING/i.test(tr)) throw new Error("quota");
-        var info = { w: dir === "en|ar" ? q : tr, tr: dir === "en|ar" ? tr : q, def: "" }, phon = "", defs = [];
-        var word = (dir === "en|ar" ? q : tr).trim();
+        if (tr && !/MYMEMORY WARNING/i.test(tr)) meanings.push(tr);
+        (j && j.matches || []).forEach(function (m) { if (m && m.translation) meanings.push(m.translation); });
+        var seen = {}; meanings = meanings.map(function (x) { return String(x).trim(); }).filter(function (x) { var k = x.toLowerCase(); if (!x || seen[k] || x.length > 80) return false; seen[k] = 1; return true; }).slice(0, 8);
+        if (!meanings.length) throw new Error("quota");
+        tr = meanings[0];
+        var word = (bac ? bac.word : (dir === "en|ar" ? q : tr)).trim().toLowerCase();
+        var info = { w: dir === "en|ar" ? q : word, tr: meanings.join("، "), def: "" }, phon = "", defs = [], example = "", pos = "";
         if (/^[A-Za-z][A-Za-z'-]*$/.test(word)) {
           try {
-            var dr = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word.toLowerCase())); if (dr.ok) {
+            var dr = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word)); if (dr.ok) {
               var dj = await dr.json(), e0 = dj[0]; phon = e0.phonetic || ((e0.phonetics || []).filter(function (x) { return x.text; })[0] || {}).text || "";
-              (e0.meanings || []).slice(0, 3).forEach(function (m) { var d0 = (m.definitions || [])[0]; if (d0) defs.push((m.partOfSpeech ? "(" + m.partOfSpeech + ") " : "") + d0.definition + (d0.example ? "\nمثال: " + d0.example : "")); });
-              info.def = defs[0] ? defs[0].split("\n")[0].slice(0, 140) : "";
+              (e0.meanings || []).forEach(function (m) {
+                if (!pos) pos = m.partOfSpeech || "";
+                (m.definitions || []).slice(0, 2).forEach(function (d0) { if (defs.length < 5) defs.push((m.partOfSpeech ? "(" + m.partOfSpeech + ") " : "") + d0.definition); if (!example && d0.example) example = d0.example; });
+                (m.synonyms || []).slice(0, 4).forEach(function (syn) { if (dir === "ar|en" && meanings.indexOf(syn) === -1 && meanings.length < 8) meanings.push(syn); });
+              });
             }
           } catch (_) {}
         }
-        out.replaceChildren(); var t = el("div"); t.style.fontSize = "20px"; t.style.fontWeight = "800"; t.textContent = tr; out.appendChild(t);
-        if (phon) out.appendChild(el("div", null, "النطق: " + phon)); defs.forEach(function (d) { out.appendChild(el("div", null, "• " + d)); });
+        if (!example) example = makeSentence(word, pos);
+        info.tr = meanings.join("، "); info.def = example;
+        out.replaceChildren();
+        out.appendChild(el("div", null, bac ? "⭐ من كلمات سنة تانية بكالوريا" : "كل المعاني:"));
+        var t = el("div"); t.style.fontSize = "20px"; t.style.fontWeight = "800"; t.style.lineHeight = "1.9"; t.textContent = meanings.join("  •  "); out.appendChild(t);
+        if (phon) out.appendChild(el("div", null, "النطق: " + phon));
+        defs.forEach(function (d) { out.appendChild(el("div", null, "• " + d)); });
+        var ex = el("div", null, "✍️ مثال بسيط: " + example); ex.style.cssText = "margin-top:8px;font-weight:700;line-height:1.8"; out.appendChild(ex);
         var row = el("div", "tl-row"); row.style.marginTop = "8px";
         var sp = el("button", "tl-btn", "🔊 نطق"); sp.type = "button"; sp.addEventListener("click", function () { speak(info.w); });
         var sv = el("button", "tl-btn primary", "💾 احفظ في قاموسي"); sv.type = "button";
@@ -5772,9 +5751,9 @@ window.WazirKit = (function () {
   try {
     var GROUPS = {
       home:    { icon: "🏠", title: "الرئيسية", sub: "مهامك وأولوياتك وتذكيرك وملخص إنجازك وتقرير الشهر",
-                 sel: [".welcome-card", "#fridayCard", "#taskReminderBar", "#todoCard", "#dailySummary", "#monthlySummary", "#reportCard"] },
+                 sel: [".welcome-card", "#fridayCard", "#taskReminderBar", "#calmCard", "#myVideosCard", "#todoCard", "#dailySummary", "#monthlySummary", "#reportCard"] },
       study:   { icon: "📚", title: "المذاكرة", sub: "الأدعية وإدارة الوقت والحصص والمنهج وأدوات المذاكرة والكتب ومساعد الذكاء",
-                 sel: [".dua-card", ".time-management", "#year2Section", "#notebookSection", "#syllabusCard", "#wheelCard", "#examCard", "#calcCard", "#dictCard", "#platformsCard", "#videosCard", "#secStudy", "#year3Section", "#booksSection", "#selfDevelopmentSection", "#aiCard"] },
+                 sel: [".dua-card", ".time-management", "#year2Section", "#selfDevelopmentSection", "#notebookSection", "#platformsCard", "#videosCard", "#dictCard", "#lexCard", "#syllabusCard", "#wheelCard", "#examCard", "#secStudy", "#year3Section", "#booksSection", "#aiCard", "#calcCard"] },
       worship: { icon: "🕌", title: "العبادات", sub: "الصلوات والأذكار والسبحة وصيام الاثنين والخميس",
                  sel: ["#secWorship", ".worship-grid", "#ramadanCard", "#fastCard", "#jamaaCard", "#azkarCounterCard", "#tasbeehCard"] },
       health:  { icon: "🍽️", title: "الأكل والترفيه", sub: "وجباتك ومشروباتك ورياضتك وترفيهك",
@@ -5859,6 +5838,226 @@ window.WazirKit = (function () {
 (function(){var b=document.getElementById("toTop");if(!b)return;
 b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
 window.addEventListener("scroll",function(){b.classList.toggle("show",window.scrollY>600);},{passive:true});})();
+</script>
+
+<script>
+(function(){
+"use strict";
+/* ركن الهدوء */
+var a=document.getElementById('calmAudio'),play=document.getElementById('calmPlay'),sel=document.getElementById('calmQuran'),vol=document.getElementById('calmVol');
+if(a&&play){a.volume=.7;play.onclick=function(){if(a.paused){if(a.src!==sel.value)a.src=sel.value;a.play();play.textContent='⏸ إيقاف القرآن';}else{a.pause();play.textContent='▶ تشغيل القرآن';}};
+sel.onchange=function(){var was=!a.paused;a.src=sel.value;if(was)a.play();};
+vol.oninput=function(){a.volume=vol.value/100;};}
+var ctx,nodes={};
+function noise(kind){
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+ if(nodes[kind])return nodes[kind];
+ var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0;
+ for(var i=0;i<len;i++){var w=Math.random()*2-1;if(kind==='calm'){last=(last+.02*w)/1.02;d[i]=last*3.5;}else d[i]=w*.5;}
+ var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+ var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=kind==='rain'?1400:(kind==='sea'?500:400);
+ var g=ctx.createGain();g.gain.value=0;src.connect(f);f.connect(g);g.connect(ctx.destination);src.start();
+ if(kind==='sea'){var o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=.08;og.gain.value=180;o.connect(og);og.connect(f.frequency);o.start();}
+ return nodes[kind]=g;
+}
+document.querySelectorAll('.calmNoise').forEach(function(r){r.oninput=function(){var g=noise(r.dataset.kind);if(ctx.state==='suspended')ctx.resume();g.gain.value=(r.value/100)*.25;};});
+/* فيديوهاتي: حفظ على الجهاز فقط */
+var file=document.getElementById('myVideoFile'),add=document.getElementById('myVideoAdd'),list=document.getElementById('myVideoList'),player=document.getElementById('myVideoPlayer'),now=document.getElementById('myVideoNow'),db;
+function openDb(cb){if(db)return cb(db);var q=indexedDB.open('myVideosDB',1);q.onupgradeneeded=function(){q.result.createObjectStore('videos',{keyPath:'id'});};q.onsuccess=function(){db=q.result;cb(db);};q.onerror=function(){alert('مش قادر أحفظ الفيديو على الجهاز ده');};}
+function render(){openDb(function(db){var out=[];var cur=db.transaction('videos').objectStore('videos').openCursor();cur.onsuccess=function(){var c=cur.result;if(c){out.push(c.value);c.continue();}else{list.innerHTML=out.length?'':'<li>لسه ما ضفتش فيديوهات</li>';out.forEach(function(v){var li=document.createElement('li');li.style.cssText='display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eee';var b=document.createElement('button');b.type='button';b.textContent='▶';b.onclick=function(){player.src=URL.createObjectURL(v.blob);player.style.display='block';now.textContent=v.name;player.play();};var t=document.createElement('span');t.textContent=v.name;t.style.flex='1';var del=document.createElement('button');del.type='button';del.textContent='🗑️';del.onclick=function(){openDb(function(db){db.transaction('videos','readwrite').objectStore('videos').delete(v.id).onsuccess=render;});};li.append(b,t,del);list.appendChild(li);});}};});}
+if(add&&file){add.onclick=function(){file.click();};file.onchange=function(){var files=[].slice.call(file.files);if(!files.length)return;openDb(function(db){var tx=db.transaction('videos','readwrite'),st=tx.objectStore('videos');files.forEach(function(f){st.put({id:Date.now()+'-'+Math.random(),name:f.name,blob:f});});tx.oncomplete=function(){file.value='';render();};});};render();}
+})();
+</script>
+
+<script>
+(function(){
+ var b=document.getElementById('dictToggle'),body=document.getElementById('dictBody'),icon=document.getElementById('dictToggleIcon'),card=document.getElementById('dictCard'),timer=null;
+ if(!b||!body)return;
+ function close(){body.hidden=true;b.setAttribute('aria-expanded','false');icon.textContent='⌄';clearTimeout(timer);}
+ function arm(){clearTimeout(timer);timer=setTimeout(close,120000);}
+ function open(){body.hidden=false;b.setAttribute('aria-expanded','true');icon.textContent='⌃';arm();}
+ b.onclick=function(){body.hidden?open():close();};
+ card.addEventListener('input',arm);card.addEventListener('click',function(e){if(e.target!==b)arm();});
+ card.addEventListener('click',function(e){if(e.target&&/احفظ في قاموسي/.test(e.target.textContent||''))setTimeout(close,1200);});
+})();
+</script>
+
+<script>
+(function(){
+ var t=document.getElementById('lexToggle'),b=document.getElementById('lexBody'),w=document.getElementById('lexWord'),c=document.getElementById('lexContext'),go=document.getElementById('lexGo'),out=document.getElementById('lexOut');
+ if(!t)return;
+ var LEX={"يقتضي": "يستلزم ويحتاج إلى", "يستلزم": "يحتاج بالضرورة إلى", "يدل": "يشير ويُظهر", "يشير": "يلفت النظر إلى أو يدل على", "يبرز": "يُظهر بوضوح", "يجسد": "يُمثّل ويُظهر في صورة واضحة", "يتجلى": "يظهر بوضوح", "يتمثل": "يظهر في صورة كذا أو يكون مثالًا له", "ينطوي": "يشتمل ويحتوي في داخله", "يشتمل": "يضم ويحتوي", "يتضمن": "يحتوي على", "يعد": "يُعتبر", "بمثابة": "بمنزلة أو كأنه", "منزلة": "مكانة ودرجة", "مكانة": "منزلة وقيمة", "شأن": "أمر وحال ومكانة", "قضية": "موضوع أو مشكلة مطروحة للبحث", "ظاهرة": "شيء يظهر ويلاحظه الناس", "مفهوم": "معنى وفكرة مفهومة", "مصطلح": "كلمة لها معنى خاص في علم أو مجال", "دلالة": "معنى وإشارة", "مغزى": "المعنى المقصود والهدف", "غاية": "هدف ونهاية مقصودة", "وسيلة": "طريقة أو أداة للوصول لهدف", "أسلوب": "طريقة في الكلام أو العمل", "نهج": "طريقة ومسار متبع", "منهج": "طريقة منظمة للدراسة أو العمل", "رؤية": "نظر وفكرة وتصور", "تصور": "فكرة في الذهن عن شيء", "إدراك": "فهم ومعرفة", "وعي": "فهم وإدراك وانتباه", "ثقافة": "معارف وعادات وفنون المجتمع", "حضارة": "تقدم المجتمع في العلم والعمران والثقافة", "تراث": "ما تركه السابقون من علم وثقافة وعادات", "أصالة": "عراقة وكون الشيء أصليًا غير مقلد", "معاصرة": "مواكبة العصر الحاضر", "حداثة": "جدة وتجديد ومواكبة العصر", "تطور": "تغير وتقدم من حال إلى حال", "ازدهار": "نمو وانتشار ونجاح", "انحطاط": "تراجع وتدهور", "تدهور": "سوء الحال تدريجيًا", "أزمة": "مشكلة شديدة تحتاج حلًا", "تحدي": "صعوبة تحتاج مواجهة", "عقبة": "مانع يعترض الطريق", "عائق": "مانع يحول دون الشيء", "حافز": "سبب يدفع للعمل", "دافع": "سبب يحرك الإنسان لفعل شيء", "أثر": "نتيجة أو علامة باقية", "تأثير": "قدرة على إحداث تغيير", "نتيجة": "ما يترتب على شيء", "عاقبة": "نتيجة أخيرة، وغالبًا سيئة", "مآل": "نهاية ومصير", "مصير": "ما ينتهي إليه الأمر", "سبيل": "طريق ووسيلة", "مسار": "طريق واتجاه سير", "اتجاه": "جهة وميل فكري", "نزعة": "ميل داخلي نحو شيء", "طابع": "صفة مميزة", "سمة": "علامة وصفة مميزة", "خاصية": "صفة خاصة تميز الشيء", "ميزة": "صفة حسنة تميز الشيء", "فضيلة": "صفة حسنة وخلق كريم", "قيمة": "قدر وأهمية أو مبدأ أخلاقي", "مبدأ": "قاعدة أساسية أو عقيدة", "أساس": "أصل يُبنى عليه", "ركيزة": "أساس يعتمد عليه", "جوهر": "حقيقة الشيء وأصله", "لب": "قلب الشيء وخلاصته", "خلاصة": "أهم ما في الموضوع باختصار", "فحوى": "مضمون ومعنى الكلام", "مضمون": "ما يحتويه الكلام من معنى", "سياق": "ما يحيط بالكلمة من كلام يوضح معناها", "نص": "كلام مكتوب أو قطعة للدراسة", "فقرة": "جزء من النص", "عبارة": "جملة أو كلام يعبر عن معنى", "تعبير": "كلام يوضح فكرة أو شعور", "أدب": "شعر ونثر وفن الكلام، أو حسن الخلق حسب السياق", "شعر": "كلام موزون مقفى يعبر عن شعور", "نثر": "كلام غير موزون", "قصة": "حكاية لأحداث وشخصيات", "رواية": "قصة طويلة", "بطل": "شخصية رئيسية أو شجاع حسب السياق", "شخصية": "إنسان في القصة أو صفات الإنسان", "حدث": "شيء وقع", "صراع": "نزاع ومواجهة بين طرفين", "عقدة": "مشكلة رئيسية في القصة تشتد ثم تُحل", "حوار": "كلام متبادل بين شخصين", "سرد": "حكي الأحداث وتتابعها", "وصف": "تصوير الشيء بالكلام", "تشبيه": "مقارنة شيء بشيء لصفة مشتركة", "استعارة": "تشبيه حُذف أحد طرفيه", "كناية": "تعبير يراد به معنى آخر غير الظاهر", "مجاز": "استعمال الكلمة في غير معناها الحقيقي لعلاقة", "حقيقة": "المعنى الأصلي أو الواقع", "خيال": "تصور غير واقعي أو صور ذهنية", "عاطفة": "شعور قوي كالحب أو الحزن", "وجدان": "مشاعر النفس الداخلية", "حنين": "شوق إلى الماضي أو الوطن", "شوق": "رغبة شديدة في لقاء أو رؤية", "أمل": "توقع الخير وانتظاره", "يأس": "فقدان الأمل", "طموح": "رغبة قوية في تحقيق هدف عالٍ", "إرادة": "عزم وقصد قوي", "عزيمة": "إرادة قوية وثبات", "صبر": "تحمل وانتظار دون جزع", "ثبات": "استمرار وعدم تراجع", "كفاح": "جهد ونضال ضد الصعوبات", "نضال": "كفاح من أجل هدف", "حرية": "قدرة على الاختيار دون قهر", "عدالة": "إنصاف وإعطاء كل ذي حق حقه", "ظلم": "وضع الشيء في غير موضعه أو سلب الحق", "حق": "ما يستحقه الإنسان أو الصواب", "واجب": "ما يجب فعله", "مسؤولية": "تحمل نتائج العمل والقيام بالواجب", "أمانة": "حفظ الحقوق وصدق", "وفاء": "حفظ العهد والوعد", "إخلاص": "صدق النية وعدم الرياء", "تضحية": "بذل شيء عزيز من أجل هدف أو شخص", "إيثار": "تفضيل غيرك على نفسك", "كرم": "جود وعطاء", "بخل": "منع العطاء مع القدرة", "شجاعة": "إقدام وعدم خوف", "جبن": "خوف وتراجع", "حكمة": "وضع الشيء في موضعه وفهم عميق", "جهل": "عدم معرفة", "علم": "معرفة منظمة أو إدراك الشيء", "معرفة": "إدراك وفهم", "فكر": "إعمال العقل والتأمل", "عقل": "قدرة على الفهم والتمييز", "منطق": "طريقة تفكير سليمة واستدلال", "حجة": "دليل يُحتج به", "دليل": "ما يثبت صحة شيء", "برهان": "دليل قاطع", "استدلال": "الوصول لنتيجة من أدلة", "استنتاج": "استخلاص نتيجة من مقدمات", "تحليل": "تفكيك الشيء لمعرفة أجزائه", "تركيب": "ضم الأجزاء لتكوين كل", "نقد": "بيان الحسن والسيئ وتقويم", "تقويم": "إصلاح أو تقدير القيمة حسب السياق", "تقييم": "تقدير القيمة والحكم", "ملاحظة": "انتباه وتسجيل ما يُرى", "تجربة": "اختبار أو خبرة عملية", "خبرة": "معرفة ناتجة عن ممارسة", "مهارة": "قدرة متقنة على أداء عمل", "قدرة": "استطاعة وقوة", "طاقة": "قوة وقدرة على العمل", "جهد": "بذل قوة وتعب", "مشقة": "تعب وصعوبة", "عناء": "تعب وشدة", "رفاهية": "سعة عيش وراحة", "رخاء": "سعة ونعمة", "شقاء": "تعب وتعاسة", "سعادة": "سرور وراحة نفس", "بؤس": "شدة وفقر وتعاسة", "فقر": "حاجة وقلة مال", "غنى": "كثرة مال واستغناء", "مجتمع": "جماعة من الناس يعيشون معًا", "فرد": "شخص واحد", "جماعة": "مجموعة من الناس", "أمة": "جماعة كبيرة تجمعها روابط", "وطن": "بلد الإنسان ومقامه", "قومية": "انتماء وشعور بالارتباط بالأمة", "هوية": "حقيقة الشيء وما يميزه وانتماؤه", "انتماء": "ارتباط وانتساب لجماعة أو وطن", "مواطنة": "انتماء للوطن وحقوق وواجبات", "دولة": "كيان سياسي له حكومة وأرض وشعب", "حكومة": "جهة تدير شؤون الدولة", "سلطة": "قوة وحكم وقدرة على الإلزام", "سياسة": "تدبير شؤون الحكم والمجتمع", "اقتصاد": "تدبير المال والإنتاج والاستهلاك", "تنمية": "زيادة وتطوير وتحسين", "إنتاج": "صنع أو إخراج شيء", "استهلاك": "استعمال الشيء وإفناؤه", "موارد": "مصادر نفع كالماء والمعادن", "بيئة": "ما يحيط بالإنسان من طبيعة ومكان", "تلوث": "فساد البيئة بمواد ضارة", "مناخ": "حالة الجو العامة في مكان", "طبيعة": "ما في الكون من غير صنع الإنسان أو صفة الشيء", "كون": "الوجود كله والعالم", "وجود": "كون الشيء موجودًا", "عدم": "لا وجود", "حياة": "عيش وبقاء", "خلود": "بقاء دائم لا ينتهي", "فناء": "زوال وانتهاء", "بقاء": "استمرار ودوام", "زوال": "ذهاب وانتهاء", "دوام": "استمرار", "أبدي": "لا نهاية له", "أزلي": "لا بداية له"};
+ t.onclick=function(){b.hidden=!b.hidden;if(!b.hidden)w.focus();};
+ function clean(x){return x.trim().replace(/[\u064b-\u065f\u0670]/g,'').replace(/^ال/,'');}
+ async function search(){
+  var word=w.value.trim(),ctx=c.value.trim();if(!word){w.focus();return;}
+  out.hidden=false;out.textContent='⏳ بدور في المعجم...';
+  var meaning=LEX[word]||LEX[clean(word)]||'';
+  if(!meaning){try{var r=await fetch('https://ar.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles='+encodeURIComponent(word));var j=await r.json();var pages=j.query.pages;var pg=pages[Object.keys(pages)[0]];if(pg&&pg.extract)meaning=pg.extract.split('\n').filter(Boolean).slice(0,4).join(' ');}catch(e){}}
+  out.replaceChildren();
+  var h=document.createElement('div');h.style.cssText='font-size:20px;font-weight:800';h.textContent=word;out.appendChild(h);
+  var m=document.createElement('div');m.textContent=meaning?('المعنى: '+meaning):'مش لاقيها في المعجم، جرّب تكتبها من غير (ال) أو بصيغتها الأصلية.';out.appendChild(m);
+  if(ctx){var p=document.createElement('div');p.style.marginTop='6px';p.textContent='المقصود بيها في جملتك: حط المعنى اللي فوق مكان الكلمة في الجملة، لو المعنى مشي وبقى واضح يبقى هو ده المقصود. الجملة: '+ctx;out.appendChild(p);}
+ }
+ go.onclick=search;w.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();search();}};
+})();
+</script>
+<script>
+(function(){var b=document.getElementById('calcToggle'),w=document.getElementById('calcWrap');if(!b||!w)return;b.onclick=function(){w.hidden=!w.hidden;b.setAttribute('aria-expanded',String(!w.hidden));};})();
+</script>
+<script>
+(function(){
+ var ids=['selfWeakness','selfImprove','selfStrength'];
+ function load(){ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var v=localStorage.getItem('wazir-selfdev-'+id);if(v!==null&&el.value!==v)el.value=v;});}
+ function save(){var d={};ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;d[id]=el.value;localStorage.setItem('wazir-selfdev-'+id,el.value);});localStorage.setItem('wazir-self-development',JSON.stringify({weakness:d.selfWeakness||'',improve:d.selfImprove||'',strength:d.selfStrength||''}));var st=document.getElementById('selfDevelopmentStatus');if(st)st.textContent='محفوظة على طول، ومش هتتغير غير لما انت تعدلها.';}
+ ids.forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',save);el.addEventListener('change',save);}});
+ load();setTimeout(load,300);window.addEventListener('beforeunload',save);
+})();
+</script>
+<style>
+#year2Lessons .lesson-card{border:3px solid var(--c,#888)!important;background:var(--bg,#fff)!important}
+#year2Lessons .lesson-card:nth-child(1){--c:#dc2626;--bg:#fef2f2}
+#year2Lessons .lesson-card:nth-child(2){--c:#2563eb;--bg:#eff6ff}
+#year2Lessons .lesson-card:nth-child(3){--c:#16a34a;--bg:#f0fdf4}
+#year2Lessons .lesson-card:nth-child(4){--c:#9333ea;--bg:#faf5ff}
+#year2Lessons .lesson-card:nth-child(5){--c:#ea580c;--bg:#fff7ed}
+#year2Lessons .lesson-card:nth-child(6){--c:#0891b2;--bg:#ecfeff}
+#year2Lessons .lesson-card:nth-child(7){--c:#db2777;--bg:#fdf2f8}
+#year2Lessons .lesson-card:nth-child(8){--c:#65a30d;--bg:#f7fee7}
+#year2Lessons .lesson-card:nth-child(9){--c:#7c2d12;--bg:#fffbeb}
+#year2Lessons .lesson-card:nth-child(10){--c:#4f46e5;--bg:#eef2ff}
+#year2Lessons .lesson-meta-input[data-meta="time"]{display:none!important}
+#year2Lessons .lesson-meta-input[data-meta="subject"],#year2Lessons .lesson-meta-input[data-meta="teacher"]{color:var(--c)!important;background:#fff!important;border:2px solid var(--c)!important;font-weight:800!important;font-size:18px!important}
+#year2Lessons .lesson-title.y2-btn{width:100%;box-sizing:border-box;background:var(--c);color:#fff;border:0;border-radius:14px;padding:14px;font:inherit;font-size:20px;font-weight:800;cursor:pointer;text-align:center}
+#year2Lessons .lesson-card.y2-closed>*:not(.lesson-title){display:none!important}
+</style>
+<script>
+(function(){
+ var list=document.getElementById('year2Lessons');if(!list)return;
+ function enhance(card){
+  if(card.dataset.y2done)return;card.dataset.y2done='1';
+  var time=card.querySelector('[data-meta="time"]');if(time)time.remove();
+  var title=card.querySelector('.lesson-title'),subj=card.querySelector('[data-meta="subject"]');
+  if(!title||!subj)return;
+  title.classList.add('y2-btn');title.setAttribute('role','button');title.tabIndex=0;
+  function label(){title.textContent=(subj.value.trim()||'📚 كارت جديد، اكتب اسم المادة')+' ⌄';}
+  label();
+  if(subj.value.trim())card.classList.add('y2-closed');
+  subj.addEventListener('input',label);
+  subj.addEventListener('change',function(){if(subj.value.trim())card.classList.add('y2-closed');});
+  title.addEventListener('click',function(){card.classList.toggle('y2-closed');});
+  title.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('y2-closed');}});
+ }
+ function scan(){list.querySelectorAll(':scope > .lesson-card').forEach(enhance);}
+ scan();setTimeout(scan,300);
+ new MutationObserver(scan).observe(list,{childList:true});
+})();
+</script>
+<script>
+(function(){
+ var fields=[].slice.call(document.querySelectorAll('#booksSection textarea[data-book]'));
+ if(!fields.length)return;
+ try{var old=JSON.parse(localStorage.getItem('wazir-books-notes')||'{}');
+  fields.forEach(function(f){var k='wazir-book-'+f.dataset.book;if(localStorage.getItem(k)===null&&old[f.dataset.book])localStorage.setItem(k,old[f.dataset.book]);});
+ }catch(e){}
+ function restore(){
+  fields.forEach(function(f){
+   if(document.activeElement===f)return;
+   var v=localStorage.getItem('wazir-book-'+f.dataset.book);
+   if(v!==null&&f.value!==v)f.value=v;
+  });
+ }
+ fields.forEach(function(f){
+  f.addEventListener('input',function(){
+   localStorage.setItem('wazir-book-'+f.dataset.book,f.value);
+   var all={};fields.forEach(function(x){all[x.dataset.book]=localStorage.getItem('wazir-book-'+x.dataset.book)||'';});
+   localStorage.setItem('wazir-books-notes',JSON.stringify(all));
+  });
+ });
+ restore();setTimeout(restore,300);setTimeout(restore,1000);
+ setInterval(restore,700);
+})();
+</script>
+<script>
+(function(){
+ var f=document.getElementById('personalNotes');if(!f)return;
+ var KEY='wazir-personal-notes-forever';
+ if(localStorage.getItem(KEY)===null){
+  var old=localStorage.getItem('wazir-personal-notes');
+  if(old)localStorage.setItem(KEY,old);
+ }
+ function restore(){
+  if(document.activeElement===f)return;
+  var v=localStorage.getItem(KEY);
+  if(v!==null&&f.value!==v)f.value=v;
+ }
+ f.addEventListener('input',function(){
+  localStorage.setItem(KEY,f.value);
+  localStorage.setItem('wazir-personal-notes',f.value);
+  var st=document.getElementById('personalNotesStatus');
+  if(st)st.textContent='محفوظة على طول، ومش هتتغير غير لما انت تعدلها.';
+ });
+ restore();setTimeout(restore,300);setTimeout(restore,1000);
+ setInterval(restore,700);
+})();
+</script>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id);};
+ if(!$('aiCard'))return;
+ var KEY='wazirmeta-ai-key',MODEL='wazirmeta-ai-model',SRC='wazir-ai-sources-forever';
+ var images=[],history=[],busy=false;
+ $('aiSources').value=localStorage.getItem(SRC)||'';
+ $('aiSources').addEventListener('input',function(){localStorage.setItem(SRC,$('aiSources').value);});
+ $('aiKey').value=localStorage.getItem(KEY)||'';
+ $('aiModel').value=localStorage.getItem(MODEL)||'claude-haiku-5-5';
+ $('aiKeySave').onclick=function(){localStorage.setItem(KEY,$('aiKey').value.trim());localStorage.setItem(MODEL,$('aiModel').value);status('✅ اتحفظت الإعدادات على جهازك.');};
+ function status(t){$('aiStatus').textContent=t||'';}
+ function show(){$('aiMediaInfo').textContent=images.length?('جاهز للإرسال: '+images.length+' صورة/لقطة من فيديو'):'';}
+ function toJpeg(img){var w=img.width||img.videoWidth,h=img.height||img.videoHeight;var sc=Math.min(1,1024/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82).split(',')[1];}
+ $('aiTextFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){$('aiSources').value=($('aiSources').value?$('aiSources').value+'\n\n':'')+t;localStorage.setItem(SRC,$('aiSources').value);status('اتضاف الملف للمصادر: '+f.name);});});
+ $('aiImgFile').addEventListener('change',function(e){[].slice.call(e.target.files).slice(0,5).forEach(function(f){var img=new Image();img.onload=function(){images.push(toJpeg(img));show();URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(f);});});
+ $('aiVidFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;$('aiMediaInfo').textContent='⏳ باخد لقطات من الفيديو...';var v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(f);v.addEventListener('loadedmetadata',async function(){var times=[.1,.35,.6,.9].map(function(x){return v.duration*x;});for(var i=0;i<times.length;i++){await new Promise(function(r){v.onseeked=r;v.currentTime=times[i];});images.push(toJpeg(v));}show();URL.revokeObjectURL(v.src);});});
+ $('aiMediaClear').onclick=function(){images=[];show();};
+ function buildText(){
+  var t=$('aiInput').value.trim();if(!t&&!images.length){$('aiInput').focus();return null;}
+  var books='';
+  if($('aiUseBooks').checked)document.querySelectorAll('#booksSection textarea[data-book]').forEach(function(f){if(f.value.trim())books+='\n- '+f.dataset.book+': '+f.value.trim();});
+  return (t||'اشرح اللي في الصورة دي')+($('aiSources').value.trim()?'\n\nمصادري اللي تعتمد عليها:\n'+$('aiSources').value.trim():'')+(books?'\n\nاللي كتبته في الكتب المستخدمة:\n'+books:'');
+ }
+ $('aiCopyPrompt').onclick=async function(){var u=buildText();if(u==null)return;try{await navigator.clipboard.writeText(u);status('📋 اتنسخ الطلب، الصقه في أي مساعد ذكاء اصطناعي.');}catch(e){status('تعذر النسخ.');}};
+ $('aiClear').onclick=function(){$('aiInput').value='';$('aiOut').hidden=true;history=[];status('');};
+ $('aiCopyAns').onclick=async function(){try{await navigator.clipboard.writeText($('aiText').textContent);status('📋 اتنسخت الإجابة.');}catch(e){}};
+ $('aiRun').onclick=async function(){
+  if(busy)return;var u=buildText();if(u==null)return;
+  var key=(localStorage.getItem(KEY)||'').trim();
+  if(!key){status('حط مفتاح API الأول من ⚙ فوق، أو دوس انسخ الطلب.');return;}
+  var content=images.length?images.map(function(im){return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:im}};}).concat([{type:'text',text:u}]):u;
+  var msgs=history.concat([{role:'user',content:content}]);
+  busy=true;$('aiRun').disabled=true;status('⏳ بفكر...');
+  try{
+   var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:$('aiModel').value,max_tokens:1800,system:'أنت مساعد دراسة ودود وذكي للطالب. رد بنفس لغة ولهجة الطالب، عامية مصرية مبسطة لو كتب بالعامية. اعتمد على المصادر اللي يبعتها الطالب الأول، ولو المعلومة مش فيها قول كده. خلي الإجابة منظمة ومختصرة ومفيدة.',messages:msgs})});
+   var data=await res.json();
+   if(!res.ok)throw new Error(res.status===401?'المفتاح غير صحيح':res.status===429?'طلبات كتير، جرب بعد شوية':'حصلت مشكلة، ممكن الرصيد خلص');
+   var ans=(data.content||[]).filter(function(x){return x.type==='text';}).map(function(x){return x.text;}).join('\n');
+   $('aiText').textContent=ans;$('aiOut').hidden=false;status('');
+   history=msgs.concat([{role:'assistant',content:ans}]).slice(-6);
+  }catch(e){status('⚠️ '+e.message);}
+  busy=false;$('aiRun').disabled=false;
+ };
+})();
+</script>
+<script>
+(function(){
+ var prompts={
+  exam:'اعمل لي امتحان من المصادر اللي حطيتها وبنفس المنهج بالظبط، أسئلة متنوعة زي الامتحان الحقيقي، واكتب الإجابات في الآخر لوحدها. المادة والدرس: ',
+  analyze:'حلل لي الامتحان ده: كل سؤال جاي من أنهي درس، ومستواه سهل ولا متوسط ولا صعب، وأهم النقط اللي بيتكرر عليها الأسئلة، وأذاكر إيه علشان أجيب فيه درجة كويسة. الامتحان: ',
+  homework:'حل لي الواجب ده خطوة بخطوة وبنفس طريقة المنهج اللي في المصادر، واشرح لي كل خطوة عملتها ليه. الواجب: '
+ };
+ document.querySelectorAll('[data-aiquick]').forEach(function(b){
+  b.onclick=function(){var t=document.getElementById('aiInput');t.value=prompts[b.dataset.aiquick];t.focus();};
+ });
+})();
 </script>
 </body>
 </html>

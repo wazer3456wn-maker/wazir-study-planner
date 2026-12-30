@@ -1,0 +1,1 @@
+# wazir-study-planner
